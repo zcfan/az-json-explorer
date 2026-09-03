@@ -168,13 +168,23 @@
         font: 14px/1.9 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       }
       .row {
+        position: relative;
         display: flex;
         align-items: center;
         gap: 8px;
         min-height: 35px;
         white-space: nowrap;
+        padding-left: 24px;
       }
-      .key { color: #7c3aed; font-weight: 700; }
+      .row::before {
+        position: absolute;
+        left: 0;
+        width: 18px;
+        color: #94a3b8;
+        text-align: right;
+        content: attr(data-line);
+      }
+      .key { color: #94969b; font-weight: 400; }
       .string { color: #047857; }
       .number { color: #1d4ed8; }
       .muted { color: #98a2b3; }
@@ -200,8 +210,8 @@
         background: #fffbeb;
         font: 800 11px/1 ui-sans-serif, system-ui, sans-serif;
       }
-      .indent-1 { padding-left: 28px; }
-      .indent-2 { padding-left: 52px; }
+      .indent-1 { padding-left: 52px; }
+      .indent-2 { padding-left: 76px; }
       .history {
         position: absolute;
         top: 104px;
@@ -259,12 +269,13 @@
           <span class="tab">$.shipping <span class="badge">parsed</span></span>
         </div>
         <div class="rows">
-          <div class="row"><span class="key">"$"</span><span class="badge">parsed</span><span class="muted">{ 5 keys }</span></div>
-          <div class="row indent-1"><span class="key">"orderId"</span><span class="muted">:</span><span class="string">"ORD-2026-001"</span></div>
-          <div class="row indent-1"><span class="key">"payload"</span><span class="muted">:</span><span class="parse">Parse as JSON</span></div>
-          <div class="row indent-1"><span class="key">"customer"</span><span class="muted">:</span><span class="muted">{ 2 keys }</span></div>
-          <div class="row indent-1"><span class="key">"items"</span><span class="muted">:</span><span class="muted">[ 2 items ]</span></div>
-          <div class="row indent-1"><span class="key">"shipping"</span><span class="muted">:</span><span class="badge">parsed</span></div>
+          <div class="row" data-line="1"><span class="key">$</span><span class="badge">parsed</span><span class="muted">{</span></div>
+          <div class="row indent-1" data-line="2"><span class="key">"orderId"</span><span class="muted">:</span><span class="string">"ORD-2026-001"</span></div>
+          <div class="row indent-1" data-line="3"><span class="key">"payload"</span><span class="muted">:</span><span class="parse">Parse as JSON</span></div>
+          <div class="row indent-1" data-line="4"><span class="key">"customer"</span><span class="muted">:</span><span class="muted">{…} 2 keys</span></div>
+          <div class="row indent-1" data-line="8"><span class="key">"items"</span><span class="muted">:</span><span class="muted">[…] 2 items</span></div>
+          <div class="row indent-1" data-line="12"><span class="key">"shipping"</span><span class="muted">:</span><span class="badge">parsed</span><span class="muted">{…}</span></div>
+          <div class="row" data-line="17"><span class="muted">}</span></div>
         </div>
         <aside class="history">
           <div class="history-title">History</div>

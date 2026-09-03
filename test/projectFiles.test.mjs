@@ -368,7 +368,7 @@ test('viewer shows a ten-second changelog notice once per extension version', as
   );
   assert.match(
     viewer,
-    /AZ JSON Explorer <strong class="jt-version-update-version"><\/strong>[\s\S]*data-i18n="versionUpdateSuffix"[\s\S]*adds dark mode that follows your browser\./,
+    /AZ JSON Explorer <strong class="jt-version-update-version"><\/strong>[\s\S]*data-i18n="versionUpdateSuffix"[\s\S]*adds tree line numbers that stay fixed when you collapse nodes\./,
   );
   assert.match(viewer, /claimVersionUpdateNotice\(storage, currentVersion\)/);
   assert.match(

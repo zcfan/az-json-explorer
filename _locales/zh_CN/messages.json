@@ -13,7 +13,7 @@
     "message": "打开新的独立 JSON 查看器"
   },
   "versionUpdateSuffix": {
-    "message": "新增跟随浏览器设置的深色模式。"
+    "message": "新增 JSON 树行号，折叠节点也不改变编号。"
   },
   "seeWhatsNew": {
     "message": "查看新功能"

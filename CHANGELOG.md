@@ -4,6 +4,13 @@
 
 This file records published AZ JSON Explorer versions. It is updated only when a version is released.
 
+## 0.1.15 — 2026-09-03
+
+- Added JSON tree line numbers that stay unchanged when subtrees are collapsed, reserving numbers for hidden descendants and closing brackets, including parsed JSON strings and isolated views.
+- Added separate closing-bracket rows and smoother Sticky ancestor transitions at container boundaries. Deep trees now retain the first ten ancestor levels from the root instead of replacing outer context with deeper nodes.
+- Fixed the manual JSON input resize handle drifting away from the input when dragged beyond its maximum height.
+- Added the MIT license and project metadata.
+
 ## 0.1.14 — 2026-08-19
 
 - Added dark mode that follows the browser's color preference across standalone and embedded viewers, including controls, JSON syntax, search highlights, dialogs, and the initial loading background.

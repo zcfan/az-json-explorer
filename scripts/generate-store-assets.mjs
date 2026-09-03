@@ -61,6 +61,8 @@ AZ JSON Explorer can replace raw JSON pages directly in Chrome or open manual in
 
 The interface is available in English and Simplified Chinese and follows Chrome's UI language automatically. Light and dark themes follow the browser's color preference in both standalone and embedded viewers.
 
+Tree line numbers stay fixed when nodes are collapsed, including parsed JSON strings. Closing brackets have their own rows, and up to ten ancestor levels remain visible while scrolling through deep structures.
+
 History is stored locally in your browser until you clean it. JSON content is never uploaded or synced to an external server.
 
 Like AZ JSON Explorer? Star the project on GitHub:
@@ -131,6 +133,8 @@ AZ JSON Explorer 是一款在浏览器本地处理数据的 JSON 查看器，适
 AZ JSON Explorer 可在识别到原始 JSON 页面后直接显示嵌入式查看器，也可在独立查看器中接收粘贴内容或打开本地文件。解析、树搜索和超长字符串搜索由 Web Worker 处理；树形区域只渲染当前视口附近的行，降低大型 JSON 对界面渲染的压力。
 
 界面支持英语和简体中文，并自动跟随 Chrome 的界面语言；独立和嵌入式查看器的浅色与深色主题会自动跟随浏览器配色偏好。
+
+JSON 树行号在折叠节点时保持不变，已解析的 JSON 字符串也适用。闭合括号单独成行，滚动深层结构时可保留最多 10 层祖先上下文。
 
 历史记录仅保存成功解析的手动输入和用户主动打开的文件，数据保存在本地浏览器中，且不会自动清理；你可以随时手动删除。JSON 内容不会上传、同步或发送到第三方服务器。
 
@@ -384,13 +388,23 @@ function promoHtml({ width, height }) {
         font: ${large ? 14 : 6}px/1.9 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       }
       .row {
+        position: relative;
         display: flex;
         align-items: center;
         gap: ${large ? 8 : 3}px;
         min-height: ${large ? 35 : 17}px;
         white-space: nowrap;
+        padding-left: ${large ? 24 : 10}px;
       }
-      .key { color: #7c3aed; font-weight: 700; }
+      .row::before {
+        position: absolute;
+        left: 0;
+        width: ${large ? 18 : 7}px;
+        color: #94a3b8;
+        text-align: right;
+        content: attr(data-line);
+      }
+      .key { color: #94969b; font-weight: 400; }
       .string { color: #047857; }
       .number { color: #1d4ed8; }
       .muted { color: #98a2b3; }
@@ -416,8 +430,8 @@ function promoHtml({ width, height }) {
         background: #fffbeb;
         font: 800 ${large ? 11 : 4}px/1 ui-sans-serif, system-ui, sans-serif;
       }
-      .indent-1 { padding-left: ${large ? 28 : 11}px; }
-      .indent-2 { padding-left: ${large ? 52 : 20}px; }
+      .indent-1 { padding-left: ${large ? 52 : 21}px; }
+      .indent-2 { padding-left: ${large ? 76 : 30}px; }
       .history {
         position: absolute;
         top: ${large ? 104 : 57}px;
@@ -475,12 +489,13 @@ function promoHtml({ width, height }) {
           <span class="tab">$.shipping <span class="badge">parsed</span></span>
         </div>
         <div class="rows">
-          <div class="row"><span class="key">"$"</span><span class="badge">parsed</span><span class="muted">{ 5 keys }</span></div>
-          <div class="row indent-1"><span class="key">"orderId"</span><span class="muted">:</span><span class="string">"ORD-2026-001"</span></div>
-          <div class="row indent-1"><span class="key">"payload"</span><span class="muted">:</span><span class="parse">Parse as JSON</span></div>
-          <div class="row indent-1"><span class="key">"customer"</span><span class="muted">:</span><span class="muted">{ 2 keys }</span></div>
-          <div class="row indent-1"><span class="key">"items"</span><span class="muted">:</span><span class="muted">[ 2 items ]</span></div>
-          <div class="row indent-1"><span class="key">"shipping"</span><span class="muted">:</span><span class="badge">parsed</span></div>
+          <div class="row" data-line="1"><span class="key">$</span><span class="badge">parsed</span><span class="muted">{</span></div>
+          <div class="row indent-1" data-line="2"><span class="key">"orderId"</span><span class="muted">:</span><span class="string">"ORD-2026-001"</span></div>
+          <div class="row indent-1" data-line="3"><span class="key">"payload"</span><span class="muted">:</span><span class="parse">Parse as JSON</span></div>
+          <div class="row indent-1" data-line="4"><span class="key">"customer"</span><span class="muted">:</span><span class="muted">{…} 2 keys</span></div>
+          <div class="row indent-1" data-line="8"><span class="key">"items"</span><span class="muted">:</span><span class="muted">[…] 2 items</span></div>
+          <div class="row indent-1" data-line="12"><span class="key">"shipping"</span><span class="muted">:</span><span class="badge">parsed</span><span class="muted">{…}</span></div>
+          <div class="row" data-line="17"><span class="muted">}</span></div>
         </div>
         <aside class="history">
           <div class="history-title">History</div>
@@ -510,6 +525,11 @@ async function main() {
   await Promise.all(
     LEGACY_SCREENSHOTS.map((filename) => rm(resolve(STORE_DIR, filename), { force: true })),
   );
+
+  if (process.argv.includes('--sources-only')) {
+    console.log('Generated listing and HTML sources; capture images with the connected browser.');
+    return;
+  }
 
   const server = await startStaticServer();
   try {

@@ -40,6 +40,11 @@ The current store presentation centers on three product capabilities:
 npm run store-assets
 ```
 
+When browser automation must use a connected browser instead of `playwright-cli`, run
+`npm run store-assets -- --sources-only` to regenerate listing and HTML sources without
+launching a browser. Capture the promo HTML at its named dimensions and the product
+screenshots at 1280×800, saving both the source captures and their corresponding outputs.
+
 ## Contracts
 
 - Keep runtime icons under `assets/`.

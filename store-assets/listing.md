@@ -29,6 +29,8 @@ AZ JSON Explorer can replace raw JSON pages directly in Chrome or open manual in
 
 The interface is available in English and Simplified Chinese and follows Chrome's UI language automatically. Light and dark themes follow the browser's color preference in both standalone and embedded viewers.
 
+Tree line numbers stay fixed when nodes are collapsed, including parsed JSON strings. Closing brackets have their own rows, and up to ten ancestor levels remain visible while scrolling through deep structures.
+
 History is stored locally in your browser until you clean it. JSON content is never uploaded or synced to an external server.
 
 Like AZ JSON Explorer? Star the project on GitHub:

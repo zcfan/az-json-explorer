@@ -13,7 +13,7 @@
     "message": "Open a new standalone JSON viewer"
   },
   "versionUpdateSuffix": {
-    "message": "adds dark mode that follows your browser."
+    "message": "adds tree line numbers that stay fixed when you collapse nodes."
   },
   "seeWhatsNew": {
     "message": "See what’s new"
