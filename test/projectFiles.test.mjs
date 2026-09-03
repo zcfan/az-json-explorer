@@ -1125,11 +1125,11 @@ test('sticky ancestors are navigation-only and capped at ten rows', async () => 
   );
 
   assert.match(viewer, /const MAX_STICKY_ANCESTOR_ROWS = 10;/);
-  assert.match(viewer, /const STICKY_COVERED_THRESHOLD = 3;/);
-  assert.match(viewer, /createParentRowIndexes\(this\.rows\)/);
+  assert.doesNotMatch(viewer, /STICKY_COVERED_THRESHOLD/);
+  assert.match(viewer, /createStickyRowModel\(this\.rows\)/);
   assert.match(
     viewer,
-    /ROW_HEIGHT,\s+MAX_STICKY_ANCESTOR_ROWS,\s+STICKY_COVERED_THRESHOLD,/,
+    /ROW_HEIGHT,\s+MAX_STICKY_ANCESTOR_ROWS,/,
   );
   assert.doesNotMatch(viewer, /getStickyRowLimit|MAX_STICKY_VIEWPORT_RATIO/);
   assert.match(stickyRenderer, /className = 'jt-sticky-row'/);

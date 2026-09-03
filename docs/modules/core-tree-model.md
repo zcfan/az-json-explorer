@@ -48,6 +48,7 @@ Parse failures keep the last successful parsed value but switch display mode to 
 
 It returns rows with:
 
+- `rowType: 'node'` for data nodes, or `rowType: 'close'` for structural closing brackets
 - raw `value`
 - `effectiveValue`, which may be parsed cache content
 - raw and effective kinds
@@ -55,6 +56,14 @@ It returns rows with:
 - parse state and parse errors
 
 The worker converts these internal rows into UI-safe summaries before sending them to the main thread.
+
+Expanded non-empty objects and arrays have an opening bracket on their node row and a
+separate closing row after their visible descendants. Closing rows share the container's
+canonical path and display depth, but are not additional JSON nodes. They carry only
+their row type, path identity, depth, and effective container kind. Empty containers stay
+on one line as `{}` / `[]`; folded containers show `{…}` / `[…]` with their item count.
+Closing rows count toward the visible-row limit and yield budget. A truncated subtree
+does not receive an invented closing row.
 
 ## Contracts
 

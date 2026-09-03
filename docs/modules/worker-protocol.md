@@ -105,6 +105,7 @@ This lets tab or search-query changes update metadata without rewriting a large 
 `collect-visible-rows`:
 
 - Uses `collectVisibleRows` and returns display rows only.
+- Distinguishes data-node rows (`rowType: 'node'`) from closing-bracket rows (`rowType: 'close'`). A closing row contains only its owner's canonical path, display depth, effective container kind, and closing-bracket text; it has no node actions or value payload.
 - Adds summary fields such as `displayValue`, `valueTruncated`, `valueLength`, `canParseAsJson`, `hasParsed`, `parsedKind`, and `copyPath`.
 - Accepts `expansionMode`, `expandedKeys`, `recursiveExpandedKeys`, and `collapsedKeys`.
 - Accepts `rootPath` to scope collection to an isolated subtree while preserving canonical paths.

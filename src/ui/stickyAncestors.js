@@ -1,23 +1,42 @@
-export function createParentRowIndexes(rows) {
+// Closing rows belong to their opening node, but can never become ancestors.
+// A container ends at the TOP of its closing row (the last content row's bottom).
+export function createStickyRowModel(rows) {
   const parentIndexes = new Int32Array(rows.length);
   parentIndexes.fill(-1);
-  const latestIndexByDepth = [];
+  const endIndexes = new Int32Array(rows.length);
+  endIndexes.fill(rows.length);
+  const stack = [];
+
+  function finishToDepth(depth, endIndex) {
+    while (stack.length > depth) {
+      const index = stack.pop();
+      if (index !== undefined) endIndexes[index] = endIndex;
+    }
+  }
 
   for (let index = 0; index < rows.length; index += 1) {
     const depth = rows[index]?.depth;
     if (!Number.isInteger(depth) || depth < 0) {
-      latestIndexByDepth.length = 0;
+      finishToDepth(0, index);
       continue;
     }
 
-    if (depth > 0) {
-      parentIndexes[index] = latestIndexByDepth[depth - 1] ?? -1;
+    if (rows[index].rowType === 'close') {
+      finishToDepth(depth + 1, index);
+      parentIndexes[index] = stack[depth] ?? -1;
+      finishToDepth(depth, index);
+      endIndexes[index] = index + 1;
+      continue;
     }
-    latestIndexByDepth[depth] = index;
-    latestIndexByDepth.length = depth + 1;
+
+    finishToDepth(depth, index);
+    if (depth > 0) {
+      parentIndexes[index] = stack[depth - 1] ?? -1;
+    }
+    stack[depth] = index;
   }
 
-  return parentIndexes;
+  return { parentIndexes, endIndexes };
 }
 
 export function getStickyAncestorIndexes(parentIndexes, rowIndex, maxCount = 10) {
@@ -60,12 +79,11 @@ export function getStickyExitScrollTop(
   return Math.max(0, (rowIndex - ancestorCount) * rowHeight);
 }
 
-export function getStickyViewportAncestorIndexes(
-  parentIndexes,
+export function getStickyViewportState(
+  { parentIndexes, endIndexes },
   scrollTop,
   rowHeight,
   maxCount = 10,
-  coveredThreshold = 0,
 ) {
   if (
     !parentIndexes ||
@@ -74,18 +92,17 @@ export function getStickyViewportAncestorIndexes(
     scrollTop < 0 ||
     !Number.isFinite(rowHeight) ||
     rowHeight <= 0 ||
-    !Number.isFinite(coveredThreshold) ||
-    coveredThreshold < 0
+    !Number.isInteger(maxCount) ||
+    maxCount <= 0
   ) {
-    return [];
+    return { ancestors: [], height: 0 };
   }
 
   const topRowIndex = Math.min(
     Math.floor(scrollTop / rowHeight),
     parentIndexes.length - 1,
   );
-  const topRowOffset = scrollTop - topRowIndex * rowHeight;
-  let deepestCoveredAncestorIndexes = [];
+  let ancestors = [];
 
   for (let offset = 0; offset <= maxCount + 1; offset += 1) {
     const rowIndex = topRowIndex + offset;
@@ -93,18 +110,33 @@ export function getStickyViewportAncestorIndexes(
       break;
     }
 
-    const ancestorIndexes = getStickyAncestorIndexes(parentIndexes, rowIndex, maxCount);
-    const rowTop = offset * rowHeight - topRowOffset;
-    const stickyBottom = ancestorIndexes.length * rowHeight;
-    const coveredPixels = stickyBottom - rowTop;
+    const candidate = [];
+    for (const ancestorIndex of getStickyAncestorIndexes(parentIndexes, rowIndex, maxCount)) {
+      const slotTop = candidate.length * rowHeight;
+      const coveredPixels = slotTop - (ancestorIndex * rowHeight - scrollTop);
+      const endTop = endIndexes[ancestorIndex] * rowHeight - scrollTop;
+      // Pin at the exact contact boundary. Waiting for a coverage threshold
+      // lets the source row slide under the stack before snapping back down.
+      if (coveredPixels <= 0 || endTop <= slotTop) {
+        break;
+      }
+      candidate.push({
+        rowIndex: ancestorIndex,
+        top: Math.min(slotTop, endTop - rowHeight),
+      });
+      // A moving row is the innermost visible sticky ancestor.
+      if (endTop < slotTop + rowHeight) break;
+    }
+    // Prefer the nearest chain when the ten-row cap hides outer ancestors.
     if (
-      coveredPixels > 0 &&
-      coveredPixels >= coveredThreshold &&
-      ancestorIndexes.length > deepestCoveredAncestorIndexes.length
+      candidate.length > ancestors.length ||
+      (candidate.length === ancestors.length &&
+        candidate.at(-1)?.rowIndex > ancestors.at(-1)?.rowIndex)
     ) {
-      deepestCoveredAncestorIndexes = ancestorIndexes;
+      ancestors = candidate;
     }
   }
 
-  return deepestCoveredAncestorIndexes;
+  const last = ancestors.at(-1);
+  return { ancestors, height: last ? last.top + rowHeight : 0 };
 }

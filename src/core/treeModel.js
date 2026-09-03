@@ -80,6 +80,7 @@ function createRow({
     (expansionMode === 'all' || recursivelyExpanded || expandedKeys.has(rowPathKey));
 
   return {
+    rowType: 'node',
     key,
     path,
     pathKey: rowPathKey,
@@ -117,6 +118,15 @@ export async function collectVisibleRows(rootValue, options = {}) {
   const rows = [];
   let visitedSinceYield = 0;
 
+  async function appendRow(row) {
+    rows.push(row);
+    visitedSinceYield += 1;
+    if (visitedSinceYield >= yieldEvery) {
+      visitedSinceYield = 0;
+      await waitForNextTurn();
+    }
+  }
+
   async function visit({ key, path, value, depth, withinRecursiveExpansion = false }) {
     if (rows.length >= maxRows) {
       return;
@@ -134,13 +144,7 @@ export async function collectVisibleRows(rootValue, options = {}) {
       recursivelyExpanded,
       parseCache,
     });
-    rows.push(row);
-    visitedSinceYield += 1;
-
-    if (visitedSinceYield >= yieldEvery) {
-      visitedSinceYield = 0;
-      await waitForNextTurn();
-    }
+    await appendRow(row);
 
     if (!row.expanded || rows.length >= maxRows) {
       return;
@@ -160,6 +164,14 @@ export async function collectVisibleRows(rootValue, options = {}) {
         return;
       }
     }
+
+    await appendRow({
+      rowType: 'close',
+      path: row.path,
+      pathKey: row.pathKey,
+      depth: row.depth,
+      effectiveKind: row.effectiveKind,
+    });
   }
 
   await visit({ key: '$', path: rootPath, value: rootValue, depth: 0 });

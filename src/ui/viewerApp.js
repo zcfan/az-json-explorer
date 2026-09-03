@@ -38,9 +38,9 @@ import {
   splitHighlightedText,
 } from './searchHighlight.js';
 import {
-  createParentRowIndexes,
+  createStickyRowModel,
   getStickyExitScrollTop,
-  getStickyViewportAncestorIndexes,
+  getStickyViewportState,
 } from './stickyAncestors.js';
 import { createStringSearchSegments } from './stringSearchHighlight.js';
 import {
@@ -72,7 +72,6 @@ import {
 const ROW_HEIGHT = 18;
 const INDENT_WIDTH = 24;
 const MAX_STICKY_ANCESTOR_ROWS = 10;
-const STICKY_COVERED_THRESHOLD = 3;
 const OVERSCAN_ROWS = 14;
 const MAX_VISIBLE_ROWS = 100000;
 const AUTO_EXPAND_MAX_ROWS = 5000;
@@ -141,7 +140,7 @@ class JsonViewerApp {
     this.nextRequestId = 1;
     this.hasParsedRoot = false;
     this.rows = [];
-    this.parentRowIndexes = new Int32Array();
+    this.stickyRowModel = createStickyRowModel([]);
     this.locatedRowIndex = -1;
     this.locatedRowTimer = 0;
     this.expansion = createExplicitExpansionState();
@@ -1732,7 +1731,7 @@ class JsonViewerApp {
     if (!response.ok) {
       this.hasParsedRoot = false;
       this.rows = [];
-      this.parentRowIndexes = new Int32Array();
+      this.stickyRowModel = createStickyRowModel([]);
       this.showError(response.error);
       this.setStatus(translate('jsonParseFailed', 'JSON parse failed.'));
       return;
@@ -1793,7 +1792,7 @@ class JsonViewerApp {
     if (!response.ok) {
       this.hasParsedRoot = false;
       this.rows = [];
-      this.parentRowIndexes = new Int32Array();
+      this.stickyRowModel = createStickyRowModel([]);
       this.showError(response.error);
       this.setStatus(translate('jsonParseFailed', 'JSON parse failed.'));
       return;
@@ -1858,7 +1857,7 @@ class JsonViewerApp {
 
     this.clearLocatedRowHighlight();
     this.rows = response.rows;
-    this.parentRowIndexes = createParentRowIndexes(this.rows);
+    this.stickyRowModel = createStickyRowModel(this.rows);
     this.hasRowLimit = response.truncated;
     this.elements.spacer.style.height = `${this.rows.length * ROW_HEIGHT}px`;
     this.renderVisibleRows();
@@ -1923,25 +1922,31 @@ class JsonViewerApp {
   }
 
   renderStickyAncestors(scrollTop) {
-    const ancestorIndexes = getStickyViewportAncestorIndexes(
-      this.parentRowIndexes,
+    const { ancestors, height } = getStickyViewportState(
+      this.stickyRowModel,
       scrollTop,
       ROW_HEIGHT,
       MAX_STICKY_ANCESTOR_ROWS,
-      STICKY_COVERED_THRESHOLD,
     );
 
-    if (ancestorIndexes.length === 0) {
+    if (ancestors.length === 0) {
       this.clearStickyAncestors();
       return;
     }
 
-    const fragment = document.createDocumentFragment();
-    for (const rowIndex of ancestorIndexes) {
-      fragment.append(this.createStickyAncestorElement(this.rows[rowIndex], rowIndex));
+    const content = document.createElement('div');
+    content.className = 'jt-sticky-content';
+    content.style.height = `${height}px`;
+    content.style.width = `${this.elements.rowLayer.scrollWidth}px`;
+    for (const [index, { rowIndex, top }] of ancestors.entries()) {
+      const element = this.createStickyAncestorElement(this.rows[rowIndex], rowIndex);
+      element.style.top = `${top}px`;
+      element.style.zIndex = String(ancestors.length - index);
+      content.append(element);
     }
-    this.elements.stickyLayer.replaceChildren(fragment);
+    this.elements.stickyLayer.replaceChildren(content);
     this.elements.stickyLayer.hidden = false;
+    content.style.width = `${Math.max(this.elements.rowLayer.scrollWidth, content.scrollWidth)}px`;
   }
 
   createStickyAncestorElement(row, rowIndex) {
@@ -1990,6 +1995,11 @@ class JsonViewerApp {
       button.append(colon);
     }
 
+    const bracket = document.createElement('span');
+    bracket.className = `jt-value jt-effective-${row.effectiveKind}`;
+    bracket.textContent = row.effectiveKind === 'array' ? '[' : '{';
+    button.append(bracket);
+
     return button;
   }
 
@@ -1997,7 +2007,7 @@ class JsonViewerApp {
     const { tree } = this.elements;
     this.locatedRowIndex = rowIndex;
     tree.scrollTop = getStickyExitScrollTop(
-      this.parentRowIndexes,
+      this.stickyRowModel.parentIndexes,
       rowIndex,
       ROW_HEIGHT,
       MAX_STICKY_ANCESTOR_ROWS,
@@ -2017,6 +2027,21 @@ class JsonViewerApp {
 
   createRowElement(row, index) {
     const element = document.createElement('div');
+    if (row.rowType === 'close') {
+      element.className = 'jt-row jt-row-close';
+      element.dataset.rowIndex = String(index);
+      element.style.transform = `translateY(${index * ROW_HEIGHT}px)`;
+      const indent = document.createElement('span');
+      indent.className = row.depth > 0 ? 'jt-indent jt-indent-guided' : 'jt-indent';
+      indent.style.width = `${row.depth * INDENT_WIDTH}px`;
+      const gutter = document.createElement('span');
+      gutter.className = 'jt-bracket-space';
+      const bracket = document.createElement('span');
+      bracket.className = `jt-value jt-effective-${row.effectiveKind}`;
+      bracket.textContent = row.displayValue;
+      element.append(indent, gutter, bracket);
+      return element;
+    }
     const searchState = getRowSearchState(row, this.searchResults, this.selectedSearchIndex);
     element.className = [
       'jt-row',
@@ -3158,7 +3183,9 @@ class JsonViewerApp {
     this.expansion = revealExpansionPaths(this.expansion, ancestorPathKeys);
 
     await this.refreshRows();
-    const rowIndex = this.rows.findIndex((row) => row.pathKey === match.pathKey);
+    const rowIndex = this.rows.findIndex(
+      (row) => row.rowType !== 'close' && row.pathKey === match.pathKey,
+    );
     if (rowIndex !== -1) {
       this.elements.tree.scrollTop = getCenteredRowScrollTop(
         rowIndex,

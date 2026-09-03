@@ -1079,9 +1079,7 @@
   position: sticky;
   z-index: 3;
   top: 0;
-  display: flex;
   height: 0;
-  flex-direction: column;
   overflow: visible;
   pointer-events: none;
 }
@@ -1090,8 +1088,16 @@
   display: none;
 }
 
+.jt-sticky-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  box-shadow: 0 1px 0 var(--jt-sticky-shadow);
+}
+
 .jt-sticky-row {
-  position: relative;
+  position: absolute;
   display: flex;
   flex: 0 0 18px;
   width: 100%;
@@ -1118,11 +1124,8 @@
   outline-offset: -1px;
 }
 
-.jt-sticky-row:last-child {
-  box-shadow: 0 1px 0 var(--jt-sticky-shadow);
-}
-
-.jt-sticky-toggle-space {
+.jt-sticky-toggle-space,
+.jt-bracket-space {
   flex: 0 0 24px;
 }
 
@@ -1150,6 +1153,10 @@
 
 .jt-row:hover {
   background: var(--jt-surface-subtle);
+}
+
+.jt-row-close:hover {
+  background: transparent;
 }
 
 .jt-row-located {

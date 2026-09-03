@@ -39,6 +39,13 @@ test('marks row highlight state from search result paths and sources', () => {
   });
 });
 
+test('closing rows do not duplicate their container search highlight', () => {
+  const matches = [{ pathKey: '["tags"]', source: 'key' }];
+  assert.deepEqual(getRowSearchState({ rowType: 'close', pathKey: '["tags"]' }, matches, 0), {
+    highlighted: false, current: false, keyMatched: false, valueMatched: false,
+  });
+});
+
 test('search navigation starts at the nearest result in the requested direction', () => {
   assert.equal(getSearchNavigationIndex(-1, 1, 4), 0);
   assert.equal(getSearchNavigationIndex(-1, -1, 4), 3);

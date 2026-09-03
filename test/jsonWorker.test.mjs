@@ -239,7 +239,7 @@ test('worker restores a saved history session and parsed string cache', async ()
     assert.deepEqual(reopened.session.tabs, session.tabs);
     assert.equal(rows.ok, true);
     assert.deepEqual(
-      rows.rows.map((row) => [row.path, row.effectiveKind]),
+      rows.rows.filter((row) => row.rowType !== 'close').map((row) => [row.path, row.effectiveKind]),
       [
         [['payload'], 'object'],
         [['payload', 'needle'], 'boolean'],
@@ -601,17 +601,48 @@ test('worker collects visible row summaries from the retained root without cloni
   assert.equal(rowsResponse.ok, true);
   assert.equal(rowsResponse.truncated, false);
   assert.deepEqual(
-    rowsResponse.rows.map((row) => [row.depth, row.key, row.kind, row.displayValue]),
+    rowsResponse.rows.filter((row) => row.rowType !== 'close').map((row) => [row.depth, row.key, row.kind, row.displayValue]),
     [
-      [0, '$', 'object', ''],
-      [1, 'items', 'array', ''],
-      [2, 0, 'object', '{1 keys}'],
-      [2, 1, 'object', '{1 keys}'],
+      [0, '$', 'object', '{'],
+      [1, 'items', 'array', '['],
+      [2, 0, 'object', '{…} 1 keys'],
+      [2, 1, 'object', '{…} 1 keys'],
       [1, 'ok', 'boolean', 'true'],
     ],
   );
   assert.equal('value' in rowsResponse.rows[0], false);
   assert.equal('effectiveValue' in rowsResponse.rows[0], false);
+  assert.deepEqual(
+    rowsResponse.rows.filter((row) => row.rowType === 'close').map((row) => [row.path, row.displayValue]),
+    [[['items'], ']'], [[], '}']],
+  );
+  for (const row of rowsResponse.rows) {
+    assert.equal('value' in row, false);
+    assert.equal('effectiveValue' in row, false);
+  }
+});
+
+test('worker formats empty, folded and parsed containers with matching brackets', async () => {
+  const worker = new Worker(new URL('../src/worker/jsonWorker.js', import.meta.url), { type: 'module' });
+  const send = (message) => new Promise((resolve, reject) => {
+    worker.once('message', resolve);
+    worker.once('error', reject);
+    worker.postMessage(message);
+  });
+  try {
+    await send({ type: 'parse-root', text: JSON.stringify({ emptyObject: {}, emptyArray: [], folded: { x: 1 }, payload: '[{"value":1}]' }) });
+    await send({ type: 'parse-string', path: ['payload'] });
+    const result = await send({ type: 'collect-visible-rows', expandedKeys: [pathKey([]), pathKey(['payload'])] });
+    assert.deepEqual(result.rows.map((row) => [row.rowType, row.displayValue]), [
+      ['node', '{'], ['node', '{}'], ['node', '[]'], ['node', '{…} 1 keys'],
+      ['node', '['], ['node', '{…} 1 keys'], ['close', ']'], ['close', '}'],
+    ]);
+    assert.equal(result.rows[4].parsed, true);
+    const copy = await send({ type: 'copy-node', path: ['payload'], format: 'raw-string' });
+    assert.equal(copy.text, '[{"value":1}]');
+  } finally {
+    await worker.terminate();
+  }
 });
 
 test('worker scopes visible rows and search to an isolated root path', async () => {
@@ -652,7 +683,7 @@ test('worker scopes visible rows and search to an isolated root path', async () 
 
     assert.equal(rowsResponse.ok, true);
     assert.deepEqual(
-      rowsResponse.rows.map((row) => [row.depth, row.key, row.path]),
+      rowsResponse.rows.filter((row) => row.rowType !== 'close').map((row) => [row.depth, row.key, row.path]),
       [
         [0, '$', ['scope']],
         [1, 'inside', ['scope', 'inside']],
@@ -710,7 +741,7 @@ test('a parsed-string tab keeps its parsed root mode after the source row return
     assert.equal(response.rows[0].parsedKind, 'object');
     assert.equal(response.rows[0].valueLength, payloadText.length);
     assert.deepEqual(
-      response.rows.map((row) => [row.key, row.path, row.effectiveKind]),
+      response.rows.filter((row) => row.rowType !== 'close').map((row) => [row.key, row.path, row.effectiveKind]),
       [
         ['$', ['payload'], 'object'],
         ['nested', ['payload', 'nested'], 'object'],
@@ -770,7 +801,7 @@ test('an isolated tab keeps parsed ancestor modes needed to resolve its nested p
     });
 
     assert.deepEqual(
-      rowsResponse.rows.map((row) => [row.key, row.path]),
+      rowsResponse.rows.filter((row) => row.rowType !== 'close').map((row) => [row.key, row.path]),
       [
         ['$', ['payload', 'nested']],
         ['text', ['payload', 'nested', 'text']],
@@ -1178,7 +1209,7 @@ test('worker expands all containers with collapsed exceptions and enforces max r
       expansionMode: 'all',
       expandedKeys: [],
       collapsedKeys: [pathKey(['closed'])],
-      maxRows: 5,
+      maxRows: 7,
       yieldEvery: 2,
     });
   } finally {
@@ -1189,7 +1220,7 @@ test('worker expands all containers with collapsed exceptions and enforces max r
   assert.equal(rowsResponse.ok, true);
   assert.equal(rowsResponse.truncated, true);
   assert.deepEqual(
-    rowsResponse.rows.map((row) => [row.pathKey, row.expanded]),
+    rowsResponse.rows.filter((row) => row.rowType !== 'close').map((row) => [row.pathKey, row.expanded]),
     [
       [pathKey([]), true],
       [pathKey(['open']), true],
@@ -1291,7 +1322,7 @@ test('worker applies compact recursive subtree expansion with collapsed exceptio
     });
 
     assert.deepEqual(
-      response.rows.map((row) => [row.pathKey, row.expanded, row.recursivelyExpanded]),
+      response.rows.filter((row) => row.rowType !== 'close').map((row) => [row.pathKey, row.expanded, row.recursivelyExpanded]),
       [
         [pathKey([]), true, false],
         [pathKey(['open']), true, true],

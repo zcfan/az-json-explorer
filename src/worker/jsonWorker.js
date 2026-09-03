@@ -456,14 +456,25 @@ function createParseCacheAdapter(displayModeOverrides = new Map()) {
 }
 
 function createDisplayRow(row, parseCache) {
+  if (row.rowType === 'close') {
+    return {
+      ...row,
+      displayValue: row.effectiveKind === 'array' ? ']' : '}',
+    };
+  }
   const parsedValue = parseCache.getParsed(row.path);
-  const isExpandedContainer =
-    row.expanded && (row.effectiveKind === 'array' || row.effectiveKind === 'object');
+  const isContainer = row.effectiveKind === 'array' || row.effectiveKind === 'object';
+  const openingBracket = row.effectiveKind === 'array' ? '[' : '{';
+  const closingBracket = row.effectiveKind === 'array' ? ']' : '}';
   const valueSummary =
     row.parsed || typeof row.value !== 'string'
       ? {
-          displayValue: isExpandedContainer
-            ? ''
+          displayValue: isContainer
+            ? row.expanded
+              ? openingBracket
+              : row.expandable
+                ? `${openingBracket}…${closingBracket} ${formatJsonValue(row.effectiveValue).slice(1, -1)}`
+                : `${openingBracket}${closingBracket}`
             : row.parsed
               ? summarizeContainer(row.effectiveValue)
               : formatJsonValue(row.value),
@@ -473,6 +484,7 @@ function createDisplayRow(row, parseCache) {
       : summarizeString(row.value);
 
   return {
+    rowType: row.rowType,
     key: row.key,
     path: row.path,
     pathKey: row.pathKey,

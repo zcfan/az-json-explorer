@@ -33,6 +33,9 @@ export function splitHighlightedText(text, query, { caseSensitive = false } = {}
 }
 
 export function getRowSearchState(row, matches, selectedIndex) {
+  if (row.rowType === 'close') {
+    return { highlighted: false, current: false, keyMatched: false, valueMatched: false };
+  }
   const rowMatches = matches
     .map((match, index) => ({ match, index }))
     .filter(({ match }) => match.pathKey === row.pathKey);

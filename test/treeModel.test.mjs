@@ -9,6 +9,32 @@ import {
   pathKey,
 } from '../src/core/treeModel.js';
 
+test('expanded containers have distinct closing rows with the same canonical path', async () => {
+  const rows = await collectVisibleRows({ tags: ['one'], empty: {} }, { expansionMode: 'all' });
+  assert.deepEqual(rows.map((row) => [row.rowType, row.depth, row.path]), [
+    ['node', 0, []],
+    ['node', 1, ['tags']],
+    ['node', 2, ['tags', 0]],
+    ['close', 1, ['tags']],
+    ['node', 1, ['empty']],
+    ['close', 0, []],
+  ]);
+});
+
+test('folding removes closing rows and truncation does not invent subtree endings', async () => {
+  const value = { tags: ['one', 'two'], empty: [] };
+  const folded = await collectVisibleRows(value, {
+    expansionMode: 'all', collapsedKeys: new Set([pathKey(['tags'])]),
+  });
+  assert.deepEqual(folded.filter((row) => row.rowType === 'close').map((row) => row.path), [[]]);
+  for (const maxRows of [1, 2, 3, 4, 5]) {
+    const truncated = await collectVisibleRows(value, { expansionMode: 'all', maxRows, yieldEvery: 1 });
+    assert.equal(truncated.length, maxRows);
+    assert.equal(truncated.some((row) => row.rowType === 'close' && row.path.length === 0), false);
+    assert.equal(truncated.some((row) => row.rowType === 'close' && row.path[0] === 'tags'), maxRows === 5);
+  }
+});
+
 test('classifies JSON value kinds', () => {
   assert.equal(getNodeKind(null), 'null');
   assert.equal(getNodeKind([]), 'array');
@@ -43,7 +69,7 @@ test('collects only visible rows based on expansion state', async () => {
   const rows = await collectVisibleRows(value, { expandedKeys, yieldEvery: 2 });
 
   assert.deepEqual(
-    rows.map((row) => [row.depth, row.key, row.kind, row.expandable, row.expanded]),
+    rows.filter((row) => row.rowType !== 'close').map((row) => [row.depth, row.key, row.kind, row.expandable, row.expanded]),
     [
       [0, '$', 'object', true, true],
       [1, 'users', 'array', true, true],
@@ -64,7 +90,7 @@ test('collects an isolated subtree while preserving canonical paths', async () =
   });
 
   assert.deepEqual(
-    rows.map((row) => [row.depth, row.key, row.path, row.pathKey]),
+    rows.filter((row) => row.rowType !== 'close').map((row) => [row.depth, row.key, row.path, row.pathKey]),
     [
       [0, '$', ['users'], pathKey(['users'])],
       [1, 0, ['users', 0], pathKey(['users', 0])],
@@ -84,7 +110,7 @@ test('uses cached parsed string as expandable children without losing raw string
   });
 
   assert.deepEqual(
-    rows.map((row) => ({
+    rows.filter((row) => row.rowType !== 'close').map((row) => ({
       key: row.key,
       kind: row.kind,
       parsed: row.parsed,
@@ -123,7 +149,7 @@ test('all mode expands every container except collapsed path exceptions', async 
   });
 
   assert.deepEqual(
-    rows.map((row) => [row.pathKey, row.expanded]),
+    rows.filter((row) => row.rowType !== 'close').map((row) => [row.pathKey, row.expanded]),
     [
       [pathKey([]), true],
       [pathKey(['open']), true],
@@ -148,7 +174,7 @@ test('all mode expands parsed string containers without parsing raw strings', as
   });
 
   assert.deepEqual(
-    rows.map((row) => [row.pathKey, row.expandable, row.expanded]),
+    rows.filter((row) => row.rowType !== 'close').map((row) => [row.pathKey, row.expandable, row.expanded]),
     [
       [pathKey([]), true, true],
       [pathKey(['parsed']), true, true],
@@ -171,7 +197,7 @@ test('recursive roots expand only their subtree in explicit mode', async () => {
   });
 
   assert.deepEqual(
-    rows.map((row) => [row.pathKey, row.expanded, row.recursivelyExpanded]),
+    rows.filter((row) => row.rowType !== 'close').map((row) => [row.pathKey, row.expanded, row.recursivelyExpanded]),
     [
       [pathKey([]), true, false],
       [pathKey(['open']), true, true],

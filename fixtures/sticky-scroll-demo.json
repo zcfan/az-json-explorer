@@ -1,0 +1,4233 @@
+{
+  "demo": "Sticky scroll context — synthetic test data",
+  "scenarios": [
+    "01：连续长列表，确认祖先固定稳定",
+    "02：兄弟分支切换，确认祖先路径及时替换",
+    "03：超过 10 层嵌套，确认只固定最近 10 个祖先",
+    "04：特殊字符与长 key，检查路径和横向滚动",
+    "05：对 payload 执行 Parse as JSON，检查 parsed 祖先标记",
+    "06：空容器和基本类型，以及文档尾部边界"
+  ],
+  "01_long_list": {
+    "section": "长列表开始",
+    "rows": [
+      {
+        "id": "long-list-001",
+        "title": "第 1 条：滚动时检查上方祖先路径是否稳定",
+        "status": "queued",
+        "progress": 0,
+        "enabled": true,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-0",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-1"
+          ],
+          "message": "long-list / 1：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-002",
+        "title": "第 2 条：滚动时检查上方祖先路径是否稳定",
+        "status": "running",
+        "progress": 1,
+        "enabled": false,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-1",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-2"
+          ],
+          "message": "long-list / 2：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-003",
+        "title": "第 3 条：滚动时检查上方祖先路径是否稳定",
+        "status": "completed",
+        "progress": 2,
+        "enabled": true,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-2",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-3"
+          ],
+          "message": "long-list / 3：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-004",
+        "title": "第 4 条：滚动时检查上方祖先路径是否稳定",
+        "status": "queued",
+        "progress": 3,
+        "enabled": false,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-3",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-4"
+          ],
+          "message": "long-list / 4：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-005",
+        "title": "第 5 条：滚动时检查上方祖先路径是否稳定",
+        "status": "running",
+        "progress": 4,
+        "enabled": true,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-4",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-5"
+          ],
+          "message": "long-list / 5：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-006",
+        "title": "第 6 条：滚动时检查上方祖先路径是否稳定",
+        "status": "completed",
+        "progress": 5,
+        "enabled": false,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-0",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-6"
+          ],
+          "message": "long-list / 6：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-007",
+        "title": "第 7 条：滚动时检查上方祖先路径是否稳定",
+        "status": "queued",
+        "progress": 6,
+        "enabled": true,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-1",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-7"
+          ],
+          "message": "long-list / 7：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-008",
+        "title": "第 8 条：滚动时检查上方祖先路径是否稳定",
+        "status": "running",
+        "progress": 7,
+        "enabled": false,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-2",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-8"
+          ],
+          "message": "long-list / 8：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-009",
+        "title": "第 9 条：滚动时检查上方祖先路径是否稳定",
+        "status": "completed",
+        "progress": 8,
+        "enabled": true,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-3",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-9"
+          ],
+          "message": "long-list / 9：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-010",
+        "title": "第 10 条：滚动时检查上方祖先路径是否稳定",
+        "status": "queued",
+        "progress": 9,
+        "enabled": false,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-4",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-10"
+          ],
+          "message": "long-list / 10：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-011",
+        "title": "第 11 条：滚动时检查上方祖先路径是否稳定",
+        "status": "running",
+        "progress": 10,
+        "enabled": true,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-0",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-11"
+          ],
+          "message": "long-list / 11：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-012",
+        "title": "第 12 条：滚动时检查上方祖先路径是否稳定",
+        "status": "completed",
+        "progress": 11,
+        "enabled": false,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-1",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-12"
+          ],
+          "message": "long-list / 12：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-013",
+        "title": "第 13 条：滚动时检查上方祖先路径是否稳定",
+        "status": "queued",
+        "progress": 12,
+        "enabled": true,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-2",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-13"
+          ],
+          "message": "long-list / 13：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-014",
+        "title": "第 14 条：滚动时检查上方祖先路径是否稳定",
+        "status": "running",
+        "progress": 13,
+        "enabled": false,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-3",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-14"
+          ],
+          "message": "long-list / 14：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-015",
+        "title": "第 15 条：滚动时检查上方祖先路径是否稳定",
+        "status": "completed",
+        "progress": 14,
+        "enabled": true,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-4",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-15"
+          ],
+          "message": "long-list / 15：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-016",
+        "title": "第 16 条：滚动时检查上方祖先路径是否稳定",
+        "status": "queued",
+        "progress": 15,
+        "enabled": false,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-0",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-16"
+          ],
+          "message": "long-list / 16：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-017",
+        "title": "第 17 条：滚动时检查上方祖先路径是否稳定",
+        "status": "running",
+        "progress": 16,
+        "enabled": true,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-1",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-17"
+          ],
+          "message": "long-list / 17：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-018",
+        "title": "第 18 条：滚动时检查上方祖先路径是否稳定",
+        "status": "completed",
+        "progress": 17,
+        "enabled": false,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-2",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-18"
+          ],
+          "message": "long-list / 18：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-019",
+        "title": "第 19 条：滚动时检查上方祖先路径是否稳定",
+        "status": "queued",
+        "progress": 18,
+        "enabled": true,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-3",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-19"
+          ],
+          "message": "long-list / 19：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-020",
+        "title": "第 20 条：滚动时检查上方祖先路径是否稳定",
+        "status": "running",
+        "progress": 19,
+        "enabled": false,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-4",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-20"
+          ],
+          "message": "long-list / 20：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-021",
+        "title": "第 21 条：滚动时检查上方祖先路径是否稳定",
+        "status": "completed",
+        "progress": 20,
+        "enabled": true,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-0",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-21"
+          ],
+          "message": "long-list / 21：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-022",
+        "title": "第 22 条：滚动时检查上方祖先路径是否稳定",
+        "status": "queued",
+        "progress": 21,
+        "enabled": false,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-1",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-22"
+          ],
+          "message": "long-list / 22：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-023",
+        "title": "第 23 条：滚动时检查上方祖先路径是否稳定",
+        "status": "running",
+        "progress": 22,
+        "enabled": true,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-2",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-23"
+          ],
+          "message": "long-list / 23：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-024",
+        "title": "第 24 条：滚动时检查上方祖先路径是否稳定",
+        "status": "completed",
+        "progress": 23,
+        "enabled": false,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-3",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-24"
+          ],
+          "message": "long-list / 24：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-025",
+        "title": "第 25 条：滚动时检查上方祖先路径是否稳定",
+        "status": "queued",
+        "progress": 24,
+        "enabled": true,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-4",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-25"
+          ],
+          "message": "long-list / 25：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-026",
+        "title": "第 26 条：滚动时检查上方祖先路径是否稳定",
+        "status": "running",
+        "progress": 25,
+        "enabled": false,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-0",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-26"
+          ],
+          "message": "long-list / 26：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-027",
+        "title": "第 27 条：滚动时检查上方祖先路径是否稳定",
+        "status": "completed",
+        "progress": 26,
+        "enabled": true,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-1",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-27"
+          ],
+          "message": "long-list / 27：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-028",
+        "title": "第 28 条：滚动时检查上方祖先路径是否稳定",
+        "status": "queued",
+        "progress": 27,
+        "enabled": false,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-2",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-28"
+          ],
+          "message": "long-list / 28：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-029",
+        "title": "第 29 条：滚动时检查上方祖先路径是否稳定",
+        "status": "running",
+        "progress": 28,
+        "enabled": true,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-3",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-29"
+          ],
+          "message": "long-list / 29：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-030",
+        "title": "第 30 条：滚动时检查上方祖先路径是否稳定",
+        "status": "completed",
+        "progress": 29,
+        "enabled": false,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-4",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-30"
+          ],
+          "message": "long-list / 30：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-031",
+        "title": "第 31 条：滚动时检查上方祖先路径是否稳定",
+        "status": "queued",
+        "progress": 30,
+        "enabled": true,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-0",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-31"
+          ],
+          "message": "long-list / 31：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-032",
+        "title": "第 32 条：滚动时检查上方祖先路径是否稳定",
+        "status": "running",
+        "progress": 31,
+        "enabled": false,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-1",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-32"
+          ],
+          "message": "long-list / 32：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-033",
+        "title": "第 33 条：滚动时检查上方祖先路径是否稳定",
+        "status": "completed",
+        "progress": 32,
+        "enabled": true,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-2",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-33"
+          ],
+          "message": "long-list / 33：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-034",
+        "title": "第 34 条：滚动时检查上方祖先路径是否稳定",
+        "status": "queued",
+        "progress": 33,
+        "enabled": false,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-3",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-34"
+          ],
+          "message": "long-list / 34：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-035",
+        "title": "第 35 条：滚动时检查上方祖先路径是否稳定",
+        "status": "running",
+        "progress": 34,
+        "enabled": true,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-4",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-35"
+          ],
+          "message": "long-list / 35：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-036",
+        "title": "第 36 条：滚动时检查上方祖先路径是否稳定",
+        "status": "completed",
+        "progress": 35,
+        "enabled": false,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-0",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-36"
+          ],
+          "message": "long-list / 36：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-037",
+        "title": "第 37 条：滚动时检查上方祖先路径是否稳定",
+        "status": "queued",
+        "progress": 36,
+        "enabled": true,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-1",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-37"
+          ],
+          "message": "long-list / 37：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-038",
+        "title": "第 38 条：滚动时检查上方祖先路径是否稳定",
+        "status": "running",
+        "progress": 37,
+        "enabled": false,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-2",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-38"
+          ],
+          "message": "long-list / 38：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-039",
+        "title": "第 39 条：滚动时检查上方祖先路径是否稳定",
+        "status": "completed",
+        "progress": 38,
+        "enabled": true,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-3",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-39"
+          ],
+          "message": "long-list / 39：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-040",
+        "title": "第 40 条：滚动时检查上方祖先路径是否稳定",
+        "status": "queued",
+        "progress": 39,
+        "enabled": false,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-4",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-40"
+          ],
+          "message": "long-list / 40：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-041",
+        "title": "第 41 条：滚动时检查上方祖先路径是否稳定",
+        "status": "running",
+        "progress": 40,
+        "enabled": true,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-0",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-41"
+          ],
+          "message": "long-list / 41：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-042",
+        "title": "第 42 条：滚动时检查上方祖先路径是否稳定",
+        "status": "completed",
+        "progress": 41,
+        "enabled": false,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-1",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-42"
+          ],
+          "message": "long-list / 42：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-043",
+        "title": "第 43 条：滚动时检查上方祖先路径是否稳定",
+        "status": "queued",
+        "progress": 42,
+        "enabled": true,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-2",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-43"
+          ],
+          "message": "long-list / 43：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-044",
+        "title": "第 44 条：滚动时检查上方祖先路径是否稳定",
+        "status": "running",
+        "progress": 43,
+        "enabled": false,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-3",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-44"
+          ],
+          "message": "long-list / 44：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-045",
+        "title": "第 45 条：滚动时检查上方祖先路径是否稳定",
+        "status": "completed",
+        "progress": 44,
+        "enabled": true,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-4",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-45"
+          ],
+          "message": "long-list / 45：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-046",
+        "title": "第 46 条：滚动时检查上方祖先路径是否稳定",
+        "status": "queued",
+        "progress": 45,
+        "enabled": false,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-0",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-46"
+          ],
+          "message": "long-list / 46：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-047",
+        "title": "第 47 条：滚动时检查上方祖先路径是否稳定",
+        "status": "running",
+        "progress": 46,
+        "enabled": true,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-1",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-47"
+          ],
+          "message": "long-list / 47：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-048",
+        "title": "第 48 条：滚动时检查上方祖先路径是否稳定",
+        "status": "completed",
+        "progress": 47,
+        "enabled": false,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-2",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-48"
+          ],
+          "message": "long-list / 48：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-049",
+        "title": "第 49 条：滚动时检查上方祖先路径是否稳定",
+        "status": "queued",
+        "progress": 48,
+        "enabled": true,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-3",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-49"
+          ],
+          "message": "long-list / 49：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-050",
+        "title": "第 50 条：滚动时检查上方祖先路径是否稳定",
+        "status": "running",
+        "progress": 49,
+        "enabled": false,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-4",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-50"
+          ],
+          "message": "long-list / 50：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-051",
+        "title": "第 51 条：滚动时检查上方祖先路径是否稳定",
+        "status": "completed",
+        "progress": 50,
+        "enabled": true,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-0",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-51"
+          ],
+          "message": "long-list / 51：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-052",
+        "title": "第 52 条：滚动时检查上方祖先路径是否稳定",
+        "status": "queued",
+        "progress": 51,
+        "enabled": false,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-1",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-52"
+          ],
+          "message": "long-list / 52：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-053",
+        "title": "第 53 条：滚动时检查上方祖先路径是否稳定",
+        "status": "running",
+        "progress": 52,
+        "enabled": true,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-2",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-53"
+          ],
+          "message": "long-list / 53：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-054",
+        "title": "第 54 条：滚动时检查上方祖先路径是否稳定",
+        "status": "completed",
+        "progress": 53,
+        "enabled": false,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-3",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-54"
+          ],
+          "message": "long-list / 54：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-055",
+        "title": "第 55 条：滚动时检查上方祖先路径是否稳定",
+        "status": "queued",
+        "progress": 54,
+        "enabled": true,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-4",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-55"
+          ],
+          "message": "long-list / 55：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-056",
+        "title": "第 56 条：滚动时检查上方祖先路径是否稳定",
+        "status": "running",
+        "progress": 55,
+        "enabled": false,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-0",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-56"
+          ],
+          "message": "long-list / 56：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-057",
+        "title": "第 57 条：滚动时检查上方祖先路径是否稳定",
+        "status": "completed",
+        "progress": 56,
+        "enabled": true,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-1",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-57"
+          ],
+          "message": "long-list / 57：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-058",
+        "title": "第 58 条：滚动时检查上方祖先路径是否稳定",
+        "status": "queued",
+        "progress": 57,
+        "enabled": false,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-2",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-58"
+          ],
+          "message": "long-list / 58：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-059",
+        "title": "第 59 条：滚动时检查上方祖先路径是否稳定",
+        "status": "running",
+        "progress": 58,
+        "enabled": true,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-3",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-59"
+          ],
+          "message": "long-list / 59：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "long-list-060",
+        "title": "第 60 条：滚动时检查上方祖先路径是否稳定",
+        "status": "completed",
+        "progress": 59,
+        "enabled": false,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-4",
+          "tags": [
+            "sticky",
+            "long-list",
+            "row-60"
+          ],
+          "message": "long-list / 60：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      }
+    ],
+    "end": "长列表结束"
+  },
+  "02_sibling_branches": {
+    "alpha": {
+      "label": "当前分支：alpha",
+      "batches": [
+        {
+          "name": "alpha-batch-A",
+          "records": [
+            {
+              "id": "alpha-A-001",
+              "title": "第 1 条：滚动时检查上方祖先路径是否稳定",
+              "status": "queued",
+              "progress": 0,
+              "enabled": true,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-0",
+                "tags": [
+                  "sticky",
+                  "alpha-A",
+                  "row-1"
+                ],
+                "message": "alpha-A / 1：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "alpha-A-002",
+              "title": "第 2 条：滚动时检查上方祖先路径是否稳定",
+              "status": "running",
+              "progress": 1,
+              "enabled": false,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-1",
+                "tags": [
+                  "sticky",
+                  "alpha-A",
+                  "row-2"
+                ],
+                "message": "alpha-A / 2：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "alpha-A-003",
+              "title": "第 3 条：滚动时检查上方祖先路径是否稳定",
+              "status": "completed",
+              "progress": 2,
+              "enabled": true,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-2",
+                "tags": [
+                  "sticky",
+                  "alpha-A",
+                  "row-3"
+                ],
+                "message": "alpha-A / 3：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "alpha-A-004",
+              "title": "第 4 条：滚动时检查上方祖先路径是否稳定",
+              "status": "queued",
+              "progress": 3,
+              "enabled": false,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-3",
+                "tags": [
+                  "sticky",
+                  "alpha-A",
+                  "row-4"
+                ],
+                "message": "alpha-A / 4：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "alpha-A-005",
+              "title": "第 5 条：滚动时检查上方祖先路径是否稳定",
+              "status": "running",
+              "progress": 4,
+              "enabled": true,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-4",
+                "tags": [
+                  "sticky",
+                  "alpha-A",
+                  "row-5"
+                ],
+                "message": "alpha-A / 5：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "alpha-A-006",
+              "title": "第 6 条：滚动时检查上方祖先路径是否稳定",
+              "status": "completed",
+              "progress": 5,
+              "enabled": false,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-0",
+                "tags": [
+                  "sticky",
+                  "alpha-A",
+                  "row-6"
+                ],
+                "message": "alpha-A / 6：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "alpha-A-007",
+              "title": "第 7 条：滚动时检查上方祖先路径是否稳定",
+              "status": "queued",
+              "progress": 6,
+              "enabled": true,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-1",
+                "tags": [
+                  "sticky",
+                  "alpha-A",
+                  "row-7"
+                ],
+                "message": "alpha-A / 7：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "alpha-A-008",
+              "title": "第 8 条：滚动时检查上方祖先路径是否稳定",
+              "status": "running",
+              "progress": 7,
+              "enabled": false,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-2",
+                "tags": [
+                  "sticky",
+                  "alpha-A",
+                  "row-8"
+                ],
+                "message": "alpha-A / 8：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "alpha-A-009",
+              "title": "第 9 条：滚动时检查上方祖先路径是否稳定",
+              "status": "completed",
+              "progress": 8,
+              "enabled": true,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-3",
+                "tags": [
+                  "sticky",
+                  "alpha-A",
+                  "row-9"
+                ],
+                "message": "alpha-A / 9：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "alpha-A-010",
+              "title": "第 10 条：滚动时检查上方祖先路径是否稳定",
+              "status": "queued",
+              "progress": 9,
+              "enabled": false,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-4",
+                "tags": [
+                  "sticky",
+                  "alpha-A",
+                  "row-10"
+                ],
+                "message": "alpha-A / 10：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "alpha-A-011",
+              "title": "第 11 条：滚动时检查上方祖先路径是否稳定",
+              "status": "running",
+              "progress": 10,
+              "enabled": true,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-0",
+                "tags": [
+                  "sticky",
+                  "alpha-A",
+                  "row-11"
+                ],
+                "message": "alpha-A / 11：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "alpha-A-012",
+              "title": "第 12 条：滚动时检查上方祖先路径是否稳定",
+              "status": "completed",
+              "progress": 11,
+              "enabled": false,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-1",
+                "tags": [
+                  "sticky",
+                  "alpha-A",
+                  "row-12"
+                ],
+                "message": "alpha-A / 12：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "alpha-A-013",
+              "title": "第 13 条：滚动时检查上方祖先路径是否稳定",
+              "status": "queued",
+              "progress": 12,
+              "enabled": true,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-2",
+                "tags": [
+                  "sticky",
+                  "alpha-A",
+                  "row-13"
+                ],
+                "message": "alpha-A / 13：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "alpha-A-014",
+              "title": "第 14 条：滚动时检查上方祖先路径是否稳定",
+              "status": "running",
+              "progress": 13,
+              "enabled": false,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-3",
+                "tags": [
+                  "sticky",
+                  "alpha-A",
+                  "row-14"
+                ],
+                "message": "alpha-A / 14：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "alpha-A-015",
+              "title": "第 15 条：滚动时检查上方祖先路径是否稳定",
+              "status": "completed",
+              "progress": 14,
+              "enabled": true,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-4",
+                "tags": [
+                  "sticky",
+                  "alpha-A",
+                  "row-15"
+                ],
+                "message": "alpha-A / 15：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "alpha-A-016",
+              "title": "第 16 条：滚动时检查上方祖先路径是否稳定",
+              "status": "queued",
+              "progress": 15,
+              "enabled": false,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-0",
+                "tags": [
+                  "sticky",
+                  "alpha-A",
+                  "row-16"
+                ],
+                "message": "alpha-A / 16：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            }
+          ]
+        },
+        {
+          "name": "alpha-batch-B",
+          "records": [
+            {
+              "id": "alpha-B-001",
+              "title": "第 1 条：滚动时检查上方祖先路径是否稳定",
+              "status": "queued",
+              "progress": 0,
+              "enabled": true,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-0",
+                "tags": [
+                  "sticky",
+                  "alpha-B",
+                  "row-1"
+                ],
+                "message": "alpha-B / 1：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "alpha-B-002",
+              "title": "第 2 条：滚动时检查上方祖先路径是否稳定",
+              "status": "running",
+              "progress": 1,
+              "enabled": false,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-1",
+                "tags": [
+                  "sticky",
+                  "alpha-B",
+                  "row-2"
+                ],
+                "message": "alpha-B / 2：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "alpha-B-003",
+              "title": "第 3 条：滚动时检查上方祖先路径是否稳定",
+              "status": "completed",
+              "progress": 2,
+              "enabled": true,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-2",
+                "tags": [
+                  "sticky",
+                  "alpha-B",
+                  "row-3"
+                ],
+                "message": "alpha-B / 3：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "alpha-B-004",
+              "title": "第 4 条：滚动时检查上方祖先路径是否稳定",
+              "status": "queued",
+              "progress": 3,
+              "enabled": false,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-3",
+                "tags": [
+                  "sticky",
+                  "alpha-B",
+                  "row-4"
+                ],
+                "message": "alpha-B / 4：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "alpha-B-005",
+              "title": "第 5 条：滚动时检查上方祖先路径是否稳定",
+              "status": "running",
+              "progress": 4,
+              "enabled": true,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-4",
+                "tags": [
+                  "sticky",
+                  "alpha-B",
+                  "row-5"
+                ],
+                "message": "alpha-B / 5：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "alpha-B-006",
+              "title": "第 6 条：滚动时检查上方祖先路径是否稳定",
+              "status": "completed",
+              "progress": 5,
+              "enabled": false,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-0",
+                "tags": [
+                  "sticky",
+                  "alpha-B",
+                  "row-6"
+                ],
+                "message": "alpha-B / 6：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "alpha-B-007",
+              "title": "第 7 条：滚动时检查上方祖先路径是否稳定",
+              "status": "queued",
+              "progress": 6,
+              "enabled": true,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-1",
+                "tags": [
+                  "sticky",
+                  "alpha-B",
+                  "row-7"
+                ],
+                "message": "alpha-B / 7：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "alpha-B-008",
+              "title": "第 8 条：滚动时检查上方祖先路径是否稳定",
+              "status": "running",
+              "progress": 7,
+              "enabled": false,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-2",
+                "tags": [
+                  "sticky",
+                  "alpha-B",
+                  "row-8"
+                ],
+                "message": "alpha-B / 8：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "alpha-B-009",
+              "title": "第 9 条：滚动时检查上方祖先路径是否稳定",
+              "status": "completed",
+              "progress": 8,
+              "enabled": true,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-3",
+                "tags": [
+                  "sticky",
+                  "alpha-B",
+                  "row-9"
+                ],
+                "message": "alpha-B / 9：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "alpha-B-010",
+              "title": "第 10 条：滚动时检查上方祖先路径是否稳定",
+              "status": "queued",
+              "progress": 9,
+              "enabled": false,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-4",
+                "tags": [
+                  "sticky",
+                  "alpha-B",
+                  "row-10"
+                ],
+                "message": "alpha-B / 10：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "alpha-B-011",
+              "title": "第 11 条：滚动时检查上方祖先路径是否稳定",
+              "status": "running",
+              "progress": 10,
+              "enabled": true,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-0",
+                "tags": [
+                  "sticky",
+                  "alpha-B",
+                  "row-11"
+                ],
+                "message": "alpha-B / 11：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "alpha-B-012",
+              "title": "第 12 条：滚动时检查上方祖先路径是否稳定",
+              "status": "completed",
+              "progress": 11,
+              "enabled": false,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-1",
+                "tags": [
+                  "sticky",
+                  "alpha-B",
+                  "row-12"
+                ],
+                "message": "alpha-B / 12：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "alpha-B-013",
+              "title": "第 13 条：滚动时检查上方祖先路径是否稳定",
+              "status": "queued",
+              "progress": 12,
+              "enabled": true,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-2",
+                "tags": [
+                  "sticky",
+                  "alpha-B",
+                  "row-13"
+                ],
+                "message": "alpha-B / 13：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "alpha-B-014",
+              "title": "第 14 条：滚动时检查上方祖先路径是否稳定",
+              "status": "running",
+              "progress": 13,
+              "enabled": false,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-3",
+                "tags": [
+                  "sticky",
+                  "alpha-B",
+                  "row-14"
+                ],
+                "message": "alpha-B / 14：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "alpha-B-015",
+              "title": "第 15 条：滚动时检查上方祖先路径是否稳定",
+              "status": "completed",
+              "progress": 14,
+              "enabled": true,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-4",
+                "tags": [
+                  "sticky",
+                  "alpha-B",
+                  "row-15"
+                ],
+                "message": "alpha-B / 15：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "alpha-B-016",
+              "title": "第 16 条：滚动时检查上方祖先路径是否稳定",
+              "status": "queued",
+              "progress": 15,
+              "enabled": false,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-0",
+                "tags": [
+                  "sticky",
+                  "alpha-B",
+                  "row-16"
+                ],
+                "message": "alpha-B / 16：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            }
+          ]
+        }
+      ],
+      "end": "alpha 分支结束，下方应切换祖先上下文"
+    },
+    "beta": {
+      "label": "当前分支：beta",
+      "batches": [
+        {
+          "name": "beta-batch-A",
+          "records": [
+            {
+              "id": "beta-A-001",
+              "title": "第 1 条：滚动时检查上方祖先路径是否稳定",
+              "status": "queued",
+              "progress": 0,
+              "enabled": true,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-0",
+                "tags": [
+                  "sticky",
+                  "beta-A",
+                  "row-1"
+                ],
+                "message": "beta-A / 1：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "beta-A-002",
+              "title": "第 2 条：滚动时检查上方祖先路径是否稳定",
+              "status": "running",
+              "progress": 1,
+              "enabled": false,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-1",
+                "tags": [
+                  "sticky",
+                  "beta-A",
+                  "row-2"
+                ],
+                "message": "beta-A / 2：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "beta-A-003",
+              "title": "第 3 条：滚动时检查上方祖先路径是否稳定",
+              "status": "completed",
+              "progress": 2,
+              "enabled": true,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-2",
+                "tags": [
+                  "sticky",
+                  "beta-A",
+                  "row-3"
+                ],
+                "message": "beta-A / 3：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "beta-A-004",
+              "title": "第 4 条：滚动时检查上方祖先路径是否稳定",
+              "status": "queued",
+              "progress": 3,
+              "enabled": false,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-3",
+                "tags": [
+                  "sticky",
+                  "beta-A",
+                  "row-4"
+                ],
+                "message": "beta-A / 4：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "beta-A-005",
+              "title": "第 5 条：滚动时检查上方祖先路径是否稳定",
+              "status": "running",
+              "progress": 4,
+              "enabled": true,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-4",
+                "tags": [
+                  "sticky",
+                  "beta-A",
+                  "row-5"
+                ],
+                "message": "beta-A / 5：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "beta-A-006",
+              "title": "第 6 条：滚动时检查上方祖先路径是否稳定",
+              "status": "completed",
+              "progress": 5,
+              "enabled": false,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-0",
+                "tags": [
+                  "sticky",
+                  "beta-A",
+                  "row-6"
+                ],
+                "message": "beta-A / 6：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "beta-A-007",
+              "title": "第 7 条：滚动时检查上方祖先路径是否稳定",
+              "status": "queued",
+              "progress": 6,
+              "enabled": true,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-1",
+                "tags": [
+                  "sticky",
+                  "beta-A",
+                  "row-7"
+                ],
+                "message": "beta-A / 7：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "beta-A-008",
+              "title": "第 8 条：滚动时检查上方祖先路径是否稳定",
+              "status": "running",
+              "progress": 7,
+              "enabled": false,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-2",
+                "tags": [
+                  "sticky",
+                  "beta-A",
+                  "row-8"
+                ],
+                "message": "beta-A / 8：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "beta-A-009",
+              "title": "第 9 条：滚动时检查上方祖先路径是否稳定",
+              "status": "completed",
+              "progress": 8,
+              "enabled": true,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-3",
+                "tags": [
+                  "sticky",
+                  "beta-A",
+                  "row-9"
+                ],
+                "message": "beta-A / 9：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "beta-A-010",
+              "title": "第 10 条：滚动时检查上方祖先路径是否稳定",
+              "status": "queued",
+              "progress": 9,
+              "enabled": false,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-4",
+                "tags": [
+                  "sticky",
+                  "beta-A",
+                  "row-10"
+                ],
+                "message": "beta-A / 10：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "beta-A-011",
+              "title": "第 11 条：滚动时检查上方祖先路径是否稳定",
+              "status": "running",
+              "progress": 10,
+              "enabled": true,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-0",
+                "tags": [
+                  "sticky",
+                  "beta-A",
+                  "row-11"
+                ],
+                "message": "beta-A / 11：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "beta-A-012",
+              "title": "第 12 条：滚动时检查上方祖先路径是否稳定",
+              "status": "completed",
+              "progress": 11,
+              "enabled": false,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-1",
+                "tags": [
+                  "sticky",
+                  "beta-A",
+                  "row-12"
+                ],
+                "message": "beta-A / 12：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "beta-A-013",
+              "title": "第 13 条：滚动时检查上方祖先路径是否稳定",
+              "status": "queued",
+              "progress": 12,
+              "enabled": true,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-2",
+                "tags": [
+                  "sticky",
+                  "beta-A",
+                  "row-13"
+                ],
+                "message": "beta-A / 13：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "beta-A-014",
+              "title": "第 14 条：滚动时检查上方祖先路径是否稳定",
+              "status": "running",
+              "progress": 13,
+              "enabled": false,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-3",
+                "tags": [
+                  "sticky",
+                  "beta-A",
+                  "row-14"
+                ],
+                "message": "beta-A / 14：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "beta-A-015",
+              "title": "第 15 条：滚动时检查上方祖先路径是否稳定",
+              "status": "completed",
+              "progress": 14,
+              "enabled": true,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-4",
+                "tags": [
+                  "sticky",
+                  "beta-A",
+                  "row-15"
+                ],
+                "message": "beta-A / 15：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "beta-A-016",
+              "title": "第 16 条：滚动时检查上方祖先路径是否稳定",
+              "status": "queued",
+              "progress": 15,
+              "enabled": false,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-0",
+                "tags": [
+                  "sticky",
+                  "beta-A",
+                  "row-16"
+                ],
+                "message": "beta-A / 16：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            }
+          ]
+        },
+        {
+          "name": "beta-batch-B",
+          "records": [
+            {
+              "id": "beta-B-001",
+              "title": "第 1 条：滚动时检查上方祖先路径是否稳定",
+              "status": "queued",
+              "progress": 0,
+              "enabled": true,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-0",
+                "tags": [
+                  "sticky",
+                  "beta-B",
+                  "row-1"
+                ],
+                "message": "beta-B / 1：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "beta-B-002",
+              "title": "第 2 条：滚动时检查上方祖先路径是否稳定",
+              "status": "running",
+              "progress": 1,
+              "enabled": false,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-1",
+                "tags": [
+                  "sticky",
+                  "beta-B",
+                  "row-2"
+                ],
+                "message": "beta-B / 2：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "beta-B-003",
+              "title": "第 3 条：滚动时检查上方祖先路径是否稳定",
+              "status": "completed",
+              "progress": 2,
+              "enabled": true,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-2",
+                "tags": [
+                  "sticky",
+                  "beta-B",
+                  "row-3"
+                ],
+                "message": "beta-B / 3：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "beta-B-004",
+              "title": "第 4 条：滚动时检查上方祖先路径是否稳定",
+              "status": "queued",
+              "progress": 3,
+              "enabled": false,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-3",
+                "tags": [
+                  "sticky",
+                  "beta-B",
+                  "row-4"
+                ],
+                "message": "beta-B / 4：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "beta-B-005",
+              "title": "第 5 条：滚动时检查上方祖先路径是否稳定",
+              "status": "running",
+              "progress": 4,
+              "enabled": true,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-4",
+                "tags": [
+                  "sticky",
+                  "beta-B",
+                  "row-5"
+                ],
+                "message": "beta-B / 5：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "beta-B-006",
+              "title": "第 6 条：滚动时检查上方祖先路径是否稳定",
+              "status": "completed",
+              "progress": 5,
+              "enabled": false,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-0",
+                "tags": [
+                  "sticky",
+                  "beta-B",
+                  "row-6"
+                ],
+                "message": "beta-B / 6：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "beta-B-007",
+              "title": "第 7 条：滚动时检查上方祖先路径是否稳定",
+              "status": "queued",
+              "progress": 6,
+              "enabled": true,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-1",
+                "tags": [
+                  "sticky",
+                  "beta-B",
+                  "row-7"
+                ],
+                "message": "beta-B / 7：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "beta-B-008",
+              "title": "第 8 条：滚动时检查上方祖先路径是否稳定",
+              "status": "running",
+              "progress": 7,
+              "enabled": false,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-2",
+                "tags": [
+                  "sticky",
+                  "beta-B",
+                  "row-8"
+                ],
+                "message": "beta-B / 8：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "beta-B-009",
+              "title": "第 9 条：滚动时检查上方祖先路径是否稳定",
+              "status": "completed",
+              "progress": 8,
+              "enabled": true,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-3",
+                "tags": [
+                  "sticky",
+                  "beta-B",
+                  "row-9"
+                ],
+                "message": "beta-B / 9：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "beta-B-010",
+              "title": "第 10 条：滚动时检查上方祖先路径是否稳定",
+              "status": "queued",
+              "progress": 9,
+              "enabled": false,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-4",
+                "tags": [
+                  "sticky",
+                  "beta-B",
+                  "row-10"
+                ],
+                "message": "beta-B / 10：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "beta-B-011",
+              "title": "第 11 条：滚动时检查上方祖先路径是否稳定",
+              "status": "running",
+              "progress": 10,
+              "enabled": true,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-0",
+                "tags": [
+                  "sticky",
+                  "beta-B",
+                  "row-11"
+                ],
+                "message": "beta-B / 11：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "beta-B-012",
+              "title": "第 12 条：滚动时检查上方祖先路径是否稳定",
+              "status": "completed",
+              "progress": 11,
+              "enabled": false,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-1",
+                "tags": [
+                  "sticky",
+                  "beta-B",
+                  "row-12"
+                ],
+                "message": "beta-B / 12：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "beta-B-013",
+              "title": "第 13 条：滚动时检查上方祖先路径是否稳定",
+              "status": "queued",
+              "progress": 12,
+              "enabled": true,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-2",
+                "tags": [
+                  "sticky",
+                  "beta-B",
+                  "row-13"
+                ],
+                "message": "beta-B / 13：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "beta-B-014",
+              "title": "第 14 条：滚动时检查上方祖先路径是否稳定",
+              "status": "running",
+              "progress": 13,
+              "enabled": false,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-3",
+                "tags": [
+                  "sticky",
+                  "beta-B",
+                  "row-14"
+                ],
+                "message": "beta-B / 14：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "beta-B-015",
+              "title": "第 15 条：滚动时检查上方祖先路径是否稳定",
+              "status": "completed",
+              "progress": 14,
+              "enabled": true,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-4",
+                "tags": [
+                  "sticky",
+                  "beta-B",
+                  "row-15"
+                ],
+                "message": "beta-B / 15：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "beta-B-016",
+              "title": "第 16 条：滚动时检查上方祖先路径是否稳定",
+              "status": "queued",
+              "progress": 15,
+              "enabled": false,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-0",
+                "tags": [
+                  "sticky",
+                  "beta-B",
+                  "row-16"
+                ],
+                "message": "beta-B / 16：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            }
+          ]
+        }
+      ],
+      "end": "beta 分支结束，下方应切换祖先上下文"
+    },
+    "gamma": {
+      "label": "当前分支：gamma",
+      "batches": [
+        {
+          "name": "gamma-batch-A",
+          "records": [
+            {
+              "id": "gamma-A-001",
+              "title": "第 1 条：滚动时检查上方祖先路径是否稳定",
+              "status": "queued",
+              "progress": 0,
+              "enabled": true,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-0",
+                "tags": [
+                  "sticky",
+                  "gamma-A",
+                  "row-1"
+                ],
+                "message": "gamma-A / 1：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "gamma-A-002",
+              "title": "第 2 条：滚动时检查上方祖先路径是否稳定",
+              "status": "running",
+              "progress": 1,
+              "enabled": false,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-1",
+                "tags": [
+                  "sticky",
+                  "gamma-A",
+                  "row-2"
+                ],
+                "message": "gamma-A / 2：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "gamma-A-003",
+              "title": "第 3 条：滚动时检查上方祖先路径是否稳定",
+              "status": "completed",
+              "progress": 2,
+              "enabled": true,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-2",
+                "tags": [
+                  "sticky",
+                  "gamma-A",
+                  "row-3"
+                ],
+                "message": "gamma-A / 3：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "gamma-A-004",
+              "title": "第 4 条：滚动时检查上方祖先路径是否稳定",
+              "status": "queued",
+              "progress": 3,
+              "enabled": false,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-3",
+                "tags": [
+                  "sticky",
+                  "gamma-A",
+                  "row-4"
+                ],
+                "message": "gamma-A / 4：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "gamma-A-005",
+              "title": "第 5 条：滚动时检查上方祖先路径是否稳定",
+              "status": "running",
+              "progress": 4,
+              "enabled": true,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-4",
+                "tags": [
+                  "sticky",
+                  "gamma-A",
+                  "row-5"
+                ],
+                "message": "gamma-A / 5：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "gamma-A-006",
+              "title": "第 6 条：滚动时检查上方祖先路径是否稳定",
+              "status": "completed",
+              "progress": 5,
+              "enabled": false,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-0",
+                "tags": [
+                  "sticky",
+                  "gamma-A",
+                  "row-6"
+                ],
+                "message": "gamma-A / 6：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "gamma-A-007",
+              "title": "第 7 条：滚动时检查上方祖先路径是否稳定",
+              "status": "queued",
+              "progress": 6,
+              "enabled": true,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-1",
+                "tags": [
+                  "sticky",
+                  "gamma-A",
+                  "row-7"
+                ],
+                "message": "gamma-A / 7：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "gamma-A-008",
+              "title": "第 8 条：滚动时检查上方祖先路径是否稳定",
+              "status": "running",
+              "progress": 7,
+              "enabled": false,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-2",
+                "tags": [
+                  "sticky",
+                  "gamma-A",
+                  "row-8"
+                ],
+                "message": "gamma-A / 8：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "gamma-A-009",
+              "title": "第 9 条：滚动时检查上方祖先路径是否稳定",
+              "status": "completed",
+              "progress": 8,
+              "enabled": true,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-3",
+                "tags": [
+                  "sticky",
+                  "gamma-A",
+                  "row-9"
+                ],
+                "message": "gamma-A / 9：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "gamma-A-010",
+              "title": "第 10 条：滚动时检查上方祖先路径是否稳定",
+              "status": "queued",
+              "progress": 9,
+              "enabled": false,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-4",
+                "tags": [
+                  "sticky",
+                  "gamma-A",
+                  "row-10"
+                ],
+                "message": "gamma-A / 10：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "gamma-A-011",
+              "title": "第 11 条：滚动时检查上方祖先路径是否稳定",
+              "status": "running",
+              "progress": 10,
+              "enabled": true,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-0",
+                "tags": [
+                  "sticky",
+                  "gamma-A",
+                  "row-11"
+                ],
+                "message": "gamma-A / 11：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "gamma-A-012",
+              "title": "第 12 条：滚动时检查上方祖先路径是否稳定",
+              "status": "completed",
+              "progress": 11,
+              "enabled": false,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-1",
+                "tags": [
+                  "sticky",
+                  "gamma-A",
+                  "row-12"
+                ],
+                "message": "gamma-A / 12：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "gamma-A-013",
+              "title": "第 13 条：滚动时检查上方祖先路径是否稳定",
+              "status": "queued",
+              "progress": 12,
+              "enabled": true,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-2",
+                "tags": [
+                  "sticky",
+                  "gamma-A",
+                  "row-13"
+                ],
+                "message": "gamma-A / 13：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "gamma-A-014",
+              "title": "第 14 条：滚动时检查上方祖先路径是否稳定",
+              "status": "running",
+              "progress": 13,
+              "enabled": false,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-3",
+                "tags": [
+                  "sticky",
+                  "gamma-A",
+                  "row-14"
+                ],
+                "message": "gamma-A / 14：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "gamma-A-015",
+              "title": "第 15 条：滚动时检查上方祖先路径是否稳定",
+              "status": "completed",
+              "progress": 14,
+              "enabled": true,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-4",
+                "tags": [
+                  "sticky",
+                  "gamma-A",
+                  "row-15"
+                ],
+                "message": "gamma-A / 15：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "gamma-A-016",
+              "title": "第 16 条：滚动时检查上方祖先路径是否稳定",
+              "status": "queued",
+              "progress": 15,
+              "enabled": false,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-0",
+                "tags": [
+                  "sticky",
+                  "gamma-A",
+                  "row-16"
+                ],
+                "message": "gamma-A / 16：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            }
+          ]
+        },
+        {
+          "name": "gamma-batch-B",
+          "records": [
+            {
+              "id": "gamma-B-001",
+              "title": "第 1 条：滚动时检查上方祖先路径是否稳定",
+              "status": "queued",
+              "progress": 0,
+              "enabled": true,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-0",
+                "tags": [
+                  "sticky",
+                  "gamma-B",
+                  "row-1"
+                ],
+                "message": "gamma-B / 1：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "gamma-B-002",
+              "title": "第 2 条：滚动时检查上方祖先路径是否稳定",
+              "status": "running",
+              "progress": 1,
+              "enabled": false,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-1",
+                "tags": [
+                  "sticky",
+                  "gamma-B",
+                  "row-2"
+                ],
+                "message": "gamma-B / 2：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "gamma-B-003",
+              "title": "第 3 条：滚动时检查上方祖先路径是否稳定",
+              "status": "completed",
+              "progress": 2,
+              "enabled": true,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-2",
+                "tags": [
+                  "sticky",
+                  "gamma-B",
+                  "row-3"
+                ],
+                "message": "gamma-B / 3：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "gamma-B-004",
+              "title": "第 4 条：滚动时检查上方祖先路径是否稳定",
+              "status": "queued",
+              "progress": 3,
+              "enabled": false,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-3",
+                "tags": [
+                  "sticky",
+                  "gamma-B",
+                  "row-4"
+                ],
+                "message": "gamma-B / 4：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "gamma-B-005",
+              "title": "第 5 条：滚动时检查上方祖先路径是否稳定",
+              "status": "running",
+              "progress": 4,
+              "enabled": true,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-4",
+                "tags": [
+                  "sticky",
+                  "gamma-B",
+                  "row-5"
+                ],
+                "message": "gamma-B / 5：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "gamma-B-006",
+              "title": "第 6 条：滚动时检查上方祖先路径是否稳定",
+              "status": "completed",
+              "progress": 5,
+              "enabled": false,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-0",
+                "tags": [
+                  "sticky",
+                  "gamma-B",
+                  "row-6"
+                ],
+                "message": "gamma-B / 6：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "gamma-B-007",
+              "title": "第 7 条：滚动时检查上方祖先路径是否稳定",
+              "status": "queued",
+              "progress": 6,
+              "enabled": true,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-1",
+                "tags": [
+                  "sticky",
+                  "gamma-B",
+                  "row-7"
+                ],
+                "message": "gamma-B / 7：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "gamma-B-008",
+              "title": "第 8 条：滚动时检查上方祖先路径是否稳定",
+              "status": "running",
+              "progress": 7,
+              "enabled": false,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-2",
+                "tags": [
+                  "sticky",
+                  "gamma-B",
+                  "row-8"
+                ],
+                "message": "gamma-B / 8：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "gamma-B-009",
+              "title": "第 9 条：滚动时检查上方祖先路径是否稳定",
+              "status": "completed",
+              "progress": 8,
+              "enabled": true,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-3",
+                "tags": [
+                  "sticky",
+                  "gamma-B",
+                  "row-9"
+                ],
+                "message": "gamma-B / 9：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "gamma-B-010",
+              "title": "第 10 条：滚动时检查上方祖先路径是否稳定",
+              "status": "queued",
+              "progress": 9,
+              "enabled": false,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-4",
+                "tags": [
+                  "sticky",
+                  "gamma-B",
+                  "row-10"
+                ],
+                "message": "gamma-B / 10：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "gamma-B-011",
+              "title": "第 11 条：滚动时检查上方祖先路径是否稳定",
+              "status": "running",
+              "progress": 10,
+              "enabled": true,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-0",
+                "tags": [
+                  "sticky",
+                  "gamma-B",
+                  "row-11"
+                ],
+                "message": "gamma-B / 11：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "gamma-B-012",
+              "title": "第 12 条：滚动时检查上方祖先路径是否稳定",
+              "status": "completed",
+              "progress": 11,
+              "enabled": false,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-1",
+                "tags": [
+                  "sticky",
+                  "gamma-B",
+                  "row-12"
+                ],
+                "message": "gamma-B / 12：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "gamma-B-013",
+              "title": "第 13 条：滚动时检查上方祖先路径是否稳定",
+              "status": "queued",
+              "progress": 12,
+              "enabled": true,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-2",
+                "tags": [
+                  "sticky",
+                  "gamma-B",
+                  "row-13"
+                ],
+                "message": "gamma-B / 13：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "gamma-B-014",
+              "title": "第 14 条：滚动时检查上方祖先路径是否稳定",
+              "status": "running",
+              "progress": 13,
+              "enabled": false,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-3",
+                "tags": [
+                  "sticky",
+                  "gamma-B",
+                  "row-14"
+                ],
+                "message": "gamma-B / 14：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "gamma-B-015",
+              "title": "第 15 条：滚动时检查上方祖先路径是否稳定",
+              "status": "completed",
+              "progress": 14,
+              "enabled": true,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-4",
+                "tags": [
+                  "sticky",
+                  "gamma-B",
+                  "row-15"
+                ],
+                "message": "gamma-B / 15：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            },
+            {
+              "id": "gamma-B-016",
+              "title": "第 16 条：滚动时检查上方祖先路径是否稳定",
+              "status": "queued",
+              "progress": 15,
+              "enabled": false,
+              "optional": null,
+              "details": {
+                "owner": "demo-user-0",
+                "tags": [
+                  "sticky",
+                  "gamma-B",
+                  "row-16"
+                ],
+                "message": "gamma-B / 16：用于识别当前分支；点击固定祖先应返回对应原始行。"
+              }
+            }
+          ]
+        }
+      ],
+      "end": "gamma 分支结束，下方应切换祖先上下文"
+    }
+  },
+  "03_deep_context": {
+    "level_01": {
+      "enter": "进入第 1 层",
+      "level_02": {
+        "enter": "进入第 2 层",
+        "level_03": {
+          "enter": "进入第 3 层",
+          "level_04": {
+            "enter": "进入第 4 层",
+            "level_05": {
+              "enter": "进入第 5 层",
+              "level_06": {
+                "enter": "进入第 6 层",
+                "level_07": {
+                  "enter": "进入第 7 层",
+                  "level_08": {
+                    "enter": "进入第 8 层",
+                    "level_09": {
+                      "enter": "进入第 9 层",
+                      "level_10": {
+                        "enter": "进入第 10 层",
+                        "level_11": {
+                          "enter": "进入第 11 层",
+                          "level_12": {
+                            "enter": "进入第 12 层",
+                            "leafRows": [
+                              {
+                                "id": "deep-leaf-001",
+                                "title": "第 1 条：滚动时检查上方祖先路径是否稳定",
+                                "status": "queued",
+                                "progress": 0,
+                                "enabled": true,
+                                "optional": null,
+                                "details": {
+                                  "owner": "demo-user-0",
+                                  "tags": [
+                                    "sticky",
+                                    "deep-leaf",
+                                    "row-1"
+                                  ],
+                                  "message": "deep-leaf / 1：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                                }
+                              },
+                              {
+                                "id": "deep-leaf-002",
+                                "title": "第 2 条：滚动时检查上方祖先路径是否稳定",
+                                "status": "running",
+                                "progress": 1,
+                                "enabled": false,
+                                "optional": null,
+                                "details": {
+                                  "owner": "demo-user-1",
+                                  "tags": [
+                                    "sticky",
+                                    "deep-leaf",
+                                    "row-2"
+                                  ],
+                                  "message": "deep-leaf / 2：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                                }
+                              },
+                              {
+                                "id": "deep-leaf-003",
+                                "title": "第 3 条：滚动时检查上方祖先路径是否稳定",
+                                "status": "completed",
+                                "progress": 2,
+                                "enabled": true,
+                                "optional": null,
+                                "details": {
+                                  "owner": "demo-user-2",
+                                  "tags": [
+                                    "sticky",
+                                    "deep-leaf",
+                                    "row-3"
+                                  ],
+                                  "message": "deep-leaf / 3：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                                }
+                              },
+                              {
+                                "id": "deep-leaf-004",
+                                "title": "第 4 条：滚动时检查上方祖先路径是否稳定",
+                                "status": "queued",
+                                "progress": 3,
+                                "enabled": false,
+                                "optional": null,
+                                "details": {
+                                  "owner": "demo-user-3",
+                                  "tags": [
+                                    "sticky",
+                                    "deep-leaf",
+                                    "row-4"
+                                  ],
+                                  "message": "deep-leaf / 4：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                                }
+                              },
+                              {
+                                "id": "deep-leaf-005",
+                                "title": "第 5 条：滚动时检查上方祖先路径是否稳定",
+                                "status": "running",
+                                "progress": 4,
+                                "enabled": true,
+                                "optional": null,
+                                "details": {
+                                  "owner": "demo-user-4",
+                                  "tags": [
+                                    "sticky",
+                                    "deep-leaf",
+                                    "row-5"
+                                  ],
+                                  "message": "deep-leaf / 5：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                                }
+                              },
+                              {
+                                "id": "deep-leaf-006",
+                                "title": "第 6 条：滚动时检查上方祖先路径是否稳定",
+                                "status": "completed",
+                                "progress": 5,
+                                "enabled": false,
+                                "optional": null,
+                                "details": {
+                                  "owner": "demo-user-0",
+                                  "tags": [
+                                    "sticky",
+                                    "deep-leaf",
+                                    "row-6"
+                                  ],
+                                  "message": "deep-leaf / 6：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                                }
+                              },
+                              {
+                                "id": "deep-leaf-007",
+                                "title": "第 7 条：滚动时检查上方祖先路径是否稳定",
+                                "status": "queued",
+                                "progress": 6,
+                                "enabled": true,
+                                "optional": null,
+                                "details": {
+                                  "owner": "demo-user-1",
+                                  "tags": [
+                                    "sticky",
+                                    "deep-leaf",
+                                    "row-7"
+                                  ],
+                                  "message": "deep-leaf / 7：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                                }
+                              },
+                              {
+                                "id": "deep-leaf-008",
+                                "title": "第 8 条：滚动时检查上方祖先路径是否稳定",
+                                "status": "running",
+                                "progress": 7,
+                                "enabled": false,
+                                "optional": null,
+                                "details": {
+                                  "owner": "demo-user-2",
+                                  "tags": [
+                                    "sticky",
+                                    "deep-leaf",
+                                    "row-8"
+                                  ],
+                                  "message": "deep-leaf / 8：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                                }
+                              },
+                              {
+                                "id": "deep-leaf-009",
+                                "title": "第 9 条：滚动时检查上方祖先路径是否稳定",
+                                "status": "completed",
+                                "progress": 8,
+                                "enabled": true,
+                                "optional": null,
+                                "details": {
+                                  "owner": "demo-user-3",
+                                  "tags": [
+                                    "sticky",
+                                    "deep-leaf",
+                                    "row-9"
+                                  ],
+                                  "message": "deep-leaf / 9：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                                }
+                              },
+                              {
+                                "id": "deep-leaf-010",
+                                "title": "第 10 条：滚动时检查上方祖先路径是否稳定",
+                                "status": "queued",
+                                "progress": 9,
+                                "enabled": false,
+                                "optional": null,
+                                "details": {
+                                  "owner": "demo-user-4",
+                                  "tags": [
+                                    "sticky",
+                                    "deep-leaf",
+                                    "row-10"
+                                  ],
+                                  "message": "deep-leaf / 10：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                                }
+                              },
+                              {
+                                "id": "deep-leaf-011",
+                                "title": "第 11 条：滚动时检查上方祖先路径是否稳定",
+                                "status": "running",
+                                "progress": 10,
+                                "enabled": true,
+                                "optional": null,
+                                "details": {
+                                  "owner": "demo-user-0",
+                                  "tags": [
+                                    "sticky",
+                                    "deep-leaf",
+                                    "row-11"
+                                  ],
+                                  "message": "deep-leaf / 11：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                                }
+                              },
+                              {
+                                "id": "deep-leaf-012",
+                                "title": "第 12 条：滚动时检查上方祖先路径是否稳定",
+                                "status": "completed",
+                                "progress": 11,
+                                "enabled": false,
+                                "optional": null,
+                                "details": {
+                                  "owner": "demo-user-1",
+                                  "tags": [
+                                    "sticky",
+                                    "deep-leaf",
+                                    "row-12"
+                                  ],
+                                  "message": "deep-leaf / 12：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                                }
+                              },
+                              {
+                                "id": "deep-leaf-013",
+                                "title": "第 13 条：滚动时检查上方祖先路径是否稳定",
+                                "status": "queued",
+                                "progress": 12,
+                                "enabled": true,
+                                "optional": null,
+                                "details": {
+                                  "owner": "demo-user-2",
+                                  "tags": [
+                                    "sticky",
+                                    "deep-leaf",
+                                    "row-13"
+                                  ],
+                                  "message": "deep-leaf / 13：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                                }
+                              },
+                              {
+                                "id": "deep-leaf-014",
+                                "title": "第 14 条：滚动时检查上方祖先路径是否稳定",
+                                "status": "running",
+                                "progress": 13,
+                                "enabled": false,
+                                "optional": null,
+                                "details": {
+                                  "owner": "demo-user-3",
+                                  "tags": [
+                                    "sticky",
+                                    "deep-leaf",
+                                    "row-14"
+                                  ],
+                                  "message": "deep-leaf / 14：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                                }
+                              },
+                              {
+                                "id": "deep-leaf-015",
+                                "title": "第 15 条：滚动时检查上方祖先路径是否稳定",
+                                "status": "completed",
+                                "progress": 14,
+                                "enabled": true,
+                                "optional": null,
+                                "details": {
+                                  "owner": "demo-user-4",
+                                  "tags": [
+                                    "sticky",
+                                    "deep-leaf",
+                                    "row-15"
+                                  ],
+                                  "message": "deep-leaf / 15：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                                }
+                              },
+                              {
+                                "id": "deep-leaf-016",
+                                "title": "第 16 条：滚动时检查上方祖先路径是否稳定",
+                                "status": "queued",
+                                "progress": 15,
+                                "enabled": false,
+                                "optional": null,
+                                "details": {
+                                  "owner": "demo-user-0",
+                                  "tags": [
+                                    "sticky",
+                                    "deep-leaf",
+                                    "row-16"
+                                  ],
+                                  "message": "deep-leaf / 16：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                                }
+                              },
+                              {
+                                "id": "deep-leaf-017",
+                                "title": "第 17 条：滚动时检查上方祖先路径是否稳定",
+                                "status": "running",
+                                "progress": 16,
+                                "enabled": true,
+                                "optional": null,
+                                "details": {
+                                  "owner": "demo-user-1",
+                                  "tags": [
+                                    "sticky",
+                                    "deep-leaf",
+                                    "row-17"
+                                  ],
+                                  "message": "deep-leaf / 17：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                                }
+                              },
+                              {
+                                "id": "deep-leaf-018",
+                                "title": "第 18 条：滚动时检查上方祖先路径是否稳定",
+                                "status": "completed",
+                                "progress": 17,
+                                "enabled": false,
+                                "optional": null,
+                                "details": {
+                                  "owner": "demo-user-2",
+                                  "tags": [
+                                    "sticky",
+                                    "deep-leaf",
+                                    "row-18"
+                                  ],
+                                  "message": "deep-leaf / 18：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                                }
+                              },
+                              {
+                                "id": "deep-leaf-019",
+                                "title": "第 19 条：滚动时检查上方祖先路径是否稳定",
+                                "status": "queued",
+                                "progress": 18,
+                                "enabled": true,
+                                "optional": null,
+                                "details": {
+                                  "owner": "demo-user-3",
+                                  "tags": [
+                                    "sticky",
+                                    "deep-leaf",
+                                    "row-19"
+                                  ],
+                                  "message": "deep-leaf / 19：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                                }
+                              },
+                              {
+                                "id": "deep-leaf-020",
+                                "title": "第 20 条：滚动时检查上方祖先路径是否稳定",
+                                "status": "running",
+                                "progress": 19,
+                                "enabled": false,
+                                "optional": null,
+                                "details": {
+                                  "owner": "demo-user-4",
+                                  "tags": [
+                                    "sticky",
+                                    "deep-leaf",
+                                    "row-20"
+                                  ],
+                                  "message": "deep-leaf / 20：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                                }
+                              },
+                              {
+                                "id": "deep-leaf-021",
+                                "title": "第 21 条：滚动时检查上方祖先路径是否稳定",
+                                "status": "completed",
+                                "progress": 20,
+                                "enabled": true,
+                                "optional": null,
+                                "details": {
+                                  "owner": "demo-user-0",
+                                  "tags": [
+                                    "sticky",
+                                    "deep-leaf",
+                                    "row-21"
+                                  ],
+                                  "message": "deep-leaf / 21：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                                }
+                              },
+                              {
+                                "id": "deep-leaf-022",
+                                "title": "第 22 条：滚动时检查上方祖先路径是否稳定",
+                                "status": "queued",
+                                "progress": 21,
+                                "enabled": false,
+                                "optional": null,
+                                "details": {
+                                  "owner": "demo-user-1",
+                                  "tags": [
+                                    "sticky",
+                                    "deep-leaf",
+                                    "row-22"
+                                  ],
+                                  "message": "deep-leaf / 22：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                                }
+                              },
+                              {
+                                "id": "deep-leaf-023",
+                                "title": "第 23 条：滚动时检查上方祖先路径是否稳定",
+                                "status": "running",
+                                "progress": 22,
+                                "enabled": true,
+                                "optional": null,
+                                "details": {
+                                  "owner": "demo-user-2",
+                                  "tags": [
+                                    "sticky",
+                                    "deep-leaf",
+                                    "row-23"
+                                  ],
+                                  "message": "deep-leaf / 23：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                                }
+                              },
+                              {
+                                "id": "deep-leaf-024",
+                                "title": "第 24 条：滚动时检查上方祖先路径是否稳定",
+                                "status": "completed",
+                                "progress": 23,
+                                "enabled": false,
+                                "optional": null,
+                                "details": {
+                                  "owner": "demo-user-3",
+                                  "tags": [
+                                    "sticky",
+                                    "deep-leaf",
+                                    "row-24"
+                                  ],
+                                  "message": "deep-leaf / 24：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                                }
+                              },
+                              {
+                                "id": "deep-leaf-025",
+                                "title": "第 25 条：滚动时检查上方祖先路径是否稳定",
+                                "status": "queued",
+                                "progress": 24,
+                                "enabled": true,
+                                "optional": null,
+                                "details": {
+                                  "owner": "demo-user-4",
+                                  "tags": [
+                                    "sticky",
+                                    "deep-leaf",
+                                    "row-25"
+                                  ],
+                                  "message": "deep-leaf / 25：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                                }
+                              },
+                              {
+                                "id": "deep-leaf-026",
+                                "title": "第 26 条：滚动时检查上方祖先路径是否稳定",
+                                "status": "running",
+                                "progress": 25,
+                                "enabled": false,
+                                "optional": null,
+                                "details": {
+                                  "owner": "demo-user-0",
+                                  "tags": [
+                                    "sticky",
+                                    "deep-leaf",
+                                    "row-26"
+                                  ],
+                                  "message": "deep-leaf / 26：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                                }
+                              },
+                              {
+                                "id": "deep-leaf-027",
+                                "title": "第 27 条：滚动时检查上方祖先路径是否稳定",
+                                "status": "completed",
+                                "progress": 26,
+                                "enabled": true,
+                                "optional": null,
+                                "details": {
+                                  "owner": "demo-user-1",
+                                  "tags": [
+                                    "sticky",
+                                    "deep-leaf",
+                                    "row-27"
+                                  ],
+                                  "message": "deep-leaf / 27：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                                }
+                              },
+                              {
+                                "id": "deep-leaf-028",
+                                "title": "第 28 条：滚动时检查上方祖先路径是否稳定",
+                                "status": "queued",
+                                "progress": 27,
+                                "enabled": false,
+                                "optional": null,
+                                "details": {
+                                  "owner": "demo-user-2",
+                                  "tags": [
+                                    "sticky",
+                                    "deep-leaf",
+                                    "row-28"
+                                  ],
+                                  "message": "deep-leaf / 28：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                                }
+                              },
+                              {
+                                "id": "deep-leaf-029",
+                                "title": "第 29 条：滚动时检查上方祖先路径是否稳定",
+                                "status": "running",
+                                "progress": 28,
+                                "enabled": true,
+                                "optional": null,
+                                "details": {
+                                  "owner": "demo-user-3",
+                                  "tags": [
+                                    "sticky",
+                                    "deep-leaf",
+                                    "row-29"
+                                  ],
+                                  "message": "deep-leaf / 29：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                                }
+                              },
+                              {
+                                "id": "deep-leaf-030",
+                                "title": "第 30 条：滚动时检查上方祖先路径是否稳定",
+                                "status": "completed",
+                                "progress": 29,
+                                "enabled": false,
+                                "optional": null,
+                                "details": {
+                                  "owner": "demo-user-4",
+                                  "tags": [
+                                    "sticky",
+                                    "deep-leaf",
+                                    "row-30"
+                                  ],
+                                  "message": "deep-leaf / 30：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                                }
+                              },
+                              {
+                                "id": "deep-leaf-031",
+                                "title": "第 31 条：滚动时检查上方祖先路径是否稳定",
+                                "status": "queued",
+                                "progress": 30,
+                                "enabled": true,
+                                "optional": null,
+                                "details": {
+                                  "owner": "demo-user-0",
+                                  "tags": [
+                                    "sticky",
+                                    "deep-leaf",
+                                    "row-31"
+                                  ],
+                                  "message": "deep-leaf / 31：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                                }
+                              },
+                              {
+                                "id": "deep-leaf-032",
+                                "title": "第 32 条：滚动时检查上方祖先路径是否稳定",
+                                "status": "running",
+                                "progress": 31,
+                                "enabled": false,
+                                "optional": null,
+                                "details": {
+                                  "owner": "demo-user-1",
+                                  "tags": [
+                                    "sticky",
+                                    "deep-leaf",
+                                    "row-32"
+                                  ],
+                                  "message": "deep-leaf / 32：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                                }
+                              },
+                              {
+                                "id": "deep-leaf-033",
+                                "title": "第 33 条：滚动时检查上方祖先路径是否稳定",
+                                "status": "completed",
+                                "progress": 32,
+                                "enabled": true,
+                                "optional": null,
+                                "details": {
+                                  "owner": "demo-user-2",
+                                  "tags": [
+                                    "sticky",
+                                    "deep-leaf",
+                                    "row-33"
+                                  ],
+                                  "message": "deep-leaf / 33：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                                }
+                              },
+                              {
+                                "id": "deep-leaf-034",
+                                "title": "第 34 条：滚动时检查上方祖先路径是否稳定",
+                                "status": "queued",
+                                "progress": 33,
+                                "enabled": false,
+                                "optional": null,
+                                "details": {
+                                  "owner": "demo-user-3",
+                                  "tags": [
+                                    "sticky",
+                                    "deep-leaf",
+                                    "row-34"
+                                  ],
+                                  "message": "deep-leaf / 34：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                                }
+                              },
+                              {
+                                "id": "deep-leaf-035",
+                                "title": "第 35 条：滚动时检查上方祖先路径是否稳定",
+                                "status": "running",
+                                "progress": 34,
+                                "enabled": true,
+                                "optional": null,
+                                "details": {
+                                  "owner": "demo-user-4",
+                                  "tags": [
+                                    "sticky",
+                                    "deep-leaf",
+                                    "row-35"
+                                  ],
+                                  "message": "deep-leaf / 35：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                                }
+                              },
+                              {
+                                "id": "deep-leaf-036",
+                                "title": "第 36 条：滚动时检查上方祖先路径是否稳定",
+                                "status": "completed",
+                                "progress": 35,
+                                "enabled": false,
+                                "optional": null,
+                                "details": {
+                                  "owner": "demo-user-0",
+                                  "tags": [
+                                    "sticky",
+                                    "deep-leaf",
+                                    "row-36"
+                                  ],
+                                  "message": "deep-leaf / 36：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                                }
+                              },
+                              {
+                                "id": "deep-leaf-037",
+                                "title": "第 37 条：滚动时检查上方祖先路径是否稳定",
+                                "status": "queued",
+                                "progress": 36,
+                                "enabled": true,
+                                "optional": null,
+                                "details": {
+                                  "owner": "demo-user-1",
+                                  "tags": [
+                                    "sticky",
+                                    "deep-leaf",
+                                    "row-37"
+                                  ],
+                                  "message": "deep-leaf / 37：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                                }
+                              },
+                              {
+                                "id": "deep-leaf-038",
+                                "title": "第 38 条：滚动时检查上方祖先路径是否稳定",
+                                "status": "running",
+                                "progress": 37,
+                                "enabled": false,
+                                "optional": null,
+                                "details": {
+                                  "owner": "demo-user-2",
+                                  "tags": [
+                                    "sticky",
+                                    "deep-leaf",
+                                    "row-38"
+                                  ],
+                                  "message": "deep-leaf / 38：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                                }
+                              },
+                              {
+                                "id": "deep-leaf-039",
+                                "title": "第 39 条：滚动时检查上方祖先路径是否稳定",
+                                "status": "completed",
+                                "progress": 38,
+                                "enabled": true,
+                                "optional": null,
+                                "details": {
+                                  "owner": "demo-user-3",
+                                  "tags": [
+                                    "sticky",
+                                    "deep-leaf",
+                                    "row-39"
+                                  ],
+                                  "message": "deep-leaf / 39：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                                }
+                              },
+                              {
+                                "id": "deep-leaf-040",
+                                "title": "第 40 条：滚动时检查上方祖先路径是否稳定",
+                                "status": "queued",
+                                "progress": 39,
+                                "enabled": false,
+                                "optional": null,
+                                "details": {
+                                  "owner": "demo-user-4",
+                                  "tags": [
+                                    "sticky",
+                                    "deep-leaf",
+                                    "row-40"
+                                  ],
+                                  "message": "deep-leaf / 40：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                                }
+                              }
+                            ],
+                            "exit": "离开第 12 层，检查固定祖先逐层退出"
+                          },
+                          "exit": "离开第 11 层，检查固定祖先逐层退出"
+                        },
+                        "exit": "离开第 10 层，检查固定祖先逐层退出"
+                      },
+                      "exit": "离开第 9 层，检查固定祖先逐层退出"
+                    },
+                    "exit": "离开第 8 层，检查固定祖先逐层退出"
+                  },
+                  "exit": "离开第 7 层，检查固定祖先逐层退出"
+                },
+                "exit": "离开第 6 层，检查固定祖先逐层退出"
+              },
+              "exit": "离开第 5 层，检查固定祖先逐层退出"
+            },
+            "exit": "离开第 4 层，检查固定祖先逐层退出"
+          },
+          "exit": "离开第 3 层，检查固定祖先逐层退出"
+        },
+        "exit": "离开第 2 层，检查固定祖先逐层退出"
+      },
+      "exit": "离开第 1 层，检查固定祖先逐层退出"
+    }
+  },
+  "04_special_keys": {
+    "key.with.dots": {
+      "key[with]brackets": {
+        "中文 空格 \"引号\" / slash ~ tilde": {
+          "very_long_ancestor_key_for_horizontal_scroll_context_abcdefghijklmnopqrstuvwxyz_0123456789": {
+            "rows": [
+              {
+                "id": "special-key-001",
+                "title": "第 1 条：滚动时检查上方祖先路径是否稳定",
+                "status": "queued",
+                "progress": 0,
+                "enabled": true,
+                "optional": null,
+                "details": {
+                  "owner": "demo-user-0",
+                  "tags": [
+                    "sticky",
+                    "special-key",
+                    "row-1"
+                  ],
+                  "message": "special-key / 1：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                }
+              },
+              {
+                "id": "special-key-002",
+                "title": "第 2 条：滚动时检查上方祖先路径是否稳定",
+                "status": "running",
+                "progress": 1,
+                "enabled": false,
+                "optional": null,
+                "details": {
+                  "owner": "demo-user-1",
+                  "tags": [
+                    "sticky",
+                    "special-key",
+                    "row-2"
+                  ],
+                  "message": "special-key / 2：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                }
+              },
+              {
+                "id": "special-key-003",
+                "title": "第 3 条：滚动时检查上方祖先路径是否稳定",
+                "status": "completed",
+                "progress": 2,
+                "enabled": true,
+                "optional": null,
+                "details": {
+                  "owner": "demo-user-2",
+                  "tags": [
+                    "sticky",
+                    "special-key",
+                    "row-3"
+                  ],
+                  "message": "special-key / 3：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                }
+              },
+              {
+                "id": "special-key-004",
+                "title": "第 4 条：滚动时检查上方祖先路径是否稳定",
+                "status": "queued",
+                "progress": 3,
+                "enabled": false,
+                "optional": null,
+                "details": {
+                  "owner": "demo-user-3",
+                  "tags": [
+                    "sticky",
+                    "special-key",
+                    "row-4"
+                  ],
+                  "message": "special-key / 4：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                }
+              },
+              {
+                "id": "special-key-005",
+                "title": "第 5 条：滚动时检查上方祖先路径是否稳定",
+                "status": "running",
+                "progress": 4,
+                "enabled": true,
+                "optional": null,
+                "details": {
+                  "owner": "demo-user-4",
+                  "tags": [
+                    "sticky",
+                    "special-key",
+                    "row-5"
+                  ],
+                  "message": "special-key / 5：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                }
+              },
+              {
+                "id": "special-key-006",
+                "title": "第 6 条：滚动时检查上方祖先路径是否稳定",
+                "status": "completed",
+                "progress": 5,
+                "enabled": false,
+                "optional": null,
+                "details": {
+                  "owner": "demo-user-0",
+                  "tags": [
+                    "sticky",
+                    "special-key",
+                    "row-6"
+                  ],
+                  "message": "special-key / 6：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                }
+              },
+              {
+                "id": "special-key-007",
+                "title": "第 7 条：滚动时检查上方祖先路径是否稳定",
+                "status": "queued",
+                "progress": 6,
+                "enabled": true,
+                "optional": null,
+                "details": {
+                  "owner": "demo-user-1",
+                  "tags": [
+                    "sticky",
+                    "special-key",
+                    "row-7"
+                  ],
+                  "message": "special-key / 7：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                }
+              },
+              {
+                "id": "special-key-008",
+                "title": "第 8 条：滚动时检查上方祖先路径是否稳定",
+                "status": "running",
+                "progress": 7,
+                "enabled": false,
+                "optional": null,
+                "details": {
+                  "owner": "demo-user-2",
+                  "tags": [
+                    "sticky",
+                    "special-key",
+                    "row-8"
+                  ],
+                  "message": "special-key / 8：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                }
+              },
+              {
+                "id": "special-key-009",
+                "title": "第 9 条：滚动时检查上方祖先路径是否稳定",
+                "status": "completed",
+                "progress": 8,
+                "enabled": true,
+                "optional": null,
+                "details": {
+                  "owner": "demo-user-3",
+                  "tags": [
+                    "sticky",
+                    "special-key",
+                    "row-9"
+                  ],
+                  "message": "special-key / 9：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                }
+              },
+              {
+                "id": "special-key-010",
+                "title": "第 10 条：滚动时检查上方祖先路径是否稳定",
+                "status": "queued",
+                "progress": 9,
+                "enabled": false,
+                "optional": null,
+                "details": {
+                  "owner": "demo-user-4",
+                  "tags": [
+                    "sticky",
+                    "special-key",
+                    "row-10"
+                  ],
+                  "message": "special-key / 10：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                }
+              },
+              {
+                "id": "special-key-011",
+                "title": "第 11 条：滚动时检查上方祖先路径是否稳定",
+                "status": "running",
+                "progress": 10,
+                "enabled": true,
+                "optional": null,
+                "details": {
+                  "owner": "demo-user-0",
+                  "tags": [
+                    "sticky",
+                    "special-key",
+                    "row-11"
+                  ],
+                  "message": "special-key / 11：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                }
+              },
+              {
+                "id": "special-key-012",
+                "title": "第 12 条：滚动时检查上方祖先路径是否稳定",
+                "status": "completed",
+                "progress": 11,
+                "enabled": false,
+                "optional": null,
+                "details": {
+                  "owner": "demo-user-1",
+                  "tags": [
+                    "sticky",
+                    "special-key",
+                    "row-12"
+                  ],
+                  "message": "special-key / 12：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                }
+              },
+              {
+                "id": "special-key-013",
+                "title": "第 13 条：滚动时检查上方祖先路径是否稳定",
+                "status": "queued",
+                "progress": 12,
+                "enabled": true,
+                "optional": null,
+                "details": {
+                  "owner": "demo-user-2",
+                  "tags": [
+                    "sticky",
+                    "special-key",
+                    "row-13"
+                  ],
+                  "message": "special-key / 13：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                }
+              },
+              {
+                "id": "special-key-014",
+                "title": "第 14 条：滚动时检查上方祖先路径是否稳定",
+                "status": "running",
+                "progress": 13,
+                "enabled": false,
+                "optional": null,
+                "details": {
+                  "owner": "demo-user-3",
+                  "tags": [
+                    "sticky",
+                    "special-key",
+                    "row-14"
+                  ],
+                  "message": "special-key / 14：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                }
+              },
+              {
+                "id": "special-key-015",
+                "title": "第 15 条：滚动时检查上方祖先路径是否稳定",
+                "status": "completed",
+                "progress": 14,
+                "enabled": true,
+                "optional": null,
+                "details": {
+                  "owner": "demo-user-4",
+                  "tags": [
+                    "sticky",
+                    "special-key",
+                    "row-15"
+                  ],
+                  "message": "special-key / 15：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                }
+              },
+              {
+                "id": "special-key-016",
+                "title": "第 16 条：滚动时检查上方祖先路径是否稳定",
+                "status": "queued",
+                "progress": 15,
+                "enabled": false,
+                "optional": null,
+                "details": {
+                  "owner": "demo-user-0",
+                  "tags": [
+                    "sticky",
+                    "special-key",
+                    "row-16"
+                  ],
+                  "message": "special-key / 16：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                }
+              },
+              {
+                "id": "special-key-017",
+                "title": "第 17 条：滚动时检查上方祖先路径是否稳定",
+                "status": "running",
+                "progress": 16,
+                "enabled": true,
+                "optional": null,
+                "details": {
+                  "owner": "demo-user-1",
+                  "tags": [
+                    "sticky",
+                    "special-key",
+                    "row-17"
+                  ],
+                  "message": "special-key / 17：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                }
+              },
+              {
+                "id": "special-key-018",
+                "title": "第 18 条：滚动时检查上方祖先路径是否稳定",
+                "status": "completed",
+                "progress": 17,
+                "enabled": false,
+                "optional": null,
+                "details": {
+                  "owner": "demo-user-2",
+                  "tags": [
+                    "sticky",
+                    "special-key",
+                    "row-18"
+                  ],
+                  "message": "special-key / 18：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                }
+              },
+              {
+                "id": "special-key-019",
+                "title": "第 19 条：滚动时检查上方祖先路径是否稳定",
+                "status": "queued",
+                "progress": 18,
+                "enabled": true,
+                "optional": null,
+                "details": {
+                  "owner": "demo-user-3",
+                  "tags": [
+                    "sticky",
+                    "special-key",
+                    "row-19"
+                  ],
+                  "message": "special-key / 19：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                }
+              },
+              {
+                "id": "special-key-020",
+                "title": "第 20 条：滚动时检查上方祖先路径是否稳定",
+                "status": "running",
+                "progress": 19,
+                "enabled": false,
+                "optional": null,
+                "details": {
+                  "owner": "demo-user-4",
+                  "tags": [
+                    "sticky",
+                    "special-key",
+                    "row-20"
+                  ],
+                  "message": "special-key / 20：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                }
+              },
+              {
+                "id": "special-key-021",
+                "title": "第 21 条：滚动时检查上方祖先路径是否稳定",
+                "status": "completed",
+                "progress": 20,
+                "enabled": true,
+                "optional": null,
+                "details": {
+                  "owner": "demo-user-0",
+                  "tags": [
+                    "sticky",
+                    "special-key",
+                    "row-21"
+                  ],
+                  "message": "special-key / 21：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                }
+              },
+              {
+                "id": "special-key-022",
+                "title": "第 22 条：滚动时检查上方祖先路径是否稳定",
+                "status": "queued",
+                "progress": 21,
+                "enabled": false,
+                "optional": null,
+                "details": {
+                  "owner": "demo-user-1",
+                  "tags": [
+                    "sticky",
+                    "special-key",
+                    "row-22"
+                  ],
+                  "message": "special-key / 22：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                }
+              },
+              {
+                "id": "special-key-023",
+                "title": "第 23 条：滚动时检查上方祖先路径是否稳定",
+                "status": "running",
+                "progress": 22,
+                "enabled": true,
+                "optional": null,
+                "details": {
+                  "owner": "demo-user-2",
+                  "tags": [
+                    "sticky",
+                    "special-key",
+                    "row-23"
+                  ],
+                  "message": "special-key / 23：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                }
+              },
+              {
+                "id": "special-key-024",
+                "title": "第 24 条：滚动时检查上方祖先路径是否稳定",
+                "status": "completed",
+                "progress": 23,
+                "enabled": false,
+                "optional": null,
+                "details": {
+                  "owner": "demo-user-3",
+                  "tags": [
+                    "sticky",
+                    "special-key",
+                    "row-24"
+                  ],
+                  "message": "special-key / 24：用于识别当前分支；点击固定祖先应返回对应原始行。"
+                }
+              }
+            ],
+            "longText": "长文本：检查横向滚动时固定祖先与树行的对齐。长文本：检查横向滚动时固定祖先与树行的对齐。长文本：检查横向滚动时固定祖先与树行的对齐。长文本：检查横向滚动时固定祖先与树行的对齐。长文本：检查横向滚动时固定祖先与树行的对齐。长文本：检查横向滚动时固定祖先与树行的对齐。长文本：检查横向滚动时固定祖先与树行的对齐。长文本：检查横向滚动时固定祖先与树行的对齐。长文本：检查横向滚动时固定祖先与树行的对齐。长文本：检查横向滚动时固定祖先与树行的对齐。长文本：检查横向滚动时固定祖先与树行的对齐。长文本：检查横向滚动时固定祖先与树行的对齐。长文本：检查横向滚动时固定祖先与树行的对齐。长文本：检查横向滚动时固定祖先与树行的对齐。长文本：检查横向滚动时固定祖先与树行的对齐。长文本：检查横向滚动时固定祖先与树行的对齐。长文本：检查横向滚动时固定祖先与树行的对齐。长文本：检查横向滚动时固定祖先与树行的对齐。长文本：检查横向滚动时固定祖先与树行的对齐。长文本：检查横向滚动时固定祖先与树行的对齐。长文本：检查横向滚动时固定祖先与树行的对齐。长文本：检查横向滚动时固定祖先与树行的对齐。长文本：检查横向滚动时固定祖先与树行的对齐。长文本：检查横向滚动时固定祖先与树行的对齐。长文本：检查横向滚动时固定祖先与树行的对齐。长文本：检查横向滚动时固定祖先与树行的对齐。长文本：检查横向滚动时固定祖先与树行的对齐。长文本：检查横向滚动时固定祖先与树行的对齐。长文本：检查横向滚动时固定祖先与树行的对齐。长文本：检查横向滚动时固定祖先与树行的对齐。长文本：检查横向滚动时固定祖先与树行的对齐。长文本：检查横向滚动时固定祖先与树行的对齐。长文本：检查横向滚动时固定祖先与树行的对齐。长文本：检查横向滚动时固定祖先与树行的对齐。长文本：检查横向滚动时固定祖先与树行的对齐。长文本：检查横向滚动时固定祖先与树行的对齐。长文本：检查横向滚动时固定祖先与树行的对齐。长文本：检查横向滚动时固定祖先与树行的对齐。长文本：检查横向滚动时固定祖先与树行的对齐。长文本：检查横向滚动时固定祖先与树行的对齐。"
+          }
+        }
+      }
+    }
+  },
+  "05_parsed_string_context": {
+    "instruction": "点击 payload 旁的 Parse as JSON，再展开解析结果并滚动。",
+    "payload": "{\"envelope\":{\"batches\":[{\"name\":\"parsed-A\",\"records\":[{\"id\":\"parsed-A-001\",\"title\":\"第 1 条：滚动时检查上方祖先路径是否稳定\",\"status\":\"queued\",\"progress\":0,\"enabled\":true,\"optional\":null,\"details\":{\"owner\":\"demo-user-0\",\"tags\":[\"sticky\",\"parsed-A\",\"row-1\"],\"message\":\"parsed-A / 1：用于识别当前分支；点击固定祖先应返回对应原始行。\"}},{\"id\":\"parsed-A-002\",\"title\":\"第 2 条：滚动时检查上方祖先路径是否稳定\",\"status\":\"running\",\"progress\":1,\"enabled\":false,\"optional\":null,\"details\":{\"owner\":\"demo-user-1\",\"tags\":[\"sticky\",\"parsed-A\",\"row-2\"],\"message\":\"parsed-A / 2：用于识别当前分支；点击固定祖先应返回对应原始行。\"}},{\"id\":\"parsed-A-003\",\"title\":\"第 3 条：滚动时检查上方祖先路径是否稳定\",\"status\":\"completed\",\"progress\":2,\"enabled\":true,\"optional\":null,\"details\":{\"owner\":\"demo-user-2\",\"tags\":[\"sticky\",\"parsed-A\",\"row-3\"],\"message\":\"parsed-A / 3：用于识别当前分支；点击固定祖先应返回对应原始行。\"}},{\"id\":\"parsed-A-004\",\"title\":\"第 4 条：滚动时检查上方祖先路径是否稳定\",\"status\":\"queued\",\"progress\":3,\"enabled\":false,\"optional\":null,\"details\":{\"owner\":\"demo-user-3\",\"tags\":[\"sticky\",\"parsed-A\",\"row-4\"],\"message\":\"parsed-A / 4：用于识别当前分支；点击固定祖先应返回对应原始行。\"}},{\"id\":\"parsed-A-005\",\"title\":\"第 5 条：滚动时检查上方祖先路径是否稳定\",\"status\":\"running\",\"progress\":4,\"enabled\":true,\"optional\":null,\"details\":{\"owner\":\"demo-user-4\",\"tags\":[\"sticky\",\"parsed-A\",\"row-5\"],\"message\":\"parsed-A / 5：用于识别当前分支；点击固定祖先应返回对应原始行。\"}},{\"id\":\"parsed-A-006\",\"title\":\"第 6 条：滚动时检查上方祖先路径是否稳定\",\"status\":\"completed\",\"progress\":5,\"enabled\":false,\"optional\":null,\"details\":{\"owner\":\"demo-user-0\",\"tags\":[\"sticky\",\"parsed-A\",\"row-6\"],\"message\":\"parsed-A / 6：用于识别当前分支；点击固定祖先应返回对应原始行。\"}},{\"id\":\"parsed-A-007\",\"title\":\"第 7 条：滚动时检查上方祖先路径是否稳定\",\"status\":\"queued\",\"progress\":6,\"enabled\":true,\"optional\":null,\"details\":{\"owner\":\"demo-user-1\",\"tags\":[\"sticky\",\"parsed-A\",\"row-7\"],\"message\":\"parsed-A / 7：用于识别当前分支；点击固定祖先应返回对应原始行。\"}},{\"id\":\"parsed-A-008\",\"title\":\"第 8 条：滚动时检查上方祖先路径是否稳定\",\"status\":\"running\",\"progress\":7,\"enabled\":false,\"optional\":null,\"details\":{\"owner\":\"demo-user-2\",\"tags\":[\"sticky\",\"parsed-A\",\"row-8\"],\"message\":\"parsed-A / 8：用于识别当前分支；点击固定祖先应返回对应原始行。\"}},{\"id\":\"parsed-A-009\",\"title\":\"第 9 条：滚动时检查上方祖先路径是否稳定\",\"status\":\"completed\",\"progress\":8,\"enabled\":true,\"optional\":null,\"details\":{\"owner\":\"demo-user-3\",\"tags\":[\"sticky\",\"parsed-A\",\"row-9\"],\"message\":\"parsed-A / 9：用于识别当前分支；点击固定祖先应返回对应原始行。\"}},{\"id\":\"parsed-A-010\",\"title\":\"第 10 条：滚动时检查上方祖先路径是否稳定\",\"status\":\"queued\",\"progress\":9,\"enabled\":false,\"optional\":null,\"details\":{\"owner\":\"demo-user-4\",\"tags\":[\"sticky\",\"parsed-A\",\"row-10\"],\"message\":\"parsed-A / 10：用于识别当前分支；点击固定祖先应返回对应原始行。\"}},{\"id\":\"parsed-A-011\",\"title\":\"第 11 条：滚动时检查上方祖先路径是否稳定\",\"status\":\"running\",\"progress\":10,\"enabled\":true,\"optional\":null,\"details\":{\"owner\":\"demo-user-0\",\"tags\":[\"sticky\",\"parsed-A\",\"row-11\"],\"message\":\"parsed-A / 11：用于识别当前分支；点击固定祖先应返回对应原始行。\"}},{\"id\":\"parsed-A-012\",\"title\":\"第 12 条：滚动时检查上方祖先路径是否稳定\",\"status\":\"completed\",\"progress\":11,\"enabled\":false,\"optional\":null,\"details\":{\"owner\":\"demo-user-1\",\"tags\":[\"sticky\",\"parsed-A\",\"row-12\"],\"message\":\"parsed-A / 12：用于识别当前分支；点击固定祖先应返回对应原始行。\"}},{\"id\":\"parsed-A-013\",\"title\":\"第 13 条：滚动时检查上方祖先路径是否稳定\",\"status\":\"queued\",\"progress\":12,\"enabled\":true,\"optional\":null,\"details\":{\"owner\":\"demo-user-2\",\"tags\":[\"sticky\",\"parsed-A\",\"row-13\"],\"message\":\"parsed-A / 13：用于识别当前分支；点击固定祖先应返回对应原始行。\"}},{\"id\":\"parsed-A-014\",\"title\":\"第 14 条：滚动时检查上方祖先路径是否稳定\",\"status\":\"running\",\"progress\":13,\"enabled\":false,\"optional\":null,\"details\":{\"owner\":\"demo-user-3\",\"tags\":[\"sticky\",\"parsed-A\",\"row-14\"],\"message\":\"parsed-A / 14：用于识别当前分支；点击固定祖先应返回对应原始行。\"}},{\"id\":\"parsed-A-015\",\"title\":\"第 15 条：滚动时检查上方祖先路径是否稳定\",\"status\":\"completed\",\"progress\":14,\"enabled\":true,\"optional\":null,\"details\":{\"owner\":\"demo-user-4\",\"tags\":[\"sticky\",\"parsed-A\",\"row-15\"],\"message\":\"parsed-A / 15：用于识别当前分支；点击固定祖先应返回对应原始行。\"}},{\"id\":\"parsed-A-016\",\"title\":\"第 16 条：滚动时检查上方祖先路径是否稳定\",\"status\":\"queued\",\"progress\":15,\"enabled\":false,\"optional\":null,\"details\":{\"owner\":\"demo-user-0\",\"tags\":[\"sticky\",\"parsed-A\",\"row-16\"],\"message\":\"parsed-A / 16：用于识别当前分支；点击固定祖先应返回对应原始行。\"}},{\"id\":\"parsed-A-017\",\"title\":\"第 17 条：滚动时检查上方祖先路径是否稳定\",\"status\":\"running\",\"progress\":16,\"enabled\":true,\"optional\":null,\"details\":{\"owner\":\"demo-user-1\",\"tags\":[\"sticky\",\"parsed-A\",\"row-17\"],\"message\":\"parsed-A / 17：用于识别当前分支；点击固定祖先应返回对应原始行。\"}},{\"id\":\"parsed-A-018\",\"title\":\"第 18 条：滚动时检查上方祖先路径是否稳定\",\"status\":\"completed\",\"progress\":17,\"enabled\":false,\"optional\":null,\"details\":{\"owner\":\"demo-user-2\",\"tags\":[\"sticky\",\"parsed-A\",\"row-18\"],\"message\":\"parsed-A / 18：用于识别当前分支；点击固定祖先应返回对应原始行。\"}},{\"id\":\"parsed-A-019\",\"title\":\"第 19 条：滚动时检查上方祖先路径是否稳定\",\"status\":\"queued\",\"progress\":18,\"enabled\":true,\"optional\":null,\"details\":{\"owner\":\"demo-user-3\",\"tags\":[\"sticky\",\"parsed-A\",\"row-19\"],\"message\":\"parsed-A / 19：用于识别当前分支；点击固定祖先应返回对应原始行。\"}},{\"id\":\"parsed-A-020\",\"title\":\"第 20 条：滚动时检查上方祖先路径是否稳定\",\"status\":\"running\",\"progress\":19,\"enabled\":false,\"optional\":null,\"details\":{\"owner\":\"demo-user-4\",\"tags\":[\"sticky\",\"parsed-A\",\"row-20\"],\"message\":\"parsed-A / 20：用于识别当前分支；点击固定祖先应返回对应原始行。\"}},{\"id\":\"parsed-A-021\",\"title\":\"第 21 条：滚动时检查上方祖先路径是否稳定\",\"status\":\"completed\",\"progress\":20,\"enabled\":true,\"optional\":null,\"details\":{\"owner\":\"demo-user-0\",\"tags\":[\"sticky\",\"parsed-A\",\"row-21\"],\"message\":\"parsed-A / 21：用于识别当前分支；点击固定祖先应返回对应原始行。\"}},{\"id\":\"parsed-A-022\",\"title\":\"第 22 条：滚动时检查上方祖先路径是否稳定\",\"status\":\"queued\",\"progress\":21,\"enabled\":false,\"optional\":null,\"details\":{\"owner\":\"demo-user-1\",\"tags\":[\"sticky\",\"parsed-A\",\"row-22\"],\"message\":\"parsed-A / 22：用于识别当前分支；点击固定祖先应返回对应原始行。\"}},{\"id\":\"parsed-A-023\",\"title\":\"第 23 条：滚动时检查上方祖先路径是否稳定\",\"status\":\"running\",\"progress\":22,\"enabled\":true,\"optional\":null,\"details\":{\"owner\":\"demo-user-2\",\"tags\":[\"sticky\",\"parsed-A\",\"row-23\"],\"message\":\"parsed-A / 23：用于识别当前分支；点击固定祖先应返回对应原始行。\"}},{\"id\":\"parsed-A-024\",\"title\":\"第 24 条：滚动时检查上方祖先路径是否稳定\",\"status\":\"completed\",\"progress\":23,\"enabled\":false,\"optional\":null,\"details\":{\"owner\":\"demo-user-3\",\"tags\":[\"sticky\",\"parsed-A\",\"row-24\"],\"message\":\"parsed-A / 24：用于识别当前分支；点击固定祖先应返回对应原始行。\"}}]},{\"name\":\"parsed-B\",\"records\":[{\"id\":\"parsed-B-001\",\"title\":\"第 1 条：滚动时检查上方祖先路径是否稳定\",\"status\":\"queued\",\"progress\":0,\"enabled\":true,\"optional\":null,\"details\":{\"owner\":\"demo-user-0\",\"tags\":[\"sticky\",\"parsed-B\",\"row-1\"],\"message\":\"parsed-B / 1：用于识别当前分支；点击固定祖先应返回对应原始行。\"}},{\"id\":\"parsed-B-002\",\"title\":\"第 2 条：滚动时检查上方祖先路径是否稳定\",\"status\":\"running\",\"progress\":1,\"enabled\":false,\"optional\":null,\"details\":{\"owner\":\"demo-user-1\",\"tags\":[\"sticky\",\"parsed-B\",\"row-2\"],\"message\":\"parsed-B / 2：用于识别当前分支；点击固定祖先应返回对应原始行。\"}},{\"id\":\"parsed-B-003\",\"title\":\"第 3 条：滚动时检查上方祖先路径是否稳定\",\"status\":\"completed\",\"progress\":2,\"enabled\":true,\"optional\":null,\"details\":{\"owner\":\"demo-user-2\",\"tags\":[\"sticky\",\"parsed-B\",\"row-3\"],\"message\":\"parsed-B / 3：用于识别当前分支；点击固定祖先应返回对应原始行。\"}},{\"id\":\"parsed-B-004\",\"title\":\"第 4 条：滚动时检查上方祖先路径是否稳定\",\"status\":\"queued\",\"progress\":3,\"enabled\":false,\"optional\":null,\"details\":{\"owner\":\"demo-user-3\",\"tags\":[\"sticky\",\"parsed-B\",\"row-4\"],\"message\":\"parsed-B / 4：用于识别当前分支；点击固定祖先应返回对应原始行。\"}},{\"id\":\"parsed-B-005\",\"title\":\"第 5 条：滚动时检查上方祖先路径是否稳定\",\"status\":\"running\",\"progress\":4,\"enabled\":true,\"optional\":null,\"details\":{\"owner\":\"demo-user-4\",\"tags\":[\"sticky\",\"parsed-B\",\"row-5\"],\"message\":\"parsed-B / 5：用于识别当前分支；点击固定祖先应返回对应原始行。\"}},{\"id\":\"parsed-B-006\",\"title\":\"第 6 条：滚动时检查上方祖先路径是否稳定\",\"status\":\"completed\",\"progress\":5,\"enabled\":false,\"optional\":null,\"details\":{\"owner\":\"demo-user-0\",\"tags\":[\"sticky\",\"parsed-B\",\"row-6\"],\"message\":\"parsed-B / 6：用于识别当前分支；点击固定祖先应返回对应原始行。\"}},{\"id\":\"parsed-B-007\",\"title\":\"第 7 条：滚动时检查上方祖先路径是否稳定\",\"status\":\"queued\",\"progress\":6,\"enabled\":true,\"optional\":null,\"details\":{\"owner\":\"demo-user-1\",\"tags\":[\"sticky\",\"parsed-B\",\"row-7\"],\"message\":\"parsed-B / 7：用于识别当前分支；点击固定祖先应返回对应原始行。\"}},{\"id\":\"parsed-B-008\",\"title\":\"第 8 条：滚动时检查上方祖先路径是否稳定\",\"status\":\"running\",\"progress\":7,\"enabled\":false,\"optional\":null,\"details\":{\"owner\":\"demo-user-2\",\"tags\":[\"sticky\",\"parsed-B\",\"row-8\"],\"message\":\"parsed-B / 8：用于识别当前分支；点击固定祖先应返回对应原始行。\"}},{\"id\":\"parsed-B-009\",\"title\":\"第 9 条：滚动时检查上方祖先路径是否稳定\",\"status\":\"completed\",\"progress\":8,\"enabled\":true,\"optional\":null,\"details\":{\"owner\":\"demo-user-3\",\"tags\":[\"sticky\",\"parsed-B\",\"row-9\"],\"message\":\"parsed-B / 9：用于识别当前分支；点击固定祖先应返回对应原始行。\"}},{\"id\":\"parsed-B-010\",\"title\":\"第 10 条：滚动时检查上方祖先路径是否稳定\",\"status\":\"queued\",\"progress\":9,\"enabled\":false,\"optional\":null,\"details\":{\"owner\":\"demo-user-4\",\"tags\":[\"sticky\",\"parsed-B\",\"row-10\"],\"message\":\"parsed-B / 10：用于识别当前分支；点击固定祖先应返回对应原始行。\"}},{\"id\":\"parsed-B-011\",\"title\":\"第 11 条：滚动时检查上方祖先路径是否稳定\",\"status\":\"running\",\"progress\":10,\"enabled\":true,\"optional\":null,\"details\":{\"owner\":\"demo-user-0\",\"tags\":[\"sticky\",\"parsed-B\",\"row-11\"],\"message\":\"parsed-B / 11：用于识别当前分支；点击固定祖先应返回对应原始行。\"}},{\"id\":\"parsed-B-012\",\"title\":\"第 12 条：滚动时检查上方祖先路径是否稳定\",\"status\":\"completed\",\"progress\":11,\"enabled\":false,\"optional\":null,\"details\":{\"owner\":\"demo-user-1\",\"tags\":[\"sticky\",\"parsed-B\",\"row-12\"],\"message\":\"parsed-B / 12：用于识别当前分支；点击固定祖先应返回对应原始行。\"}},{\"id\":\"parsed-B-013\",\"title\":\"第 13 条：滚动时检查上方祖先路径是否稳定\",\"status\":\"queued\",\"progress\":12,\"enabled\":true,\"optional\":null,\"details\":{\"owner\":\"demo-user-2\",\"tags\":[\"sticky\",\"parsed-B\",\"row-13\"],\"message\":\"parsed-B / 13：用于识别当前分支；点击固定祖先应返回对应原始行。\"}},{\"id\":\"parsed-B-014\",\"title\":\"第 14 条：滚动时检查上方祖先路径是否稳定\",\"status\":\"running\",\"progress\":13,\"enabled\":false,\"optional\":null,\"details\":{\"owner\":\"demo-user-3\",\"tags\":[\"sticky\",\"parsed-B\",\"row-14\"],\"message\":\"parsed-B / 14：用于识别当前分支；点击固定祖先应返回对应原始行。\"}},{\"id\":\"parsed-B-015\",\"title\":\"第 15 条：滚动时检查上方祖先路径是否稳定\",\"status\":\"completed\",\"progress\":14,\"enabled\":true,\"optional\":null,\"details\":{\"owner\":\"demo-user-4\",\"tags\":[\"sticky\",\"parsed-B\",\"row-15\"],\"message\":\"parsed-B / 15：用于识别当前分支；点击固定祖先应返回对应原始行。\"}},{\"id\":\"parsed-B-016\",\"title\":\"第 16 条：滚动时检查上方祖先路径是否稳定\",\"status\":\"queued\",\"progress\":15,\"enabled\":false,\"optional\":null,\"details\":{\"owner\":\"demo-user-0\",\"tags\":[\"sticky\",\"parsed-B\",\"row-16\"],\"message\":\"parsed-B / 16：用于识别当前分支；点击固定祖先应返回对应原始行。\"}},{\"id\":\"parsed-B-017\",\"title\":\"第 17 条：滚动时检查上方祖先路径是否稳定\",\"status\":\"running\",\"progress\":16,\"enabled\":true,\"optional\":null,\"details\":{\"owner\":\"demo-user-1\",\"tags\":[\"sticky\",\"parsed-B\",\"row-17\"],\"message\":\"parsed-B / 17：用于识别当前分支；点击固定祖先应返回对应原始行。\"}},{\"id\":\"parsed-B-018\",\"title\":\"第 18 条：滚动时检查上方祖先路径是否稳定\",\"status\":\"completed\",\"progress\":17,\"enabled\":false,\"optional\":null,\"details\":{\"owner\":\"demo-user-2\",\"tags\":[\"sticky\",\"parsed-B\",\"row-18\"],\"message\":\"parsed-B / 18：用于识别当前分支；点击固定祖先应返回对应原始行。\"}},{\"id\":\"parsed-B-019\",\"title\":\"第 19 条：滚动时检查上方祖先路径是否稳定\",\"status\":\"queued\",\"progress\":18,\"enabled\":true,\"optional\":null,\"details\":{\"owner\":\"demo-user-3\",\"tags\":[\"sticky\",\"parsed-B\",\"row-19\"],\"message\":\"parsed-B / 19：用于识别当前分支；点击固定祖先应返回对应原始行。\"}},{\"id\":\"parsed-B-020\",\"title\":\"第 20 条：滚动时检查上方祖先路径是否稳定\",\"status\":\"running\",\"progress\":19,\"enabled\":false,\"optional\":null,\"details\":{\"owner\":\"demo-user-4\",\"tags\":[\"sticky\",\"parsed-B\",\"row-20\"],\"message\":\"parsed-B / 20：用于识别当前分支；点击固定祖先应返回对应原始行。\"}},{\"id\":\"parsed-B-021\",\"title\":\"第 21 条：滚动时检查上方祖先路径是否稳定\",\"status\":\"completed\",\"progress\":20,\"enabled\":true,\"optional\":null,\"details\":{\"owner\":\"demo-user-0\",\"tags\":[\"sticky\",\"parsed-B\",\"row-21\"],\"message\":\"parsed-B / 21：用于识别当前分支；点击固定祖先应返回对应原始行。\"}},{\"id\":\"parsed-B-022\",\"title\":\"第 22 条：滚动时检查上方祖先路径是否稳定\",\"status\":\"queued\",\"progress\":21,\"enabled\":false,\"optional\":null,\"details\":{\"owner\":\"demo-user-1\",\"tags\":[\"sticky\",\"parsed-B\",\"row-22\"],\"message\":\"parsed-B / 22：用于识别当前分支；点击固定祖先应返回对应原始行。\"}},{\"id\":\"parsed-B-023\",\"title\":\"第 23 条：滚动时检查上方祖先路径是否稳定\",\"status\":\"running\",\"progress\":22,\"enabled\":true,\"optional\":null,\"details\":{\"owner\":\"demo-user-2\",\"tags\":[\"sticky\",\"parsed-B\",\"row-23\"],\"message\":\"parsed-B / 23：用于识别当前分支；点击固定祖先应返回对应原始行。\"}},{\"id\":\"parsed-B-024\",\"title\":\"第 24 条：滚动时检查上方祖先路径是否稳定\",\"status\":\"completed\",\"progress\":23,\"enabled\":false,\"optional\":null,\"details\":{\"owner\":\"demo-user-3\",\"tags\":[\"sticky\",\"parsed-B\",\"row-24\"],\"message\":\"parsed-B / 24：用于识别当前分支；点击固定祖先应返回对应原始行。\"}}]}]}}"
+  },
+  "06_end_boundary": {
+    "emptyObject": {},
+    "emptyArray": [],
+    "primitives": [
+      null,
+      true,
+      false,
+      0,
+      -1,
+      3.14,
+      "",
+      "最后一个基本类型"
+    ],
+    "finalRows": [
+      {
+        "id": "end-001",
+        "title": "第 1 条：滚动时检查上方祖先路径是否稳定",
+        "status": "queued",
+        "progress": 0,
+        "enabled": true,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-0",
+          "tags": [
+            "sticky",
+            "end",
+            "row-1"
+          ],
+          "message": "end / 1：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "end-002",
+        "title": "第 2 条：滚动时检查上方祖先路径是否稳定",
+        "status": "running",
+        "progress": 1,
+        "enabled": false,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-1",
+          "tags": [
+            "sticky",
+            "end",
+            "row-2"
+          ],
+          "message": "end / 2：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "end-003",
+        "title": "第 3 条：滚动时检查上方祖先路径是否稳定",
+        "status": "completed",
+        "progress": 2,
+        "enabled": true,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-2",
+          "tags": [
+            "sticky",
+            "end",
+            "row-3"
+          ],
+          "message": "end / 3：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "end-004",
+        "title": "第 4 条：滚动时检查上方祖先路径是否稳定",
+        "status": "queued",
+        "progress": 3,
+        "enabled": false,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-3",
+          "tags": [
+            "sticky",
+            "end",
+            "row-4"
+          ],
+          "message": "end / 4：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "end-005",
+        "title": "第 5 条：滚动时检查上方祖先路径是否稳定",
+        "status": "running",
+        "progress": 4,
+        "enabled": true,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-4",
+          "tags": [
+            "sticky",
+            "end",
+            "row-5"
+          ],
+          "message": "end / 5：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "end-006",
+        "title": "第 6 条：滚动时检查上方祖先路径是否稳定",
+        "status": "completed",
+        "progress": 5,
+        "enabled": false,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-0",
+          "tags": [
+            "sticky",
+            "end",
+            "row-6"
+          ],
+          "message": "end / 6：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "end-007",
+        "title": "第 7 条：滚动时检查上方祖先路径是否稳定",
+        "status": "queued",
+        "progress": 6,
+        "enabled": true,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-1",
+          "tags": [
+            "sticky",
+            "end",
+            "row-7"
+          ],
+          "message": "end / 7：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "end-008",
+        "title": "第 8 条：滚动时检查上方祖先路径是否稳定",
+        "status": "running",
+        "progress": 7,
+        "enabled": false,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-2",
+          "tags": [
+            "sticky",
+            "end",
+            "row-8"
+          ],
+          "message": "end / 8：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "end-009",
+        "title": "第 9 条：滚动时检查上方祖先路径是否稳定",
+        "status": "completed",
+        "progress": 8,
+        "enabled": true,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-3",
+          "tags": [
+            "sticky",
+            "end",
+            "row-9"
+          ],
+          "message": "end / 9：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "end-010",
+        "title": "第 10 条：滚动时检查上方祖先路径是否稳定",
+        "status": "queued",
+        "progress": 9,
+        "enabled": false,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-4",
+          "tags": [
+            "sticky",
+            "end",
+            "row-10"
+          ],
+          "message": "end / 10：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "end-011",
+        "title": "第 11 条：滚动时检查上方祖先路径是否稳定",
+        "status": "running",
+        "progress": 10,
+        "enabled": true,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-0",
+          "tags": [
+            "sticky",
+            "end",
+            "row-11"
+          ],
+          "message": "end / 11：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "end-012",
+        "title": "第 12 条：滚动时检查上方祖先路径是否稳定",
+        "status": "completed",
+        "progress": 11,
+        "enabled": false,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-1",
+          "tags": [
+            "sticky",
+            "end",
+            "row-12"
+          ],
+          "message": "end / 12：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "end-013",
+        "title": "第 13 条：滚动时检查上方祖先路径是否稳定",
+        "status": "queued",
+        "progress": 12,
+        "enabled": true,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-2",
+          "tags": [
+            "sticky",
+            "end",
+            "row-13"
+          ],
+          "message": "end / 13：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "end-014",
+        "title": "第 14 条：滚动时检查上方祖先路径是否稳定",
+        "status": "running",
+        "progress": 13,
+        "enabled": false,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-3",
+          "tags": [
+            "sticky",
+            "end",
+            "row-14"
+          ],
+          "message": "end / 14：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "end-015",
+        "title": "第 15 条：滚动时检查上方祖先路径是否稳定",
+        "status": "completed",
+        "progress": 14,
+        "enabled": true,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-4",
+          "tags": [
+            "sticky",
+            "end",
+            "row-15"
+          ],
+          "message": "end / 15：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "end-016",
+        "title": "第 16 条：滚动时检查上方祖先路径是否稳定",
+        "status": "queued",
+        "progress": 15,
+        "enabled": false,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-0",
+          "tags": [
+            "sticky",
+            "end",
+            "row-16"
+          ],
+          "message": "end / 16：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "end-017",
+        "title": "第 17 条：滚动时检查上方祖先路径是否稳定",
+        "status": "running",
+        "progress": 16,
+        "enabled": true,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-1",
+          "tags": [
+            "sticky",
+            "end",
+            "row-17"
+          ],
+          "message": "end / 17：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "end-018",
+        "title": "第 18 条：滚动时检查上方祖先路径是否稳定",
+        "status": "completed",
+        "progress": 17,
+        "enabled": false,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-2",
+          "tags": [
+            "sticky",
+            "end",
+            "row-18"
+          ],
+          "message": "end / 18：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "end-019",
+        "title": "第 19 条：滚动时检查上方祖先路径是否稳定",
+        "status": "queued",
+        "progress": 18,
+        "enabled": true,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-3",
+          "tags": [
+            "sticky",
+            "end",
+            "row-19"
+          ],
+          "message": "end / 19：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      },
+      {
+        "id": "end-020",
+        "title": "第 20 条：滚动时检查上方祖先路径是否稳定",
+        "status": "running",
+        "progress": 19,
+        "enabled": false,
+        "optional": null,
+        "details": {
+          "owner": "demo-user-4",
+          "tags": [
+            "sticky",
+            "end",
+            "row-20"
+          ],
+          "message": "end / 20：用于识别当前分支；点击固定祖先应返回对应原始行。"
+        }
+      }
+    ],
+    "end": "文档结束：向上滚动，检查固定上下文恢复；点击固定祖先检查定位。"
+  }
+}
