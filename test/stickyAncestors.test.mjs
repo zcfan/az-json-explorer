@@ -66,18 +66,34 @@ test('closing brackets push ancestors out one pixel at a time, from inner to out
   assert.equal(stateAt(369).height, 45);
 });
 
-test('deep trees keep the nearest ten ancestors and slide the innermost out', async () => {
+test('deep trees keep the root-first cap through deeper entries and closing rows', async () => {
   let value = Array.from({ length: 30 }, (_, index) => index);
   for (let depth = 0; depth < 12; depth += 1) value = { nested: value };
   const rows = await collectVisibleRows(value, { expansionMode: 'all' });
   const model = createStickyRowModel(rows);
-  const state = getStickyViewportState(model, 57, 18, 10);
-  assert.deepEqual(state.ancestors.map(({ rowIndex }) => rowIndex), [3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
-  const arrayClose = rows.findIndex((row) => row.rowType === 'close');
-  const duringExit = getStickyViewportState(model, arrayClose * 18 - 180 + 9, 18, 10);
-  assert.equal(duringExit.ancestors.length, 10);
-  assert.deepEqual(duringExit.ancestors.at(-1), { rowIndex: 12, top: 153 });
-  assert.equal(duringExit.height, 171);
+  for (const limit of [1, 3, 10]) {
+    const expected = Array.from({ length: limit }, (_, rowIndex) => ({ rowIndex, top: rowIndex * 18 }));
+    const exitStart = model.endIndexes[limit - 1] * 18 - limit * 18;
+    const positions = [0.25, 18, 19, 36, 57, 180, 360, exitStart];
+    // Deeper entries and their closing rows cannot replace a retained ancestor,
+    // in either scroll direction.
+    for (const scrollTop of [...positions, ...positions.toReversed()]) {
+      const state = getStickyViewportState(model, scrollTop, 18, limit);
+      assert.deepEqual(state.ancestors, expected, `limit=${limit}, scrollTop=${scrollTop}`);
+      assert.equal(state.height, limit * 18);
+    }
+    // Only a retained ancestor's own closing row can push it out.
+    for (let count = limit; count > 0; count -= 1) {
+      const start = model.endIndexes[count - 1] * 18 - count * 18;
+      for (const delta of [0, 0.25, 9, 17.75, 18]) {
+        const state = getStickyViewportState(model, start + delta, 18, limit);
+        const remaining = expected.slice(0, count - 1);
+        if (delta < 18) remaining.push({ rowIndex: count - 1, top: (count - 1) * 18 - delta });
+        assert.deepEqual(state.ancestors, remaining);
+        assert.equal(state.height, count * 18 - delta);
+      }
+    }
+  }
 });
 
 test('isolated parsed roots use display depths and closing rows for sticky bounds', async () => {
@@ -99,11 +115,11 @@ test('builds parent indexes from flattened tree depths', () => {
   assert.deepEqual(Array.from(createStickyRowModel(rows).parentIndexes), [-1, 0, 1, 1, 0, 4, 5]);
 });
 
-test('returns the nearest ten ancestors ordered from outer to inner', () => {
+test('returns the first ten ancestors starting at the root', () => {
   const rows = Array.from({ length: 13 }, (_, depth) => ({ depth }));
   const parentIndexes = createStickyRowModel(rows).parentIndexes;
 
-  assert.deepEqual(getStickyAncestorIndexes(parentIndexes, 12, 10), [2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+  assert.deepEqual(getStickyAncestorIndexes(parentIndexes, 12, 10), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
 });
 
 test('positions a located row immediately below its sticky ancestors', () => {

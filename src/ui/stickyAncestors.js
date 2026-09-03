@@ -53,12 +53,13 @@ export function getStickyAncestorIndexes(parentIndexes, rowIndex, maxCount = 10)
 
   const indexes = [];
   let currentIndex = parentIndexes[rowIndex];
-  while (currentIndex >= 0 && indexes.length < maxCount) {
+  while (currentIndex >= 0) {
     indexes.push(currentIndex);
     currentIndex = parentIndexes[currentIndex];
   }
 
-  return indexes.reverse();
+  // Apply the cap from the root so deeper nodes never displace outer context.
+  return indexes.reverse().slice(0, maxCount);
 }
 
 export function getStickyExitScrollTop(
@@ -127,7 +128,7 @@ export function getStickyViewportState(
       // A moving row is the innermost visible sticky ancestor.
       if (endTop < slotTop + rowHeight) break;
     }
-    // Prefer the nearest chain when the ten-row cap hides outer ancestors.
+    // Prefer the later branch when equally many ancestors are visible.
     if (
       candidate.length > ancestors.length ||
       (candidate.length === ancestors.length &&

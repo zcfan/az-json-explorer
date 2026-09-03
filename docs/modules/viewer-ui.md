@@ -51,7 +51,7 @@ The tree uses virtual rows:
 - `spacer` sets total scroll height.
 - `rowLayer` contains only viewport rows plus overscan.
 - Row `transform: translateY(...)` positions each visible item.
-- Up to ten nearest ancestor rows remain visible in a sticky navigation layer. This limit is independent of viewport height.
+- Up to ten ancestor rows remain visible in a sticky navigation layer, starting at the displayed JSON root and proceeding inward. Once the limit is reached, deeper ancestors do not enter the layer or displace the retained rows. This limit is independent of viewport height.
 - Sticky ancestor rows are navigation-only: activating one aligns and briefly highlights its original row immediately below its remaining Sticky ancestor stack, so the target itself has just left Sticky. They do not expose expansion, parsing, copying, or context-menu actions.
 - Ancestor selection uses display-row ancestry and subtree end indexes. A parent row pins exactly when its top crosses the viewport top or the bottom of its sticky ancestors, including fractional scroll positions. At exact contact the original row remains in place; crossing the boundary replaces it at that same position, without a delayed coverage threshold or a snap back. Reverse scrolling follows the same geometry.
 - Each expanded container ends at the top of its closing-bracket row. As that boundary reaches its sticky row's bottom, the sticky row moves up pixel-for-pixel beneath the remaining ancestors. The clipped sticky region shrinks with it. Consecutive closing brackets push their ancestors out from inner to outer; reverse scrolling uses the same geometry without a timed animation.
