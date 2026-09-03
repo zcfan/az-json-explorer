@@ -134,6 +134,10 @@ npm run store-assets
 - `src/core/parseCache.js`: parsed-string cache and `raw`/`parsed` display state.
 - `test/*.test.mjs`: Node tests for parsing, tree, search, detection, and project-file invariants.
 
+## License
+
+AZ JSON Explorer is released under the [MIT License](LICENSE).
+
 ## Large JSON Notes
 
 AZ JSON Explorer is designed for large payloads, but Chrome still has finite memory. A few implementation limits are intentional:

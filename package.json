@@ -2,6 +2,23 @@
   "name": "json-tools-extension",
   "version": "0.1.14",
   "private": true,
+  "description": "Local-first Chrome MV3 JSON viewer for large payloads and nested JSON strings.",
+  "license": "MIT",
+  "homepage": "https://github.com/zcfan/az-json-explorer#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zcfan/az-json-explorer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/zcfan/az-json-explorer/issues"
+  },
+  "keywords": [
+    "chrome-extension",
+    "developer-tools",
+    "json-viewer",
+    "large-json",
+    "manifest-v3"
+  ],
   "type": "module",
   "scripts": {
     "release:chrome": "node scripts/release-chrome-web-store.mjs",

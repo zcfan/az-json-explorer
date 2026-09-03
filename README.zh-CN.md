@@ -134,6 +134,10 @@ npm run store-assets
 - `src/core/parseCache.js`：字符串解析缓存及“原始”/“已解析”显示状态。
 - `test/*.test.mjs`：解析、树模型、搜索、页面检测和项目文件约束的 Node 测试。
 
+## 许可证
+
+AZ JSON Explorer 基于 [MIT 许可证](LICENSE)发布。
+
 ## 大型 JSON 说明
 
 AZ JSON Explorer 面向大型数据设计，但 Chrome 的内存仍然有限。以下限制是有意设置的：
