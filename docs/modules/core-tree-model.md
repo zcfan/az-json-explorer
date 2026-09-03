@@ -54,6 +54,8 @@ It returns rows with:
 - raw and effective kinds
 - expansion state
 - parse state and parse errors
+- `lineNumber` in the fully expanded tree, independent of expansion state
+- `subtreeLineCount` on node rows, including their hidden descendants and closing row
 
 The worker converts these internal rows into UI-safe summaries before sending them to the main thread.
 
@@ -64,6 +66,13 @@ their row type, path identity, depth, and effective container kind. Empty contai
 on one line as `{}` / `[]`; folded containers show `{…}` / `[…]` with their item count.
 Closing rows count toward the visible-row limit and yield budget. A truncated subtree
 does not receive an invented closing row.
+
+Line counting respects the current raw/parsed display mode, including nested parsed
+strings, and starts at 1 for an isolated root. Empty containers occupy one line.
+Counting yields while traversing hidden content without allocating hidden row summaries.
+The optional `lineCountCache` holds container subtree sizes in a WeakMap; callers may
+reuse it only for the same immutable JSON tree and parsed display modes. The display
+row cap limits returned rows, not their line numbers or the fully expanded total.
 
 ## Contracts
 

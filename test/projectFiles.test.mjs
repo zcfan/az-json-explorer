@@ -1104,6 +1104,17 @@ test('nested rows draw vertical indentation guides aligned with ancestor keys', 
   assert.match(css, /var\(--jt-border-soft\) 23px 24px/);
 });
 
+test('tree line numbers cover node, closing, and sticky rows with a shared gutter', async () => {
+  const viewer = await readFile(new URL('../src/ui/viewerApp.js', import.meta.url), 'utf8');
+  const css = await readFile(new URL('../src/ui/styles.css', import.meta.url), 'utf8');
+
+  assert.match(viewer, /'--jt-tree-line-number-digits',\s*String\(Math\.max\(2, String\(response\.totalLineCount\)\.length\)\)/);
+  assert.match(viewer, /createTreeLineNumber\(lineNumber\) \{[\s\S]*?number\.textContent = String\(lineNumber\);[\s\S]*?number\.setAttribute\('aria-hidden', 'true'\)/);
+  assert.match(viewer, /createRowElement\(row, index\) \{\s*const element = document\.createElement\('div'\);\s*element\.append\(this\.createTreeLineNumber\(row\.lineNumber\)\);\s*if \(row\.rowType === 'close'\)/);
+  assert.match(viewer, /button\.append\(this\.createTreeLineNumber\(row\.lineNumber\)\);\s*const indent/);
+  assert.match(css, /\.jt-tree-line-number\s*\{[^}]*flex:\s*0 0 calc\(var\(--jt-tree-line-number-digits, 2\) \* 1ch\);[^}]*padding:\s*0 10px;[^}]*text-align:\s*right;[^}]*user-select:\s*none;/s);
+});
+
 test('dense JSON row metrics stay synchronized with virtual scrolling', async () => {
   const viewer = await readFile(new URL('../src/ui/viewerApp.js', import.meta.url), 'utf8');
   const css = await readFile(new URL('../src/ui/styles.css', import.meta.url), 'utf8');

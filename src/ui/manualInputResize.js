@@ -46,11 +46,14 @@ export function resolveManualInputDrag({
       )
     : Number.POSITIVE_INFINITY;
   const expanded = requestedHeight >= MIN_MANUAL_INPUT_HEIGHT;
+  const height = Math.min(maximum, Math.max(0, requestedHeight));
 
   return {
     expanded,
-    height: Math.min(maximum, Math.max(0, requestedHeight)),
-    handleClientY: expanded ? handleClientY : null,
+    height,
+    handleClientY: expanded
+      ? regionClientY + expandedHandleOffset + height
+      : null,
   };
 }
 

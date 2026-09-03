@@ -18,6 +18,7 @@ import { createHistoryStore } from './historyStore.js';
 
 let retainedRootValue;
 let retainedParseCache = new Map();
+let retainedLineCountCache = null;
 let retainedHistoryId = null;
 const historyStore = createHistoryStore();
 const MAX_DISPLAY_VALUE_LENGTH = 240;
@@ -438,21 +439,31 @@ async function createSearchStringResult(message) {
 }
 
 function createParseCacheAdapter(displayModeOverrides = new Map()) {
+  // Row counting yields; keep its parse modes stable if another request changes them.
+  const entries = new Map([...retainedParseCache].map(([key, entry]) => [key, { ...entry }]));
   return {
     hasParsed(path) {
-      return retainedParseCache.get(pathKey(path))?.parsedValue !== undefined;
+      return entries.get(pathKey(path))?.parsedValue !== undefined;
     },
     getParsed(path) {
-      return retainedParseCache.get(pathKey(path))?.parsedValue;
+      return entries.get(pathKey(path))?.parsedValue;
     },
     getDisplayMode(path) {
       const key = pathKey(path);
-      return displayModeOverrides.get(key) ?? retainedParseCache.get(key)?.displayMode ?? 'raw';
+      return displayModeOverrides.get(key) ?? entries.get(key)?.displayMode ?? 'raw';
     },
     getError(path) {
-      return retainedParseCache.get(pathKey(path))?.error ?? null;
+      return entries.get(pathKey(path))?.error ?? null;
     },
   };
+}
+
+function getLineCountCache(displayModeOverrides) {
+  const key = JSON.stringify([...displayModeOverrides]);
+  if (retainedLineCountCache?.key !== key) {
+    retainedLineCountCache = { key, counts: new WeakMap() };
+  }
+  return retainedLineCountCache.counts;
 }
 
 function createDisplayRow(row, parseCache) {
@@ -485,6 +496,7 @@ function createDisplayRow(row, parseCache) {
 
   return {
     rowType: row.rowType,
+    lineNumber: row.lineNumber,
     key: row.key,
     path: row.path,
     pathKey: row.pathKey,
@@ -512,6 +524,7 @@ async function createParseResult(message, resultType, { retainRoot = false } = {
     if (retainRoot) {
       retainedRootValue = value;
       retainedParseCache = new Map();
+      retainedLineCountCache = null;
       retainedHistoryId = null;
     }
 
@@ -552,6 +565,7 @@ async function createParseResult(message, resultType, { retainRoot = false } = {
     if (retainRoot) {
       retainedRootValue = undefined;
       retainedParseCache = new Map();
+      retainedLineCountCache = null;
       retainedHistoryId = null;
     }
 
@@ -566,6 +580,7 @@ async function createParseResult(message, resultType, { retainRoot = false } = {
 }
 
 function createStringParseResult(message) {
+  retainedLineCountCache = null;
   const sourceValue = getVisibleValueAtPath(
     retainedRootValue,
     message.path,
@@ -675,6 +690,7 @@ async function createOpenHistoryResult(message) {
     const value = parseJson(text);
     retainedRootValue = value;
     retainedParseCache = new Map();
+    retainedLineCountCache = null;
     retainedHistoryId = record.id;
     restoreParsedPaths(record.session?.parsedPaths);
 
@@ -696,6 +712,7 @@ async function createOpenHistoryResult(message) {
   } catch (error) {
     retainedRootValue = undefined;
     retainedParseCache = new Map();
+    retainedLineCountCache = null;
     retainedHistoryId = null;
     return {
       id: message.id,
@@ -850,6 +867,7 @@ export async function handleWorkerMessage(message) {
     }
 
     existing.displayMode = existing.displayMode === 'parsed' ? 'raw' : 'parsed';
+    retainedLineCountCache = null;
     existing.error = null;
     return {
       id: message.id,
@@ -899,6 +917,7 @@ export async function handleWorkerMessage(message) {
       maxRows,
       parseCache,
       rootPath,
+      lineCountCache: getLineCountCache(displayModeOverrides),
       yieldEvery: message.yieldEvery ?? 500,
     });
 
@@ -907,6 +926,7 @@ export async function handleWorkerMessage(message) {
       type: 'collect-visible-rows-result',
       ok: true,
       rows: rows.map((row) => createDisplayRow(row, parseCache)),
+      totalLineCount: rows[0]?.subtreeLineCount ?? 0,
       truncated: rows.length >= maxRows,
     };
   }

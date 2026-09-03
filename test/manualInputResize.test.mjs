@@ -107,6 +107,52 @@ test('manual input height never exceeds 30% of the viewport', () => {
   );
 });
 
+test('manual input drag parks both the input height and handle at the upper bound', () => {
+  for (const viewportHeight of [800, 1324, 200]) {
+    const height = Math.max(92, viewportHeight * 0.3);
+    const drag = {
+      startHandleClientY: 240,
+      startClientY: 250,
+      regionClientY: 100,
+      expandedHandleOffset: 40,
+      viewportHeight,
+    };
+
+    for (const overshoot of [0, 1, 300, 1000]) {
+      assert.deepEqual(
+        resolveManualInputDrag({
+          ...drag,
+          clientY: 150 + height + overshoot,
+        }),
+        {
+          expanded: true,
+          height,
+          handleClientY: 140 + height,
+        },
+      );
+    }
+  }
+});
+
+test('manual input drag follows the pointer again when it returns within the upper bound', () => {
+  const drag = {
+    startHandleClientY: 380,
+    startClientY: 390,
+    regionClientY: 100,
+    expandedHandleOffset: 40,
+    viewportHeight: 800,
+  };
+
+  assert.equal(
+    resolveManualInputDrag({ ...drag, clientY: 900 }).handleClientY,
+    380,
+  );
+  assert.deepEqual(
+    resolveManualInputDrag({ ...drag, clientY: 350 }),
+    { expanded: true, height: 200, handleClientY: 340 },
+  );
+});
+
 test('an undragged press anywhere on the resizer changes input visibility', () => {
   assert.equal(
     shouldToggleManualInputAfterPointerGesture({

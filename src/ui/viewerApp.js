@@ -1857,6 +1857,10 @@ class JsonViewerApp {
 
     this.clearLocatedRowHighlight();
     this.rows = response.rows;
+    this.elements.tree.style.setProperty(
+      '--jt-tree-line-number-digits',
+      String(Math.max(2, String(response.totalLineCount).length)),
+    );
     this.stickyRowModel = createStickyRowModel(this.rows);
     this.hasRowLimit = response.truncated;
     this.elements.spacer.style.height = `${this.rows.length * ROW_HEIGHT}px`;
@@ -1965,6 +1969,7 @@ class JsonViewerApp {
       this.locateTreeRow(rowIndex);
     });
     button.addEventListener('contextmenu', (event) => event.preventDefault());
+    button.append(this.createTreeLineNumber(row.lineNumber));
 
     const indent = document.createElement('span');
     indent.className = row.depth > 0 ? 'jt-indent jt-indent-guided' : 'jt-indent';
@@ -2025,8 +2030,17 @@ class JsonViewerApp {
     }, 1200);
   }
 
+  createTreeLineNumber(lineNumber) {
+    const number = document.createElement('span');
+    number.className = 'jt-tree-line-number';
+    number.textContent = String(lineNumber);
+    number.setAttribute('aria-hidden', 'true');
+    return number;
+  }
+
   createRowElement(row, index) {
     const element = document.createElement('div');
+    element.append(this.createTreeLineNumber(row.lineNumber));
     if (row.rowType === 'close') {
       element.className = 'jt-row jt-row-close';
       element.dataset.rowIndex = String(index);

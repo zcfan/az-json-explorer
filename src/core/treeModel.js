@@ -112,14 +112,15 @@ export async function collectVisibleRows(rootValue, options = {}) {
     recursiveExpandedKeys = new Set(),
     parseCache = null,
     rootPath = [],
+    // Reuse only while the JSON tree and parsed display modes are unchanged.
+    lineCountCache = new WeakMap(),
     yieldEvery = 500,
     maxRows = Number.POSITIVE_INFINITY,
   } = options;
   const rows = [];
   let visitedSinceYield = 0;
 
-  async function appendRow(row) {
-    rows.push(row);
+  async function yieldIfNeeded() {
     visitedSinceYield += 1;
     if (visitedSinceYield >= yieldEvery) {
       visitedSinceYield = 0;
@@ -127,7 +128,35 @@ export async function collectVisibleRows(rootValue, options = {}) {
     }
   }
 
-  async function visit({ key, path, value, depth, withinRecursiveExpansion = false }) {
+  async function countLines(value, path) {
+    const effectiveValue = getEffectiveValue(value, path, parseCache);
+    const container = effectiveValue !== null && typeof effectiveValue === 'object';
+    if (container && lineCountCache.has(effectiveValue)) {
+      return lineCountCache.get(effectiveValue);
+    }
+    // Yield before descending so deep folded trees cannot exhaust the JS stack.
+    await yieldIfNeeded();
+    if (!container) return 1;
+
+    let count = 1;
+    let hasChildren = false;
+    const array = Array.isArray(effectiveValue);
+    for (const key in effectiveValue) {
+      if (!Object.prototype.hasOwnProperty.call(effectiveValue, key)) continue;
+      hasChildren = true;
+      count += await countLines(effectiveValue[key], appendPath(path, array ? Number(key) : key));
+    }
+    if (hasChildren) count += 1; // Non-empty containers also own a closing row.
+    lineCountCache.set(effectiveValue, count);
+    return count;
+  }
+
+  async function appendRow(row) {
+    rows.push(row);
+    await yieldIfNeeded();
+  }
+
+  async function visit({ key, path, value, depth, lineNumber, withinRecursiveExpansion = false }) {
     if (rows.length >= maxRows) {
       return;
     }
@@ -144,6 +173,8 @@ export async function collectVisibleRows(rootValue, options = {}) {
       recursivelyExpanded,
       parseCache,
     });
+    row.lineNumber = lineNumber;
+    row.subtreeLineCount = await countLines(value, path);
     await appendRow(row);
 
     if (!row.expanded || rows.length >= maxRows) {
@@ -151,22 +182,26 @@ export async function collectVisibleRows(rootValue, options = {}) {
     }
 
     const children = getChildNodes(row.effectiveValue, path);
+    let childLineNumber = lineNumber + 1;
     for (const child of children) {
       await visit({
         key: child.key,
         path: child.path,
         value: child.value,
         depth: depth + 1,
+        lineNumber: childLineNumber,
         withinRecursiveExpansion: recursivelyExpanded,
       });
 
       if (rows.length >= maxRows) {
         return;
       }
+      childLineNumber += await countLines(child.value, child.path);
     }
 
     await appendRow({
       rowType: 'close',
+      lineNumber: lineNumber + row.subtreeLineCount - 1,
       path: row.path,
       pathKey: row.pathKey,
       depth: row.depth,
@@ -174,6 +209,6 @@ export async function collectVisibleRows(rootValue, options = {}) {
     });
   }
 
-  await visit({ key: '$', path: rootPath, value: rootValue, depth: 0 });
+  await visit({ key: '$', path: rootPath, value: rootValue, depth: 0, lineNumber: 1 });
   return rows;
 }

@@ -17,6 +17,62 @@ function runWorkerRequest(message) {
   });
 }
 
+test('worker preserves folded line numbers and invalidates counts for parsed modes and new roots', async () => {
+  const worker = new Worker(new URL('../src/worker/jsonWorker.js', import.meta.url), { type: 'module' });
+  let nextId = 0;
+  const send = (message) => new Promise((resolve, reject) => {
+    const onError = (error) => reject(error);
+    worker.once('error', onError);
+    worker.once('message', (response) => {
+      worker.off('error', onError);
+      resolve(response);
+    });
+    worker.postMessage({ id: ++nextId, ...message });
+  });
+  const collect = (options = {}) => send({
+    type: 'collect-visible-rows', expandedKeys: [pathKey([])], ...options,
+  });
+  const check = async (expected, totalLineCount, options) => {
+    const response = await collect(options);
+    assert.equal(response.ok, true);
+    assert.deepEqual(response.rows.map((row) => row.lineNumber), expected);
+    assert.equal(response.totalLineCount, totalLineCount);
+    assert.ok(response.rows.every((row) => !('value' in row) && !('effectiveValue' in row)));
+    return response;
+  };
+  try {
+    const payload = JSON.stringify({ nested: '{"list":[1,2]}', inside: true });
+    await send({ type: 'parse-root', text: JSON.stringify({ payload, tail: true }) });
+    await check([1, 2, 3, 4], 4);
+    await send({ type: 'parse-string', path: ['payload'] });
+    await check([1, 2, 6, 7], 7);
+    await send({ type: 'parse-string', path: ['payload', 'nested'] });
+    await check([1, 2, 11, 12], 12);
+    const full = await check(Array.from({ length: 12 }, (_, index) => index + 1), 12, { expansionMode: 'all' });
+    assert.equal(full.rows[4].copyPath, 'JSON.parse(JSON.parse(root.payload).nested).list[0]');
+    await check([1, 2, 11, 12], 12); // Reuse counts when only expansion changes.
+    await check([1, 2], 12, { maxRows: 2 });
+    await check([1, 2, 6, 7], 7, { displayModeOverrides: [{ path: ['payload', 'nested'], mode: 'raw' }] });
+    await check([1, 2, 11, 12], 12);
+    await check([1, 2, 8, 9], 9, {
+      rootPath: ['payload'], rootMode: 'parsed', expandedKeys: [pathKey(['payload'])],
+    });
+    await send({ type: 'toggle-parsed-display', path: ['payload'] });
+    await check([1, 2, 3, 4], 4);
+    await check([1, 2, 8, 9], 9, {
+      rootPath: ['payload'], rootMode: 'parsed', expandedKeys: [pathKey(['payload'])],
+    });
+    await send({ type: 'toggle-parsed-display', path: ['payload'] });
+    await check([1, 2, 11, 12], 12);
+    const original = await send({ type: 'copy-node', path: ['payload'], format: 'raw-string' });
+    assert.equal(original.text, payload);
+    await send({ type: 'parse-root', text: '{"other":[1,2],"tail":true}' });
+    await check([1, 2, 6, 7], 7);
+  } finally {
+    await worker.terminate();
+  }
+});
+
 test('worker parses raw JSON text', async () => {
   const response = await runWorkerRequest({
     id: 'parse-root-1',

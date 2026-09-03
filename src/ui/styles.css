@@ -1155,6 +1155,19 @@
   background: var(--jt-surface-subtle);
 }
 
+.jt-tree-line-number {
+  box-sizing: content-box;
+  min-width: 0;
+  flex: 0 0 calc(var(--jt-tree-line-number-digits, 2) * 1ch);
+  align-self: stretch;
+  padding: 0 10px;
+  border-right: 1px solid var(--jt-border-soft);
+  color: var(--jt-text-subtle);
+  background: var(--jt-line-number-surface);
+  text-align: right;
+  user-select: none;
+}
+
 .jt-row-close:hover {
   background: transparent;
 }

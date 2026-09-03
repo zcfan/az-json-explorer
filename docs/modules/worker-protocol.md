@@ -105,6 +105,8 @@ This lets tab or search-query changes update metadata without rewriting a large 
 `collect-visible-rows`:
 
 - Uses `collectVisibleRows` and returns display rows only.
+- Returns `lineNumber` on every row and `totalLineCount` for the fully expanded active tree. Collapsed descendants and closing brackets retain their numbers; visible indexes still control scrolling.
+- Caches subtree line counts across expansion changes, with one cache for the latest display-mode override snapshot. New roots, nested parse attempts, and raw/parsed switches invalidate it. Parse state is snapshotted while asynchronous counting runs.
 - Distinguishes data-node rows (`rowType: 'node'`) from closing-bracket rows (`rowType: 'close'`). A closing row contains only its owner's canonical path, display depth, effective container kind, and closing-bracket text; it has no node actions or value payload.
 - Adds summary fields such as `displayValue`, `valueTruncated`, `valueLength`, `canParseAsJson`, `hasParsed`, `parsedKind`, and `copyPath`.
 - Accepts `expansionMode`, `expandedKeys`, `recursiveExpandedKeys`, and `collapsedKeys`.

@@ -44,6 +44,70 @@ test('classifies JSON value kinds', () => {
   assert.equal(getNodeKind(false), 'boolean');
 });
 
+test('folded subtrees reserve all their lines including closing brackets', async () => {
+  const value = { first: { list: [1, { deep: true }], empty: [] }, last: { value: 2 } };
+  const lineCountCache = new WeakMap();
+  const full = await collectVisibleRows(value, { expansionMode: 'all', lineCountCache });
+  const identity = (row) => `${row.rowType}:${row.pathKey}`;
+  const numbers = new Map(full.map((row) => [identity(row), row.lineNumber]));
+  assert.deepEqual(full.map((row) => row.lineNumber), full.map((_, index) => index + 1));
+  for (const expansion of [
+    { expandedKeys: new Set() },
+    { expandedKeys: new Set([pathKey([])]) },
+    { expansionMode: 'all', collapsedKeys: new Set([pathKey(['first'])]) },
+    { expansionMode: 'all', collapsedKeys: new Set([pathKey(['first', 'list', 1])]) },
+    { expandedKeys: new Set([pathKey([])]), recursiveExpandedKeys: new Set([pathKey(['last'])]) },
+  ]) {
+    const rows = await collectVisibleRows(value, { ...expansion, lineCountCache });
+    assert.equal(rows[0].subtreeLineCount, full.length);
+    for (const row of rows) assert.equal(row.lineNumber, numbers.get(identity(row)));
+  }
+  const capped = await collectVisibleRows(value, {
+    expandedKeys: new Set([pathKey([])]), maxRows: 3, lineCountCache,
+  });
+  assert.deepEqual(capped.map((row) => row.lineNumber), [1, 2, 11]);
+  assert.equal(capped[0].subtreeLineCount, 14);
+});
+
+test('folding reuses cached subtree counts instead of walking hidden descendants', async () => {
+  let reads = 0;
+  const hidden = { get leaf() { reads += 1; return true; } };
+  const value = { hidden, tail: 1 };
+  const options = { expandedKeys: new Set([pathKey([])]), lineCountCache: new WeakMap() };
+  const first = await collectVisibleRows(value, options);
+  assert.equal(reads, 1);
+  assert.equal(options.lineCountCache.get(hidden), 3);
+  const next = await collectVisibleRows(value, options);
+  assert.equal(reads, 1);
+  assert.deepEqual(next.map((row) => row.lineNumber), first.map((row) => row.lineNumber));
+});
+
+test('hidden lines beyond the display cap still contribute to following line numbers', async () => {
+  const value = { hidden: Array.from({ length: 100001 }, (_, index) => index), tail: true };
+  const rows = await collectVisibleRows(value, {
+    expandedKeys: new Set([pathKey([])]), maxRows: 3,
+  });
+  assert.deepEqual(rows.map((row) => row.lineNumber), [1, 2, 100005]);
+  assert.equal(rows[0].subtreeLineCount, 100006);
+});
+
+test('isolated parsed trees reserve hidden parsed descendants without changing paths', async () => {
+  const path = ['payload'];
+  const source = '{"nested":"{\\"items\\":[1,2]}","tail":true}';
+  const cache = new ParseCache();
+  const parsed = JSON.parse(source);
+  cache.storeParsed(path, source, parsed);
+  cache.storeParsed([...path, 'nested'], parsed.nested, JSON.parse(parsed.nested));
+  const options = { rootPath: path, parseCache: cache, expandedKeys: new Set([pathKey(path)]) };
+  const rows = await collectVisibleRows(source, options);
+  assert.deepEqual(rows.map((row) => row.lineNumber), [1, 2, 8, 9]);
+  assert.deepEqual(rows[1].path, ['payload', 'nested']);
+  assert.equal(cache.getOriginal(path), source);
+  cache.setDisplayMode([...path, 'nested'], 'raw');
+  const raw = await collectVisibleRows(source, options);
+  assert.deepEqual(raw.map((row) => row.lineNumber), [1, 2, 3, 4]);
+});
+
 test('returns child nodes with stable paths for objects and arrays', () => {
   const value = { users: [{ name: 'Ada' }], active: true };
 
