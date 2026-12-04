@@ -38,6 +38,15 @@ This repo is a dependency-free Chrome MV3 extension for browsing JSON. It replac
 - Fixtures, assets, and store images: `docs/modules/assets-and-fixtures.md`
 - Test map: `docs/modules/testing.md`
 
+## Decision Records
+
+When delivering a task, record any confirmed decisions that affect future
+development as part of the same change.
+
+- Record rules that future tasks must follow in `AGENTS.md`.
+- Record design decisions and their rationale in the relevant existing project docs.
+- Track ongoing status, open questions, and PR progress in Orca Items.
+
 ## Verification Rule
 
 Run `npm test` before finishing any code or behavior change. For docs-only edits, run at least `git diff --check`.
