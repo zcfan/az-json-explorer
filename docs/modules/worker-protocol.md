@@ -24,7 +24,7 @@ Parsing a new root resets the retained value, nested parse cache, and active his
 
 ## Parse History Storage
 
-The worker owns parse history through IndexedDB. Successful manual-input and user-opened-file parses are retained indefinitely; parse failures, samples, embedded page takeovers, and external launches are not added automatically.
+The worker owns parse history through IndexedDB. Successful manual-input and user-opened-file parses are retained until explicitly deleted, subject to browser storage availability. Parse failures, samples, embedded page takeovers, and external launches are not added automatically.
 
 Two object stores keep large and frequently updated data separate:
 
@@ -59,6 +59,16 @@ This lets tab or search-query changes update metadata without rewriting a large 
 - Replays saved parsed-string paths in path-depth order without activating global display modes.
 - Does not update `lastViewedAt` or reorder the history list.
 
+`copy-history-text`:
+
+- Takes a history ID and returns the complete saved source text on demand. Saved strings are returned directly and saved files use the same Blob text decoding as `open-history`.
+- Leaves the retained root, session, and history order intact.
+
+`delete-history-entry`:
+
+- Takes a history ID and removes both metadata and source in one IndexedDB transaction. Repeating the deletion is safe.
+- If the deleted ID backed the current root, clears the history association and keeps the working root and parsed-string cache.
+
 `mark-history-viewed`:
 
 - Updates `lastViewedAt` only for the currently active history record.
@@ -68,7 +78,7 @@ This lets tab or search-query changes update metadata without rewriting a large 
 
 - Accepts a non-negative `keep` count and deletes every entry after the newest `keep` items by `lastViewedAt`.
 - Deletes entry metadata and its matching source content in one IndexedDB transaction.
-- This is the only retention cleanup path; the worker never invokes it automatically.
+- The worker never invokes bulk cleanup automatically.
 
 `parse-string`:
 
@@ -130,7 +140,7 @@ Nested parse actions must resolve through already parsed string ancestors. For e
 
 - Do not return full containers to the UI from `parse-root` or `collect-visible-rows`.
 - Keep worker responses serializable.
-- Keep history sources in IndexedDB and out of list/UI responses. Do not add automatic retention cleanup.
+- Keep history sources in IndexedDB and out of list responses. Return source text to the UI only when an entry's copy action requests it. Do not add automatic retention cleanup.
 - Keep parse failures as structured responses, not thrown worker errors.
 - Keep expansion state request-scoped; the worker must not retain UI expansion mode or exceptions.
 - Only produce full copied value text in direct response to `copy-node`; `read-string-range` stays bounded and neither path adds full text to retained row summaries.

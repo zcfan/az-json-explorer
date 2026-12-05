@@ -288,6 +288,31 @@
   "closeHistory": {
     "message": "Close history"
   },
+  "copyHistoryText": {
+    "message": "Copy original text"
+  },
+  "deleteHistoryEntry": {
+    "message": "Delete history entry"
+  },
+  "historyCopyFailed": {
+    "message": "Could not copy history text: $error$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyDeleted": {
+    "message": "Deleted history entry."
+  },
+  "historyDeleteFailed": {
+    "message": "Could not delete history entry: $error$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
   "noHistoryYet": {
     "message": "No history yet."
   },

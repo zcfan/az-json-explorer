@@ -657,9 +657,17 @@ test('viewer exposes a paged right-side parse history without refilling manual i
     viewer,
     /ownerDocument\.addEventListener\('pointerup'[\s\S]*endHistoryPanelResize/,
   );
-  assert.match(viewer, /data-action="load-more-history"/);
+  assert.match(
+    viewer,
+    /<div class="jt-history-list" role="list">\s*<div class="jt-history-more-row" role="listitem" hidden>\s*<button class="jt-history-more" data-action="load-more-history" type="button"/,
+  );
+  assert.match(css, /\.jt-history-more\s*\{[^}]*width:\s*100%;/s);
+  assert.match(viewer, /historyMoreRow\.before\(fragment\)/);
   assert.match(viewer, /listItem\.setAttribute\('role',\s*'listitem'\)/);
-  assert.match(viewer, /listItem\.append\(button\)/);
+  assert.match(viewer, /actions\.append\(copy, remove\);\s*listItem\.append\(button, actions\)/);
+  assert.match(viewer, /copy\.addEventListener\('click', \(\) => this\.copyHistoryText\(item\.id, copy\)\)/);
+  assert.match(viewer, /remove\.addEventListener\('click', \(\) => this\.deleteHistoryEntry\(item\.id, remove\)\)/);
+  assert.match(viewer, /button\.setAttribute\('aria-label', label\)/);
   assert.doesNotMatch(viewer, /button\.setAttribute\('role',\s*'listitem'\)/);
   assert.match(viewer, /preview\.className = 'jt-history-item-preview'/);
   assert.match(viewer, /preview\.textContent = item\.preview/);
@@ -675,7 +683,7 @@ test('viewer exposes a paged right-side parse history without refilling manual i
   assert.doesNotMatch(viewer, /No parse history yet\./);
   assert.match(
     viewer,
-    /this\.elements\.historyList\.hidden = this\.historyItems\.length === 0/,
+    /historyList\.hidden = this\.historyItems\.length === 0/,
   );
   assert.match(
     viewer,
@@ -718,7 +726,7 @@ test('viewer exposes a paged right-side parse history without refilling manual i
     viewer,
     /openHistoryEntry[\s\S]*manualInput\.value\s*=/,
   );
-  assert.doesNotMatch(viewer, /delete-history|clear-history/);
+  assert.doesNotMatch(viewer, /clear-history/);
   assert.match(css, /\.jt-history-button\s*\{[^}]*margin-left:\s*auto;/s);
   assert.match(
     css,

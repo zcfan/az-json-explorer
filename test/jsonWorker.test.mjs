@@ -408,6 +408,58 @@ test('history reorders only after active-record engagement and cleanup keeps the
   }
 });
 
+test('history copies original text and deletes only the selected ID without changing the active root', async () => {
+  const worker = new Worker(new URL('../src/worker/jsonWorker.js', import.meta.url), {
+    type: 'module',
+  });
+  const send = (message) => new Promise((resolve, reject) => {
+    const onError = (error) => reject(error);
+    worker.once('error', onError);
+    worker.once('message', (response) => {
+      worker.off('error', onError);
+      resolve(response);
+    });
+    worker.postMessage(message);
+  });
+
+  try {
+    const prefix = ` \t\r\n{ "padding": "${'中'.repeat(600)}",\n  "value": `;
+    const manualText = `${prefix}1 } \t\r\n`;
+    const fileText = `${prefix}2 }\n\n`;
+    const manual = await send({
+      type: 'parse-root',
+      text: manualText,
+      historyEntry: { title: 'Duplicate', sourceType: 'manual' },
+    });
+    const file = await send({
+      type: 'parse-root',
+      file: new Blob([fileText]),
+      historyEntry: { title: 'Duplicate', sourceType: 'file' },
+    });
+    const initial = await send({ type: 'list-history' });
+    const [fileItem, manualItem] = initial.items;
+    assert.notEqual(manual.historyId, file.historyId);
+    assert.equal(fileItem.preview, manualItem.preview);
+
+    const copy = (historyId) => send({ type: 'copy-history-text', historyId });
+    assert.equal((await copy(manual.historyId)).text, manualText);
+    assert.equal((await copy(file.historyId)).text, fileText);
+    assert.deepEqual((await send({ type: 'list-history' })).items, initial.items);
+
+    const remove = (historyId) => send({ type: 'delete-history-entry', historyId });
+    assert.equal((await remove(file.historyId)).ok, true);
+    assert.equal((await remove(file.historyId)).ok, true);
+    assert.deepEqual((await send({ type: 'list-history' })).items, [manualItem]);
+    assert.equal((await copy(file.historyId)).ok, false);
+    assert.equal((await copy(manual.historyId)).text, manualText);
+    const activeValue = await send({ type: 'copy-node', path: ['value'], format: 'value' });
+    assert.equal(activeValue.text, '2');
+    assert.equal((await send({ type: 'save-history-session' })).ok, false);
+  } finally {
+    await worker.terminate();
+  }
+});
+
 test('worker parses nested string values with path echo', async () => {
   const response = await runWorkerRequest({
     id: 'parse-string-1',

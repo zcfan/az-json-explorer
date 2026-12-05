@@ -78,6 +78,7 @@ const AUTO_EXPAND_MAX_ROWS = 5000;
 const MAX_SEARCH_RESULTS = 500;
 const SEARCH_DEBOUNCE_MS = 250;
 const HISTORY_SESSION_SAVE_DEBOUNCE_MS = 300;
+const HISTORY_COPY_FEEDBACK_MS = 1000;
 const VERSION_UPDATE_NOTICE_DURATION_MS = 10000;
 const HISTORY_PAGE_SIZE = 50;
 const HISTORY_ENGAGEMENT_SELECTOR = [
@@ -167,6 +168,8 @@ class JsonViewerApp {
     this.historyCursor = null;
     this.historyLoaded = false;
     this.historyLoading = false;
+    this.historyLoadToken = 0;
+    this.historyCopyTimers = new WeakMap();
     this.historySavePromise = Promise.resolve();
     this.manualInputResizeState = null;
     this.historyResizeState = null;
@@ -540,9 +543,12 @@ class JsonViewerApp {
             </svg>
           </button>
         </header>
-        <div class="jt-history-list" role="list"></div>
+        <div class="jt-history-list" role="list">
+          <div class="jt-history-more-row" role="listitem" hidden>
+            <button class="jt-history-more" data-action="load-more-history" type="button" data-i18n="loadMore">Load more</button>
+          </div>
+        </div>
         <div class="jt-history-empty" data-i18n="noHistoryYet">No history yet.</div>
-        <button class="jt-button jt-button-secondary jt-history-more" data-action="load-more-history" type="button" data-i18n="loadMore" hidden>Load more</button>
         <form class="jt-history-retention">
           <label>
             <span data-i18n="keepLatest">Keep latest</span>
@@ -606,6 +612,7 @@ class JsonViewerApp {
       historyCloseButton: this.shadow.querySelector('[data-action="close-history"]'),
       historyList: this.shadow.querySelector('.jt-history-list'),
       historyEmpty: this.shadow.querySelector('.jt-history-empty'),
+      historyMoreRow: this.shadow.querySelector('.jt-history-more-row'),
       historyMoreButton: this.shadow.querySelector('[data-action="load-more-history"]'),
       historyRetention: this.shadow.querySelector('.jt-history-retention'),
       historyKeepCount: this.shadow.querySelector('[data-action="history-keep-count"]'),
@@ -1407,29 +1414,31 @@ class JsonViewerApp {
   }
 
   async loadHistoryPage({ reset = false } = {}) {
-    if (this.historyLoading) {
+    if (!reset && (this.historyLoading || (this.historyLoaded && !this.historyCursor))) {
       return;
     }
 
-    if (reset) {
-      this.historyItems = [];
-      this.historyCursor = null;
-      this.renderHistoryItems();
-    } else if (this.historyLoaded && !this.historyCursor) {
-      return;
-    }
-
+    const { historyList, historyMoreButton, historyMoreRow, historyPanel } = this.elements;
+    const focusNewItems = !reset && historyMoreButton.matches(':focus-visible');
+    const loadToken = ++this.historyLoadToken;
     this.historyLoading = true;
-    this.elements.historyMoreButton.disabled = true;
-    this.elements.historyMoreButton.textContent = translate('loading', 'Loading...');
+    historyMoreButton.disabled = true;
+    historyMoreButton.textContent = translate('loading', 'Loading...');
     const response = await this.requestWorker('list-history', {
-      cursor: this.historyCursor,
+      cursor: reset ? null : this.historyCursor,
       limit: HISTORY_PAGE_SIZE,
-    });
+    }).catch((error) => ({
+      ok: false,
+      error: error instanceof Error ? error.message : String(error),
+    }));
+    if (loadToken !== this.historyLoadToken) {
+      return;
+    }
+
     this.historyLoading = false;
     this.historyLoaded = true;
-    this.elements.historyMoreButton.disabled = false;
-    this.elements.historyMoreButton.textContent = translate('loadMore', 'Load more');
+    historyMoreButton.disabled = false;
+    historyMoreButton.textContent = translate('loadMore', 'Load more');
 
     if (!response.ok) {
       this.elements.historyEmpty.hidden = false;
@@ -1438,15 +1447,24 @@ class JsonViewerApp {
         `History unavailable: ${response.error}`,
         response.error,
       );
-      this.elements.historyMoreButton.hidden = true;
+      historyMoreRow.hidden = true;
       return;
     }
 
+    const startIndex = reset ? 0 : this.historyItems.length;
     this.historyItems = reset
       ? response.items
       : [...this.historyItems, ...response.items];
     this.historyCursor = response.nextCursor;
-    this.renderHistoryItems();
+    this.renderHistoryItems(startIndex);
+    if (
+      focusNewItems &&
+      response.items.length > 0 &&
+      !historyPanel.hidden &&
+      (!this.shadow.activeElement || this.shadow.activeElement === historyMoreButton)
+    ) {
+      historyList.children[startIndex]?.firstElementChild.focus();
+    }
   }
 
   refreshLoadedHistory() {
@@ -1455,16 +1473,17 @@ class JsonViewerApp {
     }
   }
 
-  renderHistoryItems() {
+  renderHistoryItems(startIndex) {
+    const { historyList, historyMoreRow } = this.elements;
     const fragment = document.createDocumentFragment();
-    for (const item of this.historyItems) {
+    for (const item of this.historyItems.slice(startIndex)) {
       const listItem = document.createElement('div');
-      listItem.className = 'jt-history-list-item';
-      listItem.setAttribute('role', 'listitem');
-      const button = document.createElement('button');
-      button.className = `jt-history-item${
+      listItem.className = `jt-history-list-item${
         item.id === this.currentHistoryId ? ' jt-history-item-active' : ''
       }`;
+      listItem.setAttribute('role', 'listitem');
+      const button = document.createElement('button');
+      button.className = 'jt-history-item';
       button.type = 'button';
       button.addEventListener('click', () => this.openHistoryEntry(item.id));
 
@@ -1484,18 +1503,119 @@ class JsonViewerApp {
         [size, time],
       );
       button.append(title, preview, metadata);
-      listItem.append(button);
+
+      const actions = document.createElement('div');
+      actions.className = 'jt-history-item-actions';
+      const copy = this.createHistoryItemAction(
+        translate('copyHistoryText', 'Copy original text'),
+        `<g class="jt-history-copy-icon">
+          <rect x="5.5" y="5.5" width="8" height="8" rx="1"></rect>
+          <path d="M3 10V3.5a.5.5 0 0 1 .5-.5H10"></path>
+        </g>
+        <path class="jt-history-copy-check" d="m3.5 8 3 3 6-6"></path>`,
+      );
+      copy.addEventListener('click', () => this.copyHistoryText(item.id, copy));
+      const remove = this.createHistoryItemAction(
+        translate('deleteHistoryEntry', 'Delete history entry'),
+        '<path d="M2.5 4.5h11m-7.5 0V2.5h4v2m-6.5 0 .6 8.2a1 1 0 0 0 1 .8h4.8a1 1 0 0 0 1-.8l.6-8.2M6.5 7v3.5m3-3.5v3.5"></path>',
+      );
+      remove.classList.add('jt-history-item-delete');
+      remove.addEventListener('click', () => this.deleteHistoryEntry(item.id, remove));
+      actions.append(copy, remove);
+      listItem.append(button, actions);
       fragment.append(listItem);
     }
 
-    this.elements.historyList.replaceChildren(fragment);
-    this.elements.historyList.hidden = this.historyItems.length === 0;
+    if (startIndex === 0) {
+      historyList.replaceChildren(fragment, historyMoreRow);
+    } else {
+      historyMoreRow.before(fragment);
+    }
+    historyList.hidden = this.historyItems.length === 0;
     this.elements.historyEmpty.hidden = this.historyItems.length > 0;
     this.elements.historyEmpty.textContent = translate(
       'noHistoryYet',
       'No history yet.',
     );
-    this.elements.historyMoreButton.hidden = !this.historyCursor;
+    historyMoreRow.hidden = this.historyItems.length === 0 || !this.historyCursor;
+  }
+
+  createHistoryItemAction(label, icon) {
+    const button = document.createElement('button');
+    button.className = 'jt-history-item-action';
+    button.type = 'button';
+    button.title = label;
+    button.setAttribute('aria-label', label);
+    button.innerHTML = `<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">${icon}</svg>`;
+    return button;
+  }
+
+  async copyHistoryText(historyId, button) {
+    try {
+      const response = await this.requestWorker('copy-history-text', { historyId });
+      if (!response.ok) {
+        throw new Error(response.error);
+      }
+
+      await navigator.clipboard.writeText(response.text);
+      this.clearError();
+      this.setHistoryCopyFeedback(button, true);
+    } catch (error) {
+      this.setHistoryCopyFeedback(button, false);
+      const message = error instanceof Error ? error.message : String(error);
+      this.showError(
+        translate('historyCopyFailed', `Could not copy history text: ${message}`, message),
+      );
+    }
+  }
+
+  setHistoryCopyFeedback(button, copied) {
+    window.clearTimeout(this.historyCopyTimers.get(button));
+    this.historyCopyTimers.delete(button);
+    if (!button.isConnected) {
+      return;
+    }
+
+    button.classList.toggle('jt-history-item-copied', copied);
+    if (copied) {
+      const timer = window.setTimeout(() => {
+        button.classList.remove('jt-history-item-copied');
+        this.historyCopyTimers.delete(button);
+      }, HISTORY_COPY_FEEDBACK_MS);
+      this.historyCopyTimers.set(button, timer);
+    }
+  }
+
+  async deleteHistoryEntry(historyId, button) {
+    try {
+      const response = await this.requestWorker('delete-history-entry', { historyId });
+      if (!response.ok) {
+        throw new Error(response.error);
+      }
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      this.showError(
+        translate('historyDeleteFailed', `Could not delete history entry: ${message}`, message),
+      );
+      return;
+    }
+
+    if (this.currentHistoryId === historyId) {
+      this.currentHistoryId = null;
+      this.pendingHistoryViewId = null;
+      window.clearTimeout(this.historySessionTimer);
+      this.historySessionTimer = 0;
+    }
+    this.clearError();
+    this.setStatus(translate('historyDeleted', 'Deleted history entry.'));
+    const index = this.historyItems.findIndex((item) => item.id === historyId);
+    const restoreFocus = this.shadow.activeElement === button;
+    await this.loadHistoryPage({ reset: true });
+    if (restoreFocus && !this.shadow.activeElement && !this.elements.historyPanel.hidden) {
+      const rows = this.elements.historyList.children;
+      const next = rows[Math.min(index, this.historyItems.length - 1)]?.firstElementChild;
+      (next || this.elements.historyCloseButton).focus();
+    }
   }
 
   async openHistoryEntry(historyId) {

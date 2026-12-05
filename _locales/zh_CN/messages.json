@@ -288,6 +288,31 @@
   "closeHistory": {
     "message": "关闭历史记录"
   },
+  "copyHistoryText": {
+    "message": "复制原始文本"
+  },
+  "deleteHistoryEntry": {
+    "message": "删除此条历史记录"
+  },
+  "historyCopyFailed": {
+    "message": "无法复制历史记录原文：$error$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyDeleted": {
+    "message": "已删除历史记录。"
+  },
+  "historyDeleteFailed": {
+    "message": "无法删除历史记录：$error$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
   "noHistoryYet": {
     "message": "暂无历史记录。"
   },

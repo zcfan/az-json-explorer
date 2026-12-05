@@ -108,6 +108,11 @@ function createMemoryHistoryStore() {
       return { ...entry, content: contents.get(id) };
     },
 
+    async delete(id) {
+      entries.delete(id);
+      contents.delete(id);
+    },
+
     async updateSession(id, session) {
       const entry = entries.get(id);
       if (!entry) {
@@ -310,6 +315,17 @@ function createIndexedDbHistoryStore(indexedDb) {
       ]);
       await transactionComplete(transaction);
       return entry && contentRecord ? { ...entry, content: contentRecord.content } : null;
+    },
+
+    async delete(id) {
+      const database = await getDatabase();
+      const transaction = database.transaction(
+        [ENTRY_STORE, CONTENT_STORE],
+        'readwrite',
+      );
+      transaction.objectStore(ENTRY_STORE).delete(id);
+      transaction.objectStore(CONTENT_STORE).delete(id);
+      await transactionComplete(transaction);
     },
 
     async updateSession(id, session) {

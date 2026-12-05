@@ -52,6 +52,10 @@ async function readMessageText(message) {
   throw new Error('No JSON text or file was provided.');
 }
 
+async function readHistoryText(content) {
+  return typeof content === 'string' ? content : content.text();
+}
+
 function summarizeContainer(value) {
   if (Array.isArray(value)) {
     return `[${value.length} items]`;
@@ -683,10 +687,7 @@ async function createOpenHistoryResult(message) {
       };
     }
 
-    const text =
-      typeof record.content === 'string'
-        ? record.content
-        : await record.content.text();
+    const text = await readHistoryText(record.content);
     const value = parseJson(text);
     retainedRootValue = value;
     retainedParseCache = new Map();
@@ -786,6 +787,45 @@ export async function handleWorkerMessage(message) {
 
   if (message?.type === 'open-history') {
     return createOpenHistoryResult(message);
+  }
+
+  if (message?.type === 'copy-history-text') {
+    try {
+      const record = await historyStore.get(message.historyId);
+      if (!record) {
+        throw new Error('History entry was not found.');
+      }
+      return {
+        id: message.id,
+        type: 'copy-history-text-result',
+        ok: true,
+        text: await readHistoryText(record.content),
+      };
+    } catch (error) {
+      return {
+        id: message.id,
+        type: 'copy-history-text-result',
+        ok: false,
+        error: error instanceof Error ? error.message : String(error),
+      };
+    }
+  }
+
+  if (message?.type === 'delete-history-entry') {
+    try {
+      await historyStore.delete(message.historyId);
+      if (retainedHistoryId === message.historyId) {
+        retainedHistoryId = null;
+      }
+      return { id: message.id, type: 'delete-history-entry-result', ok: true };
+    } catch (error) {
+      return {
+        id: message.id,
+        type: 'delete-history-entry-result',
+        ok: false,
+        error: error instanceof Error ? error.message : String(error),
+      };
+    }
   }
 
   if (message?.type === 'mark-history-viewed') {
