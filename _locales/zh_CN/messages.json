@@ -13,7 +13,7 @@
     "message": "打开新的独立 JSON 查看器"
   },
   "versionUpdateSuffix": {
-    "message": "新增 JSON 树行号，折叠节点也不改变编号。"
+    "message": "支持复制单条历史记录的原始文本，也可逐条删除记录。"
   },
   "seeWhatsNew": {
     "message": "查看新功能"

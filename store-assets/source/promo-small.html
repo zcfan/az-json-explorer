@@ -237,9 +237,24 @@
         background: #eef5ff;
       }
       .history-name {
+        display: flex;
+        justify-content: space-between;
         color: #273449;
         font-size: 4px;
         font-weight: 800;
+      }
+      .history-actions {
+        display: flex;
+        gap: 2px;
+      }
+      .history-actions svg {
+        width: 5px;
+        height: 5px;
+        fill: none;
+        stroke: #475569;
+        stroke-width: 1.4;
+        stroke-linejoin: round;
+        stroke-linecap: round;
       }
       .history-preview {
         margin-top: 2px;
@@ -279,9 +294,18 @@
         </div>
         <aside class="history">
           <div class="history-title">History</div>
-          <div class="history-item active"><div class="history-name">Manual input</div><div class="history-preview">{"orderId":"ORD-2026..."}</div></div>
-          <div class="history-item"><div class="history-name">events.json</div><div class="history-preview">[{"event":"created"...}]</div></div>
-          <div class="history-item"><div class="history-name">Manual input</div><div class="history-preview">{"payload":"{\"id\"..."}</div></div>
+          <div class="history-item active"><div class="history-name">Manual input<span class="history-actions" aria-hidden="true">
+    <svg viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1"></rect><path d="M3 10V3.5a.5.5 0 0 1 .5-.5H10"></path></svg>
+    <svg viewBox="0 0 16 16"><path d="M2.5 4.5h11m-7.5 0V2.5h4v2m-6.5 0 .6 8.2a1 1 0 0 0 1 .8h4.8a1 1 0 0 0 1-.8l.6-8.2M6.5 7v3.5m3-3.5v3.5"></path></svg>
+  </span></div><div class="history-preview">{"orderId":"ORD-2026..."}</div></div>
+          <div class="history-item"><div class="history-name">events.json<span class="history-actions" aria-hidden="true">
+    <svg viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1"></rect><path d="M3 10V3.5a.5.5 0 0 1 .5-.5H10"></path></svg>
+    <svg viewBox="0 0 16 16"><path d="M2.5 4.5h11m-7.5 0V2.5h4v2m-6.5 0 .6 8.2a1 1 0 0 0 1 .8h4.8a1 1 0 0 0 1-.8l.6-8.2M6.5 7v3.5m3-3.5v3.5"></path></svg>
+  </span></div><div class="history-preview">[{"event":"created"...}]</div></div>
+          <div class="history-item"><div class="history-name">Manual input<span class="history-actions" aria-hidden="true">
+    <svg viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1"></rect><path d="M3 10V3.5a.5.5 0 0 1 .5-.5H10"></path></svg>
+    <svg viewBox="0 0 16 16"><path d="M2.5 4.5h11m-7.5 0V2.5h4v2m-6.5 0 .6 8.2a1 1 0 0 0 1 .8h4.8a1 1 0 0 0 1-.8l.6-8.2M6.5 7v3.5m3-3.5v3.5"></path></svg>
+  </span></div><div class="history-preview">{"payload":"{\"id\"..."}</div></div>
         </aside>
       </section>
     </main>

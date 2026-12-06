@@ -55,7 +55,7 @@ It is built around three focused workflows:
 Key features:
 - Parse as JSON: turn escaped objects or arrays into browsable tree nodes, while preserving the original string so you can switch between raw and parsed views.
 - Isolated views: open any object, array, or JSON string in its own tab. Each tab keeps its own raw/parsed mode and search state.
-- History: reopen successfully parsed manual inputs and files from local history, together with restored tabs and per-tab view state.
+- History: reopen successfully parsed manual inputs and files from local history, together with restored tabs and per-tab view state. Copy the original JSON text or delete individual entries directly from History.
 
 AZ JSON Explorer can replace raw JSON pages directly in Chrome or open manual input and local files in its standalone viewer. Web Worker parsing and virtual scrolling keep large trees responsive.
 
@@ -128,7 +128,7 @@ AZ JSON Explorer 是一款在浏览器本地处理数据的 JSON 查看器，适
 核心功能：
 - 解析嵌套 JSON：把字符串中的对象或数组一键转换为可展开的树，同时保留原始字符串，随时切换原始/已解析视图。
 - 独立视图：把树中的对象、数组或字符串单独打开到标签页。同一路径可以同时打开多个标签页；每个标签页分别保留自己的原始/已解析模式和搜索词。
-- 历史记录：重新打开成功解析的手动输入和用户主动打开的文件，并恢复当时打开的独立标签页、原始/已解析模式和搜索词。
+- 历史记录：重新打开成功解析的手动输入和用户主动打开的文件，并恢复当时打开的独立标签页、原始/已解析模式和搜索词。支持复制单条记录的原始 JSON 文本或删除该条记录。
 
 AZ JSON Explorer 可在识别到原始 JSON 页面后直接显示嵌入式查看器，也可在独立查看器中接收粘贴内容或打开本地文件。解析、树搜索和超长字符串搜索由 Web Worker 处理；树形区域只渲染当前视口附近的行，降低大型 JSON 对界面渲染的压力。
 
@@ -218,6 +218,10 @@ const iconHtml = `<!doctype html>
 
 function promoHtml({ width, height }) {
   const large = width > 600;
+  const historyActions = `<span class="history-actions" aria-hidden="true">
+    <svg viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1"></rect><path d="M3 10V3.5a.5.5 0 0 1 .5-.5H10"></path></svg>
+    <svg viewBox="0 0 16 16"><path d="M2.5 4.5h11m-7.5 0V2.5h4v2m-6.5 0 .6 8.2a1 1 0 0 0 1 .8h4.8a1 1 0 0 0 1-.8l.6-8.2M6.5 7v3.5m3-3.5v3.5"></path></svg>
+  </span>`;
   return `<!doctype html>
 <html>
   <head>
@@ -457,9 +461,24 @@ function promoHtml({ width, height }) {
         background: #eef5ff;
       }
       .history-name {
+        display: flex;
+        justify-content: space-between;
         color: #273449;
         font-size: ${large ? 10 : 4}px;
         font-weight: 800;
+      }
+      .history-actions {
+        display: flex;
+        gap: ${large ? 5 : 2}px;
+      }
+      .history-actions svg {
+        width: ${large ? 12 : 5}px;
+        height: ${large ? 12 : 5}px;
+        fill: none;
+        stroke: #475569;
+        stroke-width: 1.4;
+        stroke-linejoin: round;
+        stroke-linecap: round;
       }
       .history-preview {
         margin-top: ${large ? 5 : 2}px;
@@ -499,9 +518,9 @@ function promoHtml({ width, height }) {
         </div>
         <aside class="history">
           <div class="history-title">History</div>
-          <div class="history-item active"><div class="history-name">Manual input</div><div class="history-preview">{"orderId":"ORD-2026..."}</div></div>
-          <div class="history-item"><div class="history-name">events.json</div><div class="history-preview">[{"event":"created"...}]</div></div>
-          <div class="history-item"><div class="history-name">Manual input</div><div class="history-preview">{"payload":"{\\"id\\"..."}</div></div>
+          <div class="history-item active"><div class="history-name">Manual input${historyActions}</div><div class="history-preview">{"orderId":"ORD-2026..."}</div></div>
+          <div class="history-item"><div class="history-name">events.json${historyActions}</div><div class="history-preview">[{"event":"created"...}]</div></div>
+          <div class="history-item"><div class="history-name">Manual input${historyActions}</div><div class="history-preview">{"payload":"{\\"id\\"..."}</div></div>
         </aside>
       </section>
     </main>

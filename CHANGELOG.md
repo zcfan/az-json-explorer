@@ -4,6 +4,12 @@
 
 This file records published AZ JSON Explorer versions. It is updated only when a version is released.
 
+## 0.1.16 — 2026-12-05
+
+- Copy the full original JSON text from a history entry, including whitespace and line breaks. A green check briefly confirms a successful copy.
+- Delete individual history entries while keeping the current JSON view and manual input.
+- Load older entries from the end of the history list. The list keeps your place as new entries appear.
+
 ## 0.1.15 — 2026-09-03
 
 - Added JSON tree line numbers that stay unchanged when subtrees are collapsed, reserving numbers for hidden descendants and closing brackets, including parsed JSON strings and isolated views.

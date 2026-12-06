@@ -23,7 +23,7 @@ It is built around three focused workflows:
 Key features:
 - Parse as JSON: turn escaped objects or arrays into browsable tree nodes, while preserving the original string so you can switch between raw and parsed views.
 - Isolated views: open any object, array, or JSON string in its own tab. Each tab keeps its own raw/parsed mode and search state.
-- History: reopen successfully parsed manual inputs and files from local history, together with restored tabs and per-tab view state.
+- History: reopen successfully parsed manual inputs and files from local history, together with restored tabs and per-tab view state. Copy the original JSON text or delete individual entries directly from History.
 
 AZ JSON Explorer can replace raw JSON pages directly in Chrome or open manual input and local files in its standalone viewer. Web Worker parsing and virtual scrolling keep large trees responsive.
 
