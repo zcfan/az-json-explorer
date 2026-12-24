@@ -1,6 +1,6 @@
 {
   "name": "json-tools-extension",
-  "version": "0.1.16",
+  "version": "0.1.17",
   "private": true,
   "description": "Local-first Chrome MV3 JSON viewer for large payloads and nested JSON strings.",
   "license": "MIT",

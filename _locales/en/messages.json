@@ -13,7 +13,7 @@
     "message": "Open a new standalone JSON viewer"
   },
   "versionUpdateSuffix": {
-    "message": "lets you copy the original text or delete individual entries from History."
+    "message": "lets you format and highlight HTML strings in isolated tabs."
   },
   "seeWhatsNew": {
     "message": "See what’s new"

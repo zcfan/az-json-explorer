@@ -219,7 +219,7 @@ class JsonViewerApp {
         <div class="jt-version-update-notice" hidden>
           <span class="jt-version-update-message">
             AZ JSON Explorer <strong class="jt-version-update-version"></strong>
-            <span data-i18n="versionUpdateSuffix">lets you copy the original text or delete individual entries from History.</span>
+            <span data-i18n="versionUpdateSuffix">lets you format and highlight HTML strings in isolated tabs.</span>
           </span>
           <a
             class="jt-version-update-link"

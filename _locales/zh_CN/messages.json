@@ -13,7 +13,7 @@
     "message": "打开新的独立 JSON 查看器"
   },
   "versionUpdateSuffix": {
-    "message": "支持复制单条历史记录的原始文本，也可逐条删除记录。"
+    "message": "支持在独立视图中按需格式化并高亮 HTML 字符串。"
   },
   "seeWhatsNew": {
     "message": "查看新功能"

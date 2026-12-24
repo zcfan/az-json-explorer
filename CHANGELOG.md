@@ -4,6 +4,11 @@
 
 This file records published AZ JSON Explorer versions. It is updated only when a version is released.
 
+## 0.1.17 — 2026-12-24
+
+- Open an HTML string in its own tab and select “Parse as HTML” next to “Copy all” to see formatted, syntax-highlighted source. Switch back to plain text at any time. “Copy all” always copies the original string.
+- Share feedback on GitHub Issues from the top of the viewer. The invitation disappears after five seconds. Select “Don’t show again” to hide it in both standalone and embedded viewers.
+
 ## 0.1.16 — 2026-12-05
 
 - Copy the full original JSON text from a history entry, including whitespace and line breaks. A green check briefly confirms a successful copy.
