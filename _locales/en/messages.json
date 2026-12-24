@@ -18,6 +18,12 @@
   "seeWhatsNew": {
     "message": "See what’s new"
   },
+  "inviteFeedback": {
+    "message": "Share feedback on GitHub Issues"
+  },
+  "dismissFeedback": {
+    "message": "Don’t show again"
+  },
   "largeFileDirectHint": {
     "message": "For very large JSON files, use Standalone Viewer > Open file for better performance."
   },
@@ -165,6 +171,15 @@
   },
   "copyAll": {
     "message": "Copy all"
+  },
+  "parseAsLanguage": {
+    "message": "Parse as $LANGUAGE$",
+    "placeholders": {
+      "language": { "content": "$1" }
+    }
+  },
+  "viewPlainText": {
+    "message": "View plain text"
   },
   "search": {
     "message": "Search"

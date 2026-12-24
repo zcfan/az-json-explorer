@@ -18,6 +18,12 @@
   "seeWhatsNew": {
     "message": "查看新功能"
   },
+  "inviteFeedback": {
+    "message": "欢迎到 GitHub Issues 提建议"
+  },
+  "dismissFeedback": {
+    "message": "不再提示"
+  },
   "largeFileDirectHint": {
     "message": "处理超大 JSON 文件时，请使用“独立查看器 > 打开文件”以获得更好性能。"
   },
@@ -165,6 +171,15 @@
   },
   "copyAll": {
     "message": "全部复制"
+  },
+  "parseAsLanguage": {
+    "message": "按$LANGUAGE$解析",
+    "placeholders": {
+      "language": { "content": "$1" }
+    }
+  },
+  "viewPlainText": {
+    "message": "查看纯文本"
   },
   "search": {
     "message": "搜索"

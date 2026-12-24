@@ -174,7 +174,7 @@
   background: var(--jt-surface-app);
 }
 
-.jt-version-update-notice,
+.jt-opening-notice,
 .jt-direct-file-banner,
 .jt-toolbar {
   grid-column: 1 / -1;
@@ -191,12 +191,13 @@
   grid-column: 1;
 }
 
-.jt-version-update-notice {
+.jt-opening-notice {
   position: relative;
   isolation: isolate;
   grid-row: 1;
   display: flex;
   min-height: 40px;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: 8px;
@@ -208,6 +209,20 @@
   font-size: 13px;
 }
 
+.jt-opening-notice:not(:has(> :not([hidden]))) {
+  display: none;
+}
+
+.jt-version-update-notice:not([hidden]),
+.jt-feedback-invitation:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.jt-feedback-invitation::before,
 .jt-version-update-notice::before {
   position: absolute;
   z-index: 0;
@@ -220,13 +235,38 @@
     linear forwards;
 }
 
-.jt-version-update-notice > * {
-  position: relative;
+.jt-feedback-invitation::before {
+  animation-duration: var(--jt-feedback-duration);
+}
+
+/* Keep the version countdown uninterrupted when the invitation expires. */
+.jt-version-update-notice:not([hidden]) + .jt-feedback-invitation::before {
+  visibility: hidden;
+}
+
+.jt-version-update-notice > *,
+.jt-feedback-invitation > * {
   z-index: 1;
 }
 
-.jt-version-update-notice[hidden] {
-  display: none;
+.jt-feedback-invitation a {
+  padding-inline: 0;
+}
+
+.jt-feedback-invitation button {
+  appearance: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--jt-link);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.jt-feedback-invitation button:focus-visible {
+  outline: 2px solid var(--jt-link);
+  outline-offset: 2px;
 }
 
 .jt-version-update-link {
@@ -404,6 +444,7 @@
   margin-left: auto;
 }
 
+.jt-string-controls button[hidden],
 .jt-expansion-controls[hidden],
 .jt-string-controls[hidden] {
   display: none;
@@ -1447,6 +1488,22 @@
 .jt-inline-error {
   margin-left: 8px;
   color: var(--jt-danger-text);
+}
+
+.jt-source-tag {
+  color: var(--jt-syntax-number);
+}
+
+.jt-source-attribute {
+  color: var(--jt-syntax-boolean);
+}
+
+.jt-source-string {
+  color: var(--jt-syntax-string);
+}
+
+.jt-source-comment {
+  color: var(--jt-text-muted);
 }
 
 .jt-search-mark {

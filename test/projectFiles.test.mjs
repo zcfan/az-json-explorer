@@ -230,6 +230,11 @@ test('viewer exposes isolated tree and paged string tabs', async () => {
   );
   assert.match(viewer, /class="jt-string-view-text"[^>]*aria-label="Full string value with line numbers"/);
   assert.match(viewer, /data-action="string-view-copy-all"/);
+  assert.match(
+    viewer,
+    /data-action="string-view-copy-all"[^<]*<\/button>\s*<button [^>]*data-action="toggle-source-preview"[^>]*hidden>/,
+  );
+  assert.match(css, /\.jt-string-controls button\[hidden\][^{]*\{[^}]*display:\s*none;/);
   assert.match(viewer, /this\.viewTabs\.tabs\.length < 2/);
   assert.match(viewer, /rootPath:\s*this\.getActiveTab\(\)\.path/);
   assert.match(viewer, /this\.treeViewStates\.set\(tab\.id,\s*\{[\s\S]*expansion:\s*this\.expansion/);
@@ -352,6 +357,15 @@ test('viewer help exposes grouped shortcuts and the published changelog', async 
   assert.match(changelog, /^## 0\.1\.9 — 2026-07-25/m);
   assert.match(changelog, /^## 0\.1\.0 — 2026-07-05/m);
   assert.doesNotMatch(changelog, /Unreleased/i);
+});
+
+test('opening notice checks feedback independently and uses a separate native dismiss button', async () => {
+  const viewer = await readFile(new URL('../src/ui/viewerApp.js', import.meta.url), 'utf8');
+  assert.match(viewer, /this\.showOpeningNotice\(\);/);
+  assert.match(viewer, /href="https:\/\/github\.com\/zcfan\/az-json-explorer\/issues"\s+target="_blank"\s+rel="noopener noreferrer"\s+data-i18n="inviteFeedback"/);
+  assert.match(viewer, /data-i18n="inviteFeedback"[^<]*<\/a>\s*<button type="button" data-i18n="dismissFeedback">/);
+  assert.match(viewer, /showFeedbackInvitation\(this\.elements\.feedbackInvitation, storage\);[\s\S]*if \(!claimVersionUpdateNotice\(storage, currentVersion\)\) return;/);
+  assert.match(viewer, /versionUpdateNotice\.hidden = false;/);
 });
 
 test('viewer shows a ten-second changelog notice once per extension version', async () => {

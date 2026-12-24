@@ -9,6 +9,7 @@ import {
   getIsolationViewType,
   openIsolatedView,
   restoreViewSessionSnapshot,
+  setSourcePreviewMode,
   setViewTabPathMode,
 } from '../src/ui/viewTabs.js';
 
@@ -212,6 +213,32 @@ test('a nested isolated tab inherits parsed ancestors from its source tab', () =
   assert.deepEqual(state.tabs[2].displayModeOverrides, [
     { path: ['payload'], mode: 'parsed' },
   ]);
+});
+
+test('source preview is opt-in per string tab, independent even for duplicate paths', () => {
+  const row = { path: ['html'], kind: 'string', effectiveKind: 'string', valueLength: 17 };
+  const first = openIsolatedView(createViewTabsState(), row);
+  const formatted = setSourcePreviewMode(first, true);
+  assert.equal(first.tabs[1].sourcePreview, undefined);
+  assert.equal(formatted.tabs[1].sourcePreview, true);
+  const both = openIsolatedView({ ...formatted, activeTabId: 'root' }, row);
+  assert.equal(both.tabs[2].sourcePreview, undefined);
+  const restored = setSourcePreviewMode(setSourcePreviewMode(both, true), false);
+  assert.equal(restored.tabs[1].sourcePreview, true);
+  assert.equal(restored.tabs[2].sourcePreview, false);
+  const snapshot = createViewSessionSnapshot(restored, new Map());
+  assert.equal(restoreViewSessionSnapshot(snapshot).viewTabs.tabs[1].sourcePreview, undefined);
+});
+
+test('source preview cannot replace tree or raw/parsed JSON tab controls', () => {
+  const root = createViewTabsState();
+  const raw = openIsolatedView(root, {
+    path: ['json'], kind: 'string', effectiveKind: 'string', canParseAsJson: true,
+  });
+  const parsed = activateViewTabParsedMode(raw, raw.activeTabId, 'object');
+  for (const tabs of [root, raw, parsed]) {
+    assert.equal(setSourcePreviewMode(tabs, true), tabs);
+  }
 });
 
 test('closing the active isolated tab returns to its left neighbor', () => {

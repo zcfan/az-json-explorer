@@ -21,6 +21,7 @@ import {
   isStandalonePerformanceHintDismissed,
 } from '../core/standalonePerformanceHint.js';
 import { claimVersionUpdateNotice } from '../core/versionUpdateNotice.js';
+import { showFeedbackInvitation } from './feedbackInvitation.js';
 import { formatPath, pathKey } from '../core/treeModel.js';
 import {
   createAllExpansionState,
@@ -67,6 +68,7 @@ import {
   getIsolationViewType,
   openIsolatedView,
   restoreViewSessionSnapshot,
+  setSourcePreviewMode,
   setViewTabPathMode,
 } from './viewTabs.js';
 const ROW_HEIGHT = 18;
@@ -181,7 +183,7 @@ class JsonViewerApp {
     this.shadow.replaceChildren(this.createShell());
     this.bindElements();
     this.bindEvents();
-    this.showVersionUpdateNoticeIfNeeded();
+    this.showOpeningNotice();
     this.createWorker();
     this.restoreViewerUiState();
     this.elements.emptyHistoryLoadButton.hidden = Boolean(this.options.embedded);
@@ -213,19 +215,31 @@ class JsonViewerApp {
     const shell = document.createElement('main');
     shell.className = 'jt-app';
     shell.innerHTML = `
-      <div class="jt-version-update-notice" role="status" aria-live="polite" hidden>
-        <span>
-          AZ JSON Explorer <strong class="jt-version-update-version"></strong>
-          <span data-i18n="versionUpdateSuffix">lets you copy the original text or delete individual entries from History.</span>
-        </span>
-        <a
-          class="jt-version-update-link"
-          data-action="view-update-notes"
-          href="https://github.com/zcfan/az-json-explorer/blob/main/CHANGELOG.md"
-          target="_blank"
-          rel="noreferrer"
-          data-i18n="seeWhatsNew"
-        >See what’s new</a>
+      <div class="jt-opening-notice" role="status" aria-live="polite">
+        <div class="jt-version-update-notice" hidden>
+          <span class="jt-version-update-message">
+            AZ JSON Explorer <strong class="jt-version-update-version"></strong>
+            <span data-i18n="versionUpdateSuffix">lets you copy the original text or delete individual entries from History.</span>
+          </span>
+          <a
+            class="jt-version-update-link"
+            data-action="view-update-notes"
+            href="https://github.com/zcfan/az-json-explorer/blob/main/CHANGELOG.md"
+            target="_blank"
+            rel="noreferrer"
+            data-i18n="seeWhatsNew"
+          >See what’s new</a>
+        </div>
+        <div class="jt-feedback-invitation" hidden>
+          <a
+            class="jt-version-update-link"
+            href="https://github.com/zcfan/az-json-explorer/issues"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-i18n="inviteFeedback"
+          >Share feedback on GitHub Issues</a>
+          <button type="button" data-i18n="dismissFeedback">Don’t show again</button>
+        </div>
       </div>
       <div class="jt-direct-file-banner" role="note" hidden>
         <span class="jt-performance-banner-message" data-i18n="largeFileDirectHint">
@@ -322,6 +336,7 @@ class JsonViewerApp {
         </div>
         <div class="jt-string-controls" hidden>
           <button class="jt-button jt-copy-all-button" data-action="string-view-copy-all" type="button" data-i18n="copyAll">Copy all</button>
+          <button class="jt-button jt-button-secondary" data-action="toggle-source-preview" type="button" hidden></button>
         </div>
         <div class="jt-search-controls">
           <label class="jt-search">
@@ -567,6 +582,7 @@ class JsonViewerApp {
   bindElements() {
     this.elements = {
       versionUpdateNotice: this.shadow.querySelector('.jt-version-update-notice'),
+      feedbackInvitation: this.shadow.querySelector('.jt-feedback-invitation'),
       versionUpdateVersion: this.shadow.querySelector('.jt-version-update-version'),
       versionUpdateLink: this.shadow.querySelector(
         '[data-action="view-update-notes"]',
@@ -653,6 +669,7 @@ class JsonViewerApp {
       expandRecursivelyButton: this.shadow.querySelector('[data-action="expand-recursively"]'),
       stringView: this.shadow.querySelector('.jt-string-view'),
       stringViewText: this.shadow.querySelector('.jt-string-view-text'),
+      sourcePreviewButton: this.shadow.querySelector('[data-action="toggle-source-preview"]'),
       stringViewCopyAllButton: this.shadow.querySelector(
         '[data-action="string-view-copy-all"]',
       ),
@@ -971,6 +988,11 @@ class JsonViewerApp {
 
     this.elements.stringViewCopyAllButton.addEventListener('click', () => {
       this.copyFullStringViewValue();
+    });
+
+    this.elements.sourcePreviewButton.addEventListener('click', () => {
+      const state = this.stringViewState;
+      if (state?.language) this.setStringPreview(!state.preview);
     });
 
     this.shadow.addEventListener('click', (event) => {
@@ -2340,11 +2362,34 @@ class JsonViewerApp {
     return row.displayValue;
   }
 
+  setStringPreview(enabled) {
+    const tab = this.getActiveTab();
+    this.viewTabs = setSourcePreviewMode(this.viewTabs, enabled);
+    // The two representations have different offsets and page boundaries.
+    this.tabSearchStates.set(tab.id, { query: this.elements.searchInput.value });
+    return this.showActiveView();
+  }
+
+  updateSourcePreviewButton(state) {
+    const button = this.elements.sourcePreviewButton;
+    button.hidden = !state.language;
+    if (!state.language) return;
+
+    const language = state.language.toUpperCase();
+    button.textContent = state.preview
+      ? translate('viewPlainText', 'View plain text')
+      : translate('parseAsLanguage', `Parse as ${language}`, language);
+  }
+
   async openStringView(tab) {
-    this.stringViewState = {
+    const previous = this.stringViewState;
+    const state = {
       tabId: tab.id,
       path: [...tab.path],
       mode: tab.mode,
+      preview: !tab.mode && tab.sourcePreview === true,
+      // Keep the focused toggle usable while the replacement page is in flight.
+      language: previous?.tabId === tab.id ? previous.language : undefined,
       displayModeOverrides: tab.displayModeOverrides,
       offset: 0,
       nextOffset: 0,
@@ -2357,6 +2402,8 @@ class JsonViewerApp {
       pageHasNext: false,
       loading: true,
     };
+    this.stringViewState = state;
+    this.updateSourcePreviewButton(state);
     this.elements.stringViewText.textContent = '';
     this.elements.stringViewCopyAllButton.disabled = true;
     this.elements.stringViewCopyAllButton.textContent = translate(
@@ -2374,6 +2421,7 @@ class JsonViewerApp {
     );
 
     await this.loadStringViewPage(0, 1);
+    return state;
   }
 
   async loadStringViewPage(offset, lineNumber, position = 'start') {
@@ -2390,6 +2438,8 @@ class JsonViewerApp {
         path: state.path,
         displayModeOverrides: state.displayModeOverrides,
         effective: state.mode === 'parsed',
+        detectPreview: !state.mode && !state.preview,
+        preview: state.preview,
         offset,
         length: STRING_VIEW_PAGE_LENGTH,
       });
@@ -2401,7 +2451,11 @@ class JsonViewerApp {
         return;
       }
 
+      if (state.preview && (!response.ok || !response.syntax)) {
+        return this.setStringPreview(false);
+      }
       if (!response.ok) {
+        this.elements.sourcePreviewButton.hidden = true;
         this.elements.stringViewText.textContent =
           response.error ||
           translate('unableToReadString', 'Unable to read string.');
@@ -2409,10 +2463,15 @@ class JsonViewerApp {
         return;
       }
 
+      if (state.language !== response.language) {
+        state.language = response.language;
+        this.updateSourcePreviewButton(state);
+      }
       state.offset = response.offset;
       state.nextOffset = response.nextOffset;
       state.lineNumber = lineNumber;
       state.pageText = response.text;
+      state.syntax = response.syntax;
       state.pageHasNext = response.hasNext;
       state.nextLineNumber = this.renderStringViewLines(
         response.text,
@@ -2434,7 +2493,7 @@ class JsonViewerApp {
       }
       this.elements.stringViewCopyAllButton.disabled = false;
       requestAnimationFrame(() => {
-        if (state === this.stringViewState) {
+        if (state === this.stringViewState && token === this.stringViewRequestToken) {
           state.loading = false;
         }
       });
@@ -2443,6 +2502,8 @@ class JsonViewerApp {
         return;
       }
 
+      if (state.preview) return this.setStringPreview(false);
+      this.elements.sourcePreviewButton.hidden = true;
       const message = error instanceof Error ? error.message : String(error);
       this.elements.stringViewText.textContent = translate(
         'unableToReadStringDetails',
@@ -2500,6 +2561,7 @@ class JsonViewerApp {
         absoluteOffset,
         this.searchResults,
         this.selectedSearchIndex,
+        this.stringViewState?.syntax,
       );
       for (const segment of segments) {
         const child = document.createElement(segment.highlighted ? 'mark' : 'span');
@@ -2507,6 +2569,8 @@ class JsonViewerApp {
           child.className = segment.current
             ? 'jt-search-mark jt-string-search-current'
             : 'jt-search-mark';
+        } else if (segment.kind) {
+          child.className = `jt-source-${segment.kind}`;
         }
         child.textContent = segment.text;
         content.append(child);
@@ -2634,6 +2698,7 @@ class JsonViewerApp {
   clearStringView() {
     this.stringViewRequestToken += 1;
     this.stringViewState = null;
+    this.elements.sourcePreviewButton.hidden = true;
     this.elements.stringViewText.textContent = '';
     this.elements.stringViewCopyAllButton.disabled = true;
     this.elements.stringViewCopyAllButton.textContent = translate(
@@ -2858,7 +2923,7 @@ class JsonViewerApp {
     const tab = this.getActiveTab();
     const search = this.tabSearchStates.get(tab.id);
     this.closeContextMenu();
-    this.clearSearchResults();
+    this.clearSearchResults(undefined, { render: false });
     this.elements.searchInput.value = search?.query || '';
     this.searchResults = [...(search?.results || [])];
     this.selectedSearchIndex = search?.selectedIndex ?? -1;
@@ -2872,8 +2937,12 @@ class JsonViewerApp {
       this.elements.stringControls.hidden = false;
       this.elements.tree.hidden = true;
       this.elements.stringView.hidden = false;
-      await this.openStringView(tab);
-      if (tab.id !== this.viewTabs.activeTabId) {
+      const state = await this.openStringView(tab);
+      if (
+        state !== this.stringViewState ||
+        tab.id !== this.viewTabs.activeTabId ||
+        this.elements.searchInput.value !== (search?.query || '')
+      ) {
         return;
       }
 
@@ -3175,6 +3244,7 @@ class JsonViewerApp {
             maxResults: MAX_SEARCH_RESULTS,
             path: tab.path,
             effective: tab.mode === 'parsed',
+            preview: !tab.mode && tab.sourcePreview === true,
             displayModeOverrides: tab.displayModeOverrides,
           })
         : await this.requestWorker('search-tree', {
@@ -3207,10 +3277,12 @@ class JsonViewerApp {
     await this.updateSearchUi(response.result.truncated);
     if (options.revealFirst && this.selectedSearchIndex >= 0) {
       await this.revealSelectedSearchResult();
+    } else if (this.stringViewState?.language) {
+      this.rerenderStringViewPage();
     }
   }
 
-  clearSearchResults(message = translate('zeroMatches', '0 matches')) {
+  clearSearchResults(message = translate('zeroMatches', '0 matches'), { render = true } = {}) {
     window.clearTimeout(this.searchTimer);
     this.searchToken += 1;
     this.searchResults = [];
@@ -3222,6 +3294,7 @@ class JsonViewerApp {
     this.elements.searchNextButton.disabled = true;
     this.elements.searchPreview.hidden = true;
     this.elements.searchPreview.textContent = '';
+    if (!render) return;
     if (this.getActiveTab()?.type === 'string') {
       this.rerenderStringViewPage();
     } else {
@@ -3297,8 +3370,14 @@ class JsonViewerApp {
       return;
     }
 
-    const offset = Math.max(match.lineStart || 0, match.valueIndex - 8 * 1024);
-    await this.loadStringViewPage(offset, match.lineNumber || 1);
+    if (state.language && match.valueIndex >= state.offset && match.valueIndex < state.nextOffset) {
+      this.rerenderStringViewPage();
+    } else {
+      // Leave room for the hit even on a page packed with short syntax tokens.
+      const context = state.syntax ? 2048 : 8 * 1024;
+      const offset = Math.max(match.lineStart || 0, match.valueIndex - context);
+      await this.loadStringViewPage(offset, match.lineNumber || 1);
+    }
     if (state !== this.stringViewState) {
       return;
     }
@@ -3335,19 +3414,11 @@ class JsonViewerApp {
     this.elements.status.textContent = message;
   }
 
-  showVersionUpdateNoticeIfNeeded() {
-    let storage;
-    try {
-      storage = this.host.ownerDocument.defaultView?.localStorage;
-    } catch {
-      return;
-    }
-
+  showOpeningNotice() {
+    const storage = this.getLocalStorage();
+    showFeedbackInvitation(this.elements.feedbackInvitation, storage);
     const currentVersion = this.options.currentVersion;
-    if (!claimVersionUpdateNotice(storage, currentVersion)) {
-      return;
-    }
-
+    if (!claimVersionUpdateNotice(storage, currentVersion)) return;
     this.elements.versionUpdateVersion.textContent = currentVersion;
     this.elements.versionUpdateNotice.style.setProperty(
       '--jt-version-update-duration',

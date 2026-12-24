@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { Worker } from 'node:worker_threads';
+import { once } from 'node:events';
 import { pathKey } from '../src/core/path.js';
 
 function runWorkerRequest(message) {
@@ -1050,6 +1051,72 @@ test('worker marks truncated string summaries without returning the complete val
   } finally {
     await worker.terminate();
   }
+});
+
+test('source detection returns original pages until preview is enabled, with matching search offsets', async (t) => {
+  const worker = new Worker(new URL('../src/worker/jsonWorker.js', import.meta.url));
+  t.after(() => worker.terminate());
+  const send = async (type, options) => {
+    worker.postMessage({ type, ...options });
+    const [response] = await once(worker, 'message');
+    assert.equal(response.ok, true, response.error);
+    return response;
+  };
+  const html = '  <section><p>needle</p><img src="x" onerror="bad()"></section> ';
+  const json = JSON.stringify({ html, tail: 'x'.repeat(500) });
+  const plain = ' hello <there>!\r\n ';
+  const dense = '<span>x</span>'.repeat(1600);
+  const invalid = '<div><p></div>';
+  const oversized = '<div>' + 'x'.repeat(1024 * 1024) + '</div>';
+  const data = { html, json, plain, dense, invalid, oversized };
+  await send('parse-root', { text: JSON.stringify(data) });
+  const read = (path, options) => send('read-string-range', { path, preview: true, ...options });
+  const detect = (key, options) => send('read-string-range', {
+    path: [key], detectPreview: true, ...options,
+  });
+  const original = await detect('html');
+  assert.equal(original.text, html);
+  assert.equal(original.language, 'html');
+  assert.equal('syntax' in original, false);
+  for (const key of ['json', 'plain', 'invalid', 'oversized']) {
+    const page = await detect(key);
+    assert.equal(page.language, undefined);
+    assert.equal(page.syntax, undefined);
+    assert.equal(page.text, data[key].slice(0, page.nextOffset));
+  }
+  assert.equal((await detect('html', { effective: true })).language, undefined);
+  const rawMatch = await send('search-string', { path: ['html'], query: 'needle' });
+  assert.equal(rawMatch.result.matches[0].valueIndex, html.indexOf('needle'));
+  assert.equal(rawMatch.result.matches[0].lineNumber, 1);
+  const page = await read(['html']);
+  assert.equal(page.language, 'html');
+  assert.ok(page.syntax.length > 0);
+  assert.equal(page.text, '<section>\n  <p>needle</p>\n  <img src="x" onerror="bad()">\n</section>');
+  const result = await send('search-string', { path: ['html'], preview: true, query: 'needle' });
+  assert.equal(result.result.matches[0].valueIndex, page.text.indexOf('needle'));
+  assert.equal(result.result.matches[0].lineNumber, 2);
+  assert.equal((await detect('html')).text, html);
+  assert.equal((await read(['html'])).text, page.text);
+  assert.equal((await send('copy-node', { path: ['html'], format: 'raw-string' })).text, html);
+  assert.equal((await read(['plain'])).text, plain);
+  assert.equal((await read(['json'])).text, json);
+  await send('parse-string', { path: ['json'], activateDisplay: false });
+  const displayModeOverrides = [{ path: ['json'], mode: 'parsed' }];
+  const field = await detect('json', { path: ['json', 'html'], displayModeOverrides });
+  assert.equal(field.text, html);
+  assert.equal(field.language, 'html');
+  assert.equal(field.syntax, undefined);
+  assert.equal((await read(['json', 'html'], { displayModeOverrides })).text, page.text);
+  assert.equal((await read(['json'])).text, json);
+  const first = await read(['dense']);
+  assert.ok(first.hasNext && first.syntax.length <= 4000);
+  const denseRaw = await detect('dense');
+  assert.equal(denseRaw.hasNext, false);
+  assert.equal(denseRaw.text, dense);
+  assert.equal(denseRaw.syntax, undefined);
+  const second = await read(['dense'], { offset: first.nextOffset });
+  assert.equal(first.text + second.text, dense);
+  assert.equal(second.hasNext, false);
 });
 
 test('worker reads an exact string range by path without normalizing whitespace', async () => {

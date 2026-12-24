@@ -16,6 +16,9 @@ The viewer UI is the main-thread coordinator. It owns DOM rendering, user intera
 - `_locales/zh_CN/messages.json`
 - `CHANGELOG.md`
 - `src/ui/searchHighlight.js`
+- `src/ui/stringSearchHighlight.js`
+- `src/ui/feedbackInvitation.js`
+- `src/core/sourcePreview.js` and `src/core/htmlSource.js`
 - `src/core/standalonePerformanceHint.js`
 - `src/core/versionUpdateNotice.js`
 - `src/viewer.js`
@@ -27,6 +30,7 @@ The viewer UI is the main-thread coordinator. It owns DOM rendering, user intera
 - `test/viewerUiState.test.mjs`
 - `test/standalonePerformanceHint.test.mjs`
 - `test/versionUpdateNotice.test.mjs`
+- `test/feedbackInvitation.test.mjs`
 
 ## State Owned By `JsonViewerApp`
 
@@ -84,7 +88,8 @@ This is why row height and row DOM layout must remain stable.
 - `Keyboard shortcuts`: opens a modal grouped by Chrome state and focused viewer control. Platform-specific labels use `Cmd` on macOS and `Ctrl` elsewhere; standalone-only input groups are omitted in embedded mode.
 - `Open shortcut settings`: opens `chrome://extensions/shortcuts` so the extension command can be reassigned without requiring an additional permission.
 - `Change log`: opens the repository's published-version-only changelog on GitHub, selecting `CHANGELOG.md` or `CHANGELOG.zh-CN.md` to match the active extension language.
-- On the first viewer opened for each extension version, a top notice links to that changelog. Its background fills from left to right over a 10-second countdown, then the notice closes automatically. The claimed version is stored locally and requires no extension permission.
+- The standalone and embedded viewers show a localized GitHub Issues invitation for five seconds on every open until explicitly dismissed. Its fixed, underlined link opens a new tab without a referrer or payload. The adjacent `Don’t show again` button has no underline and retains a visible keyboard focus outline. It immediately hides the pair and writes `json-tools.feedback-invitation-dismissed` to extension-origin local storage so the choice survives restarts across sites and versions. A timeout never writes this flag. If storage is unavailable, dismissal still works in the current view.
+- The version update and changelog link appear once per version on an independent ten-second timer. The shared bar shows the version countdown while both notices are visible. Each notice controls only its own content so dismissing one cannot cancel the other. The bar collapses when both are hidden. The performance warning remains in its own row.
 - `Open file`: sends a File directly to `parse-root`.
 - `Sample`: loads the inline sample JSON.
 - `History`: opens a 320px right-side panel. The panel pages through successful manual-input and user-opened-file parses without loading their source content into the UI.
@@ -118,10 +123,13 @@ This is why row height and row DOM layout must remain stable.
 - History session snapshots intentionally exclude expanded/collapsed nodes, scroll positions, search result payloads, and the currently selected match. Restored searches run again from their saved query.
 - A raw JSON string opens as a paged read-only string tab; the same row in parsed mode opens as a structured tree tab.
 - The isolated tab badge and its in-view row badges switch `raw`/`parsed` through tab-local display overrides. Clicking `raw` before a parsed cache exists parses on demand without changing the whole-document view or other tabs.
+- The extension focuses on exploring JSON. The tab's `parsed`/`raw` badge is reserved for JSON because it switches between the string and a navigable JSON tree. HTML formatting helps inspect the contents of an individual JSON field. It appears beside `Copy all` only when that field is opened separately. Future source formats should use the same toolbar position.
 - Truncated string rows expose `View all`, which opens the same read-only string tab as the context-menu action.
 - The string tab replaces the tree expansion buttons with a blue-accented Copy all action in the shared control row, reads one bounded page from the worker, soft-wraps without changing whitespace, and automatically changes pages at scroll boundaries.
 - String-tab search runs against the complete retained string in the worker, then loads the page containing the selected match and highlights all matches on that page without sending the full string to the UI.
 - The string tab renders each real line break as a numbered logical row. Soft-wrapped fragments remain inside the same numbered row, and alternating logical rows use subtle background stripes so real and visual line boundaries stay distinguishable.
+- Both `View all` and `View in isolated view` open non-JSON strings as original text. For supported HTML, a `Parse as HTML` button beside `Copy all` switches to indented, highlighted source. The same button switches back with `View plain text`. Raw/parsed JSON tabs retain their existing controls, even when the JSON contains markup.
+- The preview choice belongs to the open tab. Switching tabs retains it, while duplicates and history restores start in plain text. Changing representation starts at page one and repeats the current search because indentation changes offsets. The paged renderer uses text nodes for all tokens and gives search marks priority. Length and `Copy all` always refer to the original string.
 - Expandable rows expose `Expand recursively`, which opens only that subtree and keeps the 100,000-row cap.
 - Recursive expansion never parses raw strings; already parsed string subtrees participate when displayed as parsed.
 - Standalone performance hint: the close button hides it immediately and stores a local dismissed preference; direct-page warnings ignore that preference and remain non-dismissible.

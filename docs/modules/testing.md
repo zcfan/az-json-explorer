@@ -26,6 +26,8 @@ The project uses Node's built-in test runner. There is no test build step.
 | `test/treeSearch.test.mjs` | Tree-wide key and primitive value search. |
 | `test/searchHighlight.test.mjs` | UI search highlight segmentation and row flags. |
 | `test/stringSearchHighlight.test.mjs` | Mapping full-string match offsets onto a bounded text page and its current match. |
+| `test/sourcePreview.test.mjs` | HTML detection, indentation, verbatim content, limits, plain-text fallback and syntax/search overlap. |
+| `test/feedbackInvitation.test.mjs` | Five-second timeout, explicit profile-wide dismissal, independent version and performance flags, and unavailable storage. |
 | `test/expansionState.test.mjs` | Explicit/all/recursive expansion transitions, collapsed exceptions, parsed-node reopening, and search reveal. |
 | `test/jsonWorker.test.mjs` | Worker parse, retained root, nested parse, copy text, visible rows, search messages, and history create/list/open/session restore. |
 | `test/viewTabs.test.mjs` | Permanent-root, isolation eligibility, raw/parsed modes, duplicate titles, close selection, and lightweight history-session snapshots. |
@@ -54,6 +56,10 @@ Use Chrome's unpacked extension flow when a change affects actual browser behavi
 4. Open a raw JSON URL or click the extension icon to open the standalone viewer.
 
 Check expansion, virtual scrolling, `Parse as JSON`, parsed/raw toggle, search, and every applicable key context-menu action for interaction changes.
+
+Open a string containing HTML from both isolation entry points. Check the original text first, then toggle `Parse as HTML` and `View plain text` beside `Copy all`. Check indentation, search across pages, exact original copies and absence of executed markup or subresource requests. Open the same field twice and verify independent modes. Check that plain text, malformed markup and both modes of JSON containing HTML hide the toggle.
+
+In a temporary Chrome profile, verify that the Issues invitation disappears after five seconds, the version notice after ten, and the file warning stays visible. Reopen to confirm the invitation returns. Verify that only the Issues link is underlined in the invitation, including on hover and keyboard focus. Activate the adjacent dismissal button by mouse and keyboard in separate profiles. Verify there is no navigation, then reopen standalone and embedded viewers on different sites before and after a full restart with the same profile. Only the invitation should stay dismissed.
 
 For localization changes, run the same checks once with Chrome in English and once
 with Chrome in Simplified Chinese. Confirm the Manifest name/description, standalone

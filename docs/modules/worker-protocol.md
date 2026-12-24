@@ -105,10 +105,15 @@ This lets tab or search-query changes update metadata without rewriting a large 
 - Accepts UTF-16 `offset` and `length` and returns the exact source slice plus `nextOffset`, `totalLength`, and paging state.
 - Caps each response at 256 KiB and 2,000 line breaks so a newline-dense string cannot create an unbounded DOM page.
 - Extends page edges when necessary to avoid splitting a surrogate pair or CRLF.
+- For isolated plain strings, `detectPreview: true` returns the original page and offsets. Only a successful scan adds `language`, so unsupported or oversized strings never offer an unusable action. The worker checks `canParseStringAsJson` first and skips effective parsed values.
+- After the user opts in, `preview: true` returns formatted text, its offsets, `language` and `syntax` (ordered absolute UTF-16 spans covering the page). Only formatted pages can end early at 4,000 spans to bound DOM work. The most recent projection is reused across detection, reads and searches and cleared on root replacement. Copy and history use the unchanged source.
+
+The local registry in `src/core/sourcePreview.js` tries each language only on demand. Each handler recognizes, formats and highlights in one operation, returning text and spans or declining the input. HTML uses a conservative source scanner instead of a browser parser so markup cannot execute, fetch resources, or normalize entities. It indents structural gaps while preserving mixed text, inline spacing and verbatim regions such as `pre`, `textarea`, `script` and `style`. Unknown outer tags, unbalanced fragments (including optional closing tags), errors and excessive work fall back to plain text. Limits are 1,048,576 input and 2,097,152 output UTF-16 units, 128 open elements and 32,000 spans.
 
 `search-string`:
 
 - Resolves the same raw or effective string value used by an isolated string tab.
+- With `preview: true`, uses the same projected text as the page reader so matches include the correct indentation and line numbers.
 - Searches the complete retained string in bounded chunks without transferring it to the UI.
 - Returns capped match previews, absolute UTF-16 offsets, and line locations so the UI can load and highlight the selected match's page.
 

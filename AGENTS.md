@@ -24,6 +24,8 @@ This repo is a dependency-free Chrome MV3 extension for browsing JSON. It replac
 - Do not send full parsed containers back to the UI. Worker row responses are summaries.
 - Preserve path arrays as the canonical node identity. Use `pathKey(path)` for map keys.
 - `Parse as JSON` must preserve both the original string and parsed value.
+- Keep isolated source previews behind the existing JSON check. Open plain strings as original text and enable formatting only by explicit, per-tab choice. Treat source as text only, preserve the original for copying, and fall back to raw text on failure.
+- Show the fixed GitHub Issues invitation for five seconds on each viewer open until explicitly dismissed. Keep its timer and profile-wide preference independent of version and performance notices. Never attach user data to the link.
 - Copy-path behavior must be parse-aware: descendants of parsed string nodes need `JSON.parse(...)` wrapping.
 - Direct file previews should pass file-like payloads to the worker, not echo large file text into the textarea.
 

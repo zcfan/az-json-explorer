@@ -230,6 +230,17 @@ export function openIsolatedView(state, row, viewRootPath = []) {
   };
 }
 
+// Source previews belong to the open tab, never to a path or a history snapshot.
+export function setSourcePreviewMode(state, enabled) {
+  const index = state.tabs.findIndex((tab) => tab.id === state.activeTabId);
+  const tab = state.tabs[index];
+  if (tab?.type !== 'string' || tab.mode) return state;
+
+  const tabs = [...state.tabs];
+  tabs[index] = { ...tab, sourcePreview: enabled };
+  return { ...state, tabs };
+}
+
 export function setViewTabPathMode(state, tabId, path, mode) {
   if (mode !== 'raw' && mode !== 'parsed') {
     return state;

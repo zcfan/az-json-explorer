@@ -1,4 +1,4 @@
-export function createStringSearchSegments(text, absoluteOffset, matches, selectedIndex) {
+export function createStringSearchSegments(text, absoluteOffset, matches, selectedIndex, syntax) {
   const source = String(text ?? '');
   const pageStart = Math.max(0, absoluteOffset || 0);
   const pageEnd = pageStart + source.length;
@@ -39,5 +39,40 @@ export function createStringSearchSegments(text, absoluteOffset, matches, select
     });
   }
 
-  return segments;
+  return syntax?.length ? applySyntax(segments, pageStart, syntax) : segments;
+}
+
+// Find the first token crossing this line. Search marks take precedence even
+// when a single match spans several tokens.
+function applySyntax(segments, offset, syntax) {
+  let index = 0;
+  let high = syntax.length;
+  while (index < high) {
+    const mid = (index + high) >> 1;
+    if (syntax[mid].end <= offset) index = mid + 1;
+    else high = mid;
+  }
+  const result = [];
+  for (const segment of segments) {
+    const start = offset;
+    const end = start + segment.text.length;
+    if (segment.highlighted) {
+      result.push(segment);
+      offset = end;
+      continue;
+    }
+    while (offset < end) {
+      while (syntax[index]?.end <= offset) index++;
+      const token = syntax[index];
+      const inside = token && token.start <= offset;
+      const next = Math.min(end, inside ? token.end : token?.start ?? end);
+      result.push({
+        ...segment,
+        text: segment.text.slice(offset - start, next - start),
+        kind: inside ? token.kind : null,
+      });
+      offset = next;
+    }
+  }
+  return result;
 }

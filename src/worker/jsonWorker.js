@@ -1,4 +1,5 @@
 import { canParseStringAsJson } from '../core/parseCache.js';
+import { createSourcePreview } from '../core/sourcePreview.js';
 import {
   collectVisibleRows,
   formatCopyPath,
@@ -17,6 +18,7 @@ import {
 import { createHistoryStore } from './historyStore.js';
 
 let retainedRootValue;
+let lastPreview;
 let retainedParseCache = new Map();
 let retainedLineCountCache = null;
 let retainedHistoryId = null;
@@ -26,6 +28,7 @@ const MAX_HISTORY_PREVIEW_LENGTH = 240;
 const MAX_HISTORY_PREVIEW_SOURCE_LENGTH = 512;
 const MAX_STRING_RANGE_LENGTH = 256 * 1024;
 const MAX_STRING_RANGE_LINE_BREAKS = 2000;
+const MAX_STRING_RANGE_SPANS = 4000;
 
 function parseJson(text) {
   return JSON.parse(text);
@@ -310,6 +313,22 @@ function limitStringRangeByLineBreaks(value, offset, requestedEnd) {
   return requestedEnd;
 }
 
+// Reading and searching must use the same offsets. Copy always resolves the source.
+function getStringView(message, path) {
+  const overrides = createDisplayModeOverrides(message);
+  const text = message.effective
+    ? getEffectiveValueAtPath(retainedRootValue, path, overrides)
+    : getVisibleValueAtPath(retainedRootValue, path, overrides);
+  if (message.effective || typeof text !== 'string' || (!message.preview && !message.detectPreview)) {
+    return { text };
+  }
+  if (lastPreview?.source !== text) {
+    lastPreview = { source: text, text, ...createSourcePreview(text) };
+  }
+  // Advertise only previews that passed the full scanner and its limits.
+  return message.preview ? lastPreview : { text, language: lastPreview.language };
+}
+
 function createReadStringRangeResult(message) {
   if (retainedRootValue === undefined) {
     return {
@@ -321,10 +340,7 @@ function createReadStringRangeResult(message) {
     };
   }
 
-  const displayModeOverrides = createDisplayModeOverrides(message);
-  const value = message.effective
-    ? getEffectiveValueAtPath(retainedRootValue, message.path, displayModeOverrides)
-    : getVisibleValueAtPath(retainedRootValue, message.path, displayModeOverrides);
+  const { text: value, language, syntax } = getStringView(message, message.path);
   if (typeof value !== 'string') {
     return {
       id: message.id,
@@ -343,7 +359,19 @@ function createReadStringRangeResult(message) {
   const length = Math.max(1, Math.min(MAX_STRING_RANGE_LENGTH, requestedLength));
   const requestedEnd = Math.min(value.length, offset + length);
   const lineBoundedEnd = limitStringRangeByLineBreaks(value, offset, requestedEnd);
-  const nextOffset = extendStringRangeEnd(value, lineBoundedEnd);
+  let nextOffset = extendStringRangeEnd(value, lineBoundedEnd);
+  const spans = [];
+  if (syntax) {
+    for (const span of syntax) {
+      if (span.start >= nextOffset) break;
+      if (span.end <= offset) continue;
+      if (spans.length >= MAX_STRING_RANGE_SPANS) {
+        nextOffset = span.start;
+        break;
+      }
+      spans.push(span);
+    }
+  }
 
   return {
     id: message.id,
@@ -351,6 +379,8 @@ function createReadStringRangeResult(message) {
     ok: true,
     path: message.path,
     text: value.slice(offset, nextOffset),
+    ...(language ? { language } : {}),
+    ...(syntax ? { syntax: spans } : {}),
     offset,
     nextOffset,
     totalLength: value.length,
@@ -410,10 +440,7 @@ async function createSearchStringResult(message) {
   }
 
   const path = message.path || [];
-  const displayModeOverrides = createDisplayModeOverrides(message);
-  const value = message.effective
-    ? getEffectiveValueAtPath(retainedRootValue, path, displayModeOverrides)
-    : getVisibleValueAtPath(retainedRootValue, path, displayModeOverrides);
+  const { text: value } = getStringView(message, path);
   if (typeof value !== 'string') {
     return {
       id: message.id,
@@ -527,6 +554,7 @@ async function createParseResult(message, resultType, { retainRoot = false } = {
     const value = parseJson(text);
     if (retainRoot) {
       retainedRootValue = value;
+      lastPreview = null;
       retainedParseCache = new Map();
       retainedLineCountCache = null;
       retainedHistoryId = null;
@@ -568,6 +596,7 @@ async function createParseResult(message, resultType, { retainRoot = false } = {
   } catch (error) {
     if (retainRoot) {
       retainedRootValue = undefined;
+      lastPreview = null;
       retainedParseCache = new Map();
       retainedLineCountCache = null;
       retainedHistoryId = null;
@@ -690,6 +719,7 @@ async function createOpenHistoryResult(message) {
     const text = await readHistoryText(record.content);
     const value = parseJson(text);
     retainedRootValue = value;
+    lastPreview = null;
     retainedParseCache = new Map();
     retainedLineCountCache = null;
     retainedHistoryId = record.id;
